@@ -1,0 +1,9 @@
+# Only needed if you deploy from the command line with `npx wrangler deploy`.
+# If you paste worker.js into the Cloudflare dashboard, you can ignore this file.
+name = "spark-helper"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+FREE_PER_DAY = "10"
+PREMIUM_PER_DAY = "100"
