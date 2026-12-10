@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spark Academy</title>
-<meta name="description" content="Learn electronics and coding with AI through fun, visual activities. A teacher chat is beside every lesson.">
+<title>Learn with AK</title>
+<meta name="description" content="Learn with AK: practical, everyday skills through fun, hands-on activities. Less talk. More doing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .top{background:var(--kit);color:var(--kitInk);padding:18px max(4vw,16px) 0}
 .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .brand h1{font-size:clamp(28px,4vw,40px)}
-.logo{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:12px}
+.motto{margin:2px 0 0;font-family:Fredoka,Nunito,sans-serif;font-weight:500;font-size:clamp(15px,1.8vw,18px);opacity:.85}
 .prog{font-weight:800;display:flex;align-items:center;gap:10px}
 .bar{width:140px;height:12px;border-radius:9px;background:rgba(0,0,0,.15);overflow:hidden}.bar i{display:block;height:100%;background:var(--kitInk);width:0;transition:width .4s}
 .ladder{display:flex;gap:6px;overflow-x:auto;padding:14px 0 0;scrollbar-width:none}
@@ -45,7 +46,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <div class="brand">
     <div class="logo">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="12" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M15 29h10v5H15z" fill="currentColor"/><path d="M21 9l-5 9h5l-2 7 6-10h-5z" fill="#e4572e"/></svg>
-      <h1>Spark Academy</h1>
+      <div><h1>Learn with AK</h1><p class="motto">Less talk. More doing.</p></div>
     </div>
     <div class="hright"><div class="prog"><span id="progTxt">0 / 12 stars</span><span class="bar"><i id="progBar"></i></span></div><div class="acct" id="acct"></div></div>
   </div>
@@ -364,7 +365,7 @@ if(LIVE){
 }
 renderAcct();
 
-addMsg('t','Hi, I\'m Sparky! I\'m your teacher for every lesson. Ask me anything, any time.');
+addMsg('t','Hi, I\'m Sparky, your teacher at Learn with AK. Less talk, more doing: pick a lesson and let\'s go! Ask me anything, any time.');
 if(!LEVELS[level].free)level=0;ladder();setTrack(track);prog();
 }
 </script>
