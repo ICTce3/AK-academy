@@ -241,6 +241,15 @@ dialog h2{font-size:28px;margin-bottom:6px}
 .sv{font:700 13px ui-monospace,monospace;color:var(--mute);min-width:44px;text-align:right}
 .pv.btnp{width:28px;height:28px;border-radius:50%;background:#888;border:3px solid var(--ink)}.part.on .btnp{background:var(--cu);transform:scale(.9)}
 </style>
+<style>
+.ticks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ticks span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid var(--line);color:var(--mute)}
+.ticks span::before{content:"○ "}.ticks span.on{border-color:var(--ok);color:var(--ok)}.ticks span.on::before{content:"✓ "}
+.webprev{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;min-height:120px;display:grid;place-items:center}
+.webprev iframe{display:none;width:100%;height:480px;border:0;background:#fff}.webprev .wpe{padding:20px}
+.cbx{border:2px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}.cbh{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:var(--bg)}
+.cbx pre.code{border-radius:0;max-height:320px;overflow:auto;white-space:pre}
+.steplist label{align-items:flex-start;border-bottom:1px dashed var(--line);padding:10px 0;font-weight:600}.steplist input{margin-top:3px;flex:none}
+</style>
 <div class="toast" id="toast" role="status"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 15l-5.6 3 1.3-6.2L1 7.5l6.3-.7z" fill="#ffd23f"/></svg><span>Star earned!</span></div>
 
 <script src="config.js"></script>
@@ -251,6 +260,7 @@ dialog h2{font-size:28px;margin-bottom:6px}
 <script src="level3.js"></script>
 <script src="level4.js"></script>
 <script src="level5.js"></script>
+<script src="ai-lessons.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -505,6 +515,55 @@ function aiProject(el,spec){
   aim.textContent='The AI is writing…';try{const r=await api('/ask',{kind:spec.kind||'pico',lesson:lessonInfo(),question:p});setLeft(r);const m=r.answer.match(/```(?:python|py)?\s*\n([\s\S]*?)```/);ta.value=m?m[1].trim():spec.fallback;aim.textContent=(r.answer.replace(/```[\s\S]*?```/g,'').trim()||'The code is in the editor.')+'  Now press Run.'}
   catch(e){ta.value=spec.fallback;aim.textContent=(e.code==='limit'?'You have used today\'s AI questions, ':'The AI was busy, ')+'so here is a typical answer. Press Run.'}}}
 
+/* ---------- tools for the "Using AI" topic ---------- */
+const PCHECKS=[
+ ['Clear goal',t=>t.trim().split(/\s+/).length>=12],
+ ['Context (who / what for)',t=>/\b(i am|i'm|my|we|our|for a|for my|because|family|team|kids?)\b/i.test(t)],
+ ['Format (list, table, steps…)',t=>/\b(list|table|steps?|bullet|short|words|paragraph|email|plan|checklist|day by day|format|summary|headings?)\b/i.test(t)],
+ ['Limits or details (numbers, budget…)',t=>/\d|\b(under|max|maximum|budget|only|without|avoid|each|no more than|at most)\b/i.test(t)],
+ ['Audience or tone',t=>/\b(beginner|kids?|child|simple|friendly|polite|formal|casual|professional|easy|plain)\b/i.test(t)]];
+function tryPrompt(el,spec,id){
+ el.innerHTML=`${spec.ask?`<p class="say" style="margin:0 0 10px">${spec.ask}</p>`:''}<textarea class="field tp" rows="5" placeholder="${esc(spec.placeholder||'Write your prompt here…')}"></textarea>
+ <div class="ticks">${PCHECKS.map((c,i)=>`<span data-c="${i}">${c[0]}</span>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="btn go" style="flex:none">Send to AI</button>${spec.example?'<button class="btn alt ex" style="flex:none">Show an example prompt</button>':''}</div>
+ <p class="note tpm"></p><pre class="code ai" style="display:none;margin-top:10px;background:var(--bg);color:var(--ink);border:2px solid var(--teal)"></pre>`;
+ const ta=el.querySelector('.tp'),box=el.querySelector('.ai'),m=el.querySelector('.tpm');
+ const score=()=>{let n=0;PCHECKS.forEach((c,i)=>{const ok=c[1](ta.value);el.querySelector(`[data-c="${i}"]`).classList.toggle('on',ok);if(ok)n++});return n};
+ ta.oninput=()=>{const n=score();m.textContent=n>=3?'Good prompt. Send it!':`${n} of 5 ticks. Aim for at least 3.`};
+ const ex=el.querySelector('.ex');if(ex)ex.onclick=()=>{ta.value=spec.example;ta.oninput()};
+ el.querySelector('.go').onclick=async()=>{const n=score(),t=ta.value.trim();box.style.display='';
+  if(n<3){box.textContent='The AI would have to guess too much. Add more of the ticked ideas above (at least 3), then send.';return}
+  if(!(LIVE&&session)){box.textContent=(spec.demo||'')+(LIVE?'\n\n(Log in free to send your own prompt to the real AI.)':'');done(id);return}
+  box.textContent='Thinking…';try{const r=await api('/ask',{kind:'helper',lesson:lessonInfo(),question:t});setLeft(r);box.textContent=r.answer;done(id)}
+  catch(e){box.textContent=(e.code==='limit'?'You have used today\'s AI questions. A typical answer:\n\n':'The AI is busy. A typical answer:\n\n')+(spec.demo||'');done(id)}};
+ ta.oninput()}
+
+function webBuilder(el,spec,id){let cur='';
+ el.innerHTML=`<p class="say" style="margin:0 0 6px">1. Describe your website</p>${spec.ask?`<p class="note">${spec.ask}</p>`:''}<textarea class="field up" rows="5" placeholder="${esc(spec.placeholder||'')}"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn get" style="flex:none">Build it with AI</button><button class="btn alt ex" style="flex:none">Show an example site</button></div><p class="note aim"></p>
+ <p class="say">2. See it live</p><div class="webprev"><iframe sandbox="allow-scripts" title="Website preview"></iframe><p class="note wpe">Your website will appear here.</p></div>
+ <div class="row" style="margin-top:10px"><button class="btn alt cp" style="flex:none">Copy the code</button><button class="btn alt dl" style="flex:none">Download index.html</button></div>
+ <details style="margin-top:10px"><summary class="note">See the code</summary><pre class="code src" style="max-height:300px;overflow:auto"></pre></details>`;
+ const fr=el.querySelector('iframe'),aim=el.querySelector('.aim');
+ const show=h=>{cur=h;fr.srcdoc=h;el.querySelector('.wpe').style.display='none';fr.style.display='block';el.querySelector('.src').textContent=h;done(id)};
+ el.querySelector('.ex').onclick=()=>{show(spec.fallback);aim.textContent='This is the kind of page an AI builds from a good description.'};
+ el.querySelector('.get').onclick=async()=>{const p=el.querySelector('.up').value.trim();if(p.length<30){aim.textContent='Describe it a bit more: what is it for, what sections, which colours, what feeling?';return}
+  if(!(LIVE&&session)){show(spec.fallback);aim.textContent=(LIVE?'Log in (free) to let the real AI build yours. ':'')+'Here is an example site.';return}
+  aim.textContent='The AI is building your site… (this can take 20–40 seconds)';
+  try{const r=await api('/ask',{kind:'web',lesson:lessonInfo(),question:p});setLeft(r);const m=r.answer.match(/```(?:html)?\s*\n([\s\S]*?)```/);if(m){show(m[1].trim());aim.textContent=r.answer.replace(/```[\s\S]*?```/g,'').trim()}else{show(spec.fallback);aim.textContent='The AI answer had no page in it, so here is an example. Try again with a clearer description.'}}
+  catch(e){show(spec.fallback);aim.textContent=(e.code==='limit'?'You have used today\'s AI questions, ':'The AI was busy, ')+'so here is an example site.'}};
+ el.querySelector('.cp').onclick=async()=>{if(!cur)return toast('Build a site first.');try{await navigator.clipboard.writeText(cur);toast('Code copied!')}catch(e){toast('Open "See the code" and copy it from there.',!0)}};
+ el.querySelector('.dl').onclick=()=>{if(!cur)return toast('Build a site first.');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur],{type:'text/html'}));a.download='index.html';document.body.append(a);a.click();a.remove()}}
+
+function copyBox(el,code,label){el.innerHTML=`<div class="cbx"><div class="cbh"><b>${label||'Code'}</b><button class="btn alt cbb" style="min-height:36px;padding:4px 12px">Copy</button></div><pre class="code">${esc(code)}</pre></div>`;
+ el.querySelector('.cbb').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Copied!')}catch(e){toast('Select the code and copy it by hand.',!0)}}}
+
+store.cl=store.cl||{};
+function checklist(el,items,id,o={}){const st=store.cl[id]=store.cl[id]||[];
+ el.innerHTML=`${o.ask?`<p class="say" style="margin:0 0 8px">${o.ask}</p>`:''}<div class="check steplist">${items.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span><b>${i+1}.</b> ${t}</span></label>`).join('')}</div><p class="say msg"></p>`;
+ const up=()=>{const n=items.filter((t,i)=>st[i]).length;msgOf(el).innerHTML=n===items.length?'<span class="ok">All done!</span> '+(o.ok||''):`${n} of ${items.length} steps done. Tick each step as you finish it.`;if(n===items.length)done(id)};
+ el.onchange=e=>{const c=e.target.closest('input[data-i]');if(!c)return;st[+c.dataset.i]=c.checked?1:0;save();up()};up()}
+
 /* ---------- star logic: activity done + check questions right ---------- */
 store.part=store.part||{};
 function mark(id,k){const L=ALL.find(l=>l.id===id);if(!L)return;const p=store.part[id]=store.part[id]||{};const had=p[k];p[k]=1;if(!L.run)p.a=1;save();
@@ -512,7 +571,7 @@ function mark(id,k){const L=ALL.find(l=>l.id===id);if(!L)return;const p=store.pa
 
 /* ---------- lessons come from lessons.js ---------- */
 const K={$,esc,done:id=>done(id),quiz:(a,b,c)=>quiz(a,b,c),runner:(a,b,c)=>runner(a,b,c),api:(a,b)=>api(a,b),toast:(a,b)=>toast(a,b),
- order,sort,match,lab,flip,spot,promptLab,py,aiProject,icon:ICON,
+ order,sort,match,lab,flip,spot,promptLab,py,aiProject,tryPrompt,webBuilder,copyBox,checklist,icon:ICON,
  text:r=>(r.out||[]).map(x=>x[1]).join('\n'),ons:(r,pin)=>{let n=0,last=0;for(const e of r.ev||[])if(e[2]===String(pin)){const v=e[3]>0?1:0;if(v&&!last)n++;last=v}return n},
  canAI:()=>LIVE&&!!session,live:()=>LIVE,isDone:id=>!!store.done[id],lessonInfo:()=>lessonInfo(),setLeft:r=>setLeft(r)};
 let DATA=null;try{DATA=window.SPARK_LESSONS(K)}catch(e){console.error('lessons.js problem:',e)}
@@ -626,7 +685,7 @@ async function ask(q,canned){if(busy)return;addMsg('me',q);const d=addMsg('t','�
   else d.textContent='Sparky is busy right now. Try again in a minute.'
  }finally{addGpt(q);busy=0;log.scrollTop=log.scrollHeight}}
 function addBtn(label,fn){const b=document.createElement('button');b.className='gpt';b.textContent=label;b.onclick=fn;log.append(b)}
-function lessonInfo(){const l=cur();const strip=x=>String(x).replace(/<[^>]*>/g,'');return{track,title:l.title,ctx:((l.ctx||'')+(l.learn?' Key ideas taught: '+l.learn.map(c=>strip(c.h)+': '+strip(c.p)).join(' '):'')).slice(0,1500)}}
+function lessonInfo(){const l=cur();const strip=x=>String(x).replace(/<[^>]*>/g,'');return{track,trackName:TR[track].name,title:l.title,ctx:((l.ctx||'')+(l.learn?' Key ideas taught: '+l.learn.map(c=>strip(c.h)+': '+strip(c.p)).join(' '):'')).slice(0,1500)}}
 function setLeft(r){if(r==null||r.left==null)return;if(me)me.used=me.limit-r.left;$('#left').textContent=r.left+' Sparky question'+(r.left===1?'':'s')+' left today'+(me&&me.plan==='premium'?'':' (free plan)')}
 window.ask=ask;
 $('#cform').onsubmit=e=>{e.preventDefault();const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';ask(q)};
