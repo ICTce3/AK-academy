@@ -199,9 +199,10 @@ dialog h2{font-size:28px;margin-bottom:6px}
   <p class="say" id="lmsg" style="font-size:16px"></p></dialog>
 <dialog id="upgrade" aria-labelledby="ut"><button class="dx" data-close aria-label="Close">×</button>
   <h2 id="ut">Go Premium</h2><p class="note" id="uwhy"></p>
-  <div class="plans"><div class="plan"><h3>Free</h3><ul><li>Very basic level</li><li>Sparky: <span id="ufree">10</span> questions a day</li><li>Check with ChatGPT</li></ul></div>
-  <div class="plan p"><h3>Premium</h3><ul><li>All 6 levels as they launch</li><li>Sparky: lots more questions</li><li>Every practical project</li><li>Cancel any time</li></ul></div></div>
-  <button class="btn" id="ubuy" style="width:100%">Upgrade</button><p class="note" style="text-align:center">Secure payment by Stripe. We never see your card.</p></dialog>
+  <div class="plans"><div class="plan"><h3>Free</h3><ul><li id="ufreelv">Very basic level</li><li>Sparky: <span id="ufree">10</span> questions a day</li><li>Check with ChatGPT</li></ul></div>
+  <div class="plan p"><h3>Premium</h3><ul><li>All 6 levels, all topics</li><li>Sparky: lots more questions</li><li>Every practical project</li><li>Cancel any time</li></ul></div></div>
+  <div id="wlw" hidden><label class="note" for="wlemail">Your email</label><input class="field" id="wlemail" type="email" autocomplete="email" placeholder="you@email.com" style="margin:4px 0 10px"></div>
+  <button class="btn" id="ubuy" style="width:100%">Upgrade</button><p class="note" id="unote" style="text-align:center">Secure payment by Stripe. We never see your card.</p></dialog>
 <style>
 .ic{width:40px;height:40px;flex:none;color:var(--ink)}.ic.big{width:64px;height:64px}
 .sec{margin-top:26px}.sh{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:12px}
@@ -697,17 +698,27 @@ $('#lform').onsubmit=async e=>{e.preventDefault();if(!LIVE)return;const em=$('#l
  $('#lmsg').textContent=error?'Could not send: '+error.message:'Check your email and click the link. You can close this window.'};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#ufree').textContent=CFG.FREE_PER_DAY||10;
-function upLabel(){$('#ubuy').textContent='Upgrade'+(CFG.PRICE_LABEL?' — '+CFG.PRICE_LABEL:'')}
+const OPEN=CFG.PREMIUM_OPEN===true;   // false (default) = "Premium coming soon" waiting list, no payments
+function upLabel(){$('#ubuy').textContent=OPEN?'Upgrade'+(CFG.PRICE_LABEL?' — '+CFG.PRICE_LABEL:''):'Join the waiting list'}
 upLabel();
-function showUpgrade(why){if(!LIVE){toast('Premium is not switched on yet.',!0);return}$('#uwhy').textContent=why||'';$('#upgrade').showModal()}
-$('#ubuy').onclick=async()=>{if(!session){$('#upgrade').close();openLogin();return}const b=$('#ubuy');b.disabled=true;b.textContent='Opening secure checkout…';
+function showUpgrade(why){if(!LIVE){toast('Premium is coming soon.',!0);return}
+ $('#ufreelv').textContent=LEVELS.filter(l=>l.free).map(l=>l.name).join(', ')+' levels';
+ $('#ut').textContent=OPEN?'Go Premium':'Premium is coming soon';
+ $('#uwhy').textContent=(why?why+' ':'')+(OPEN?'':'Join the waiting list and we will email you when it opens'+(CFG.PRICE_LABEL?' (planned price: '+CFG.PRICE_LABEL+')':'')+'.');
+ $('#wlw').hidden=OPEN;$('#unote').textContent=OPEN?'Secure payment by Stripe. We never see your card.':'We only email you about Premium. No payment is taken.';
+ if(!OPEN&&session&&session.user&&!$('#wlemail').value)$('#wlemail').value=session.user.email||'';
+ upLabel();$('#ubuy').disabled=false;$('#upgrade').showModal()}
+async function joinWaitlist(){const em=$('#wlemail').value.trim(),b=$('#ubuy');if(!/^\S+@\S+\.\S+$/.test(em)){toast('Please enter a valid email.');return}
+ b.disabled=true;b.textContent='Adding you…';const {error}=await sb.from('waitlist').insert({email:em.toLowerCase(),level:$('#uwhy').textContent.split(' is a')[0].slice(0,40)});
+ if(!error||error.code==='23505'){$('#upgrade').close();toast(error?'You are already on the list. Thank you!':'You are on the waiting list. Thank you!',!0)}else{b.disabled=false;upLabel();toast('Could not add you right now. Please try again later.',!0)}}
+$('#ubuy').onclick=async()=>{if(!OPEN)return joinWaitlist();if(!session){$('#upgrade').close();openLogin();return}const b=$('#ubuy');b.disabled=true;b.textContent='Opening secure checkout…';
  try{const r=await api('/checkout',{});location.href=r.url}catch(e){b.disabled=false;upLabel();toast('Checkout could not open. Please try again.')}};
 async function portal(){try{const r=await api('/portal',{});location.href=r.url}catch(e){toast('Could not open billing. Please try again.')}}
 async function refreshMe(){if(!LIVE)return;const {data}=await sb.auth.getSession();session=data.session;me=null;if(session){try{me=await api('/me')}catch(e){}}renderAcct()}
 function renderAcct(){ladder();const a=$('#acct');if(!LIVE){a.innerHTML='';$('#left').textContent='';return}
  if(!session){a.innerHTML='<button class="abtn" id="aIn">Log in</button>';$('#aIn').onclick=openLogin;$('#left').textContent='Log in free to ask Sparky your own questions.';return}
  const prem=me&&me.plan==='premium';
- a.innerHTML=`<span class="pill ${prem?'prem':''}">${prem?'Premium':'Free'}</span><button class="abtn" id="aPlan">${prem?'Billing':'Upgrade'}</button><button class="abtn ghost" id="aOut">Log out</button>`;
+ a.innerHTML=`<span class="pill ${prem?'prem':''}">${prem?'Premium':'Free'}</span><button class="abtn" id="aPlan">${prem?'Billing':OPEN?'Upgrade':'Premium soon'}</button><button class="abtn ghost" id="aOut">Log out</button>`;
  $('#aPlan').onclick=prem?portal:()=>showUpgrade();$('#aOut').onclick=async()=>{await sb.auth.signOut();refreshMe()};
  if(me)setLeft({left:Math.max(0,me.limit-me.used)})}
 if(LIVE){
