@@ -54,10 +54,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 
 <style>
 .trackbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px max(4vw,16px) 6px}
-.switch{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px}
-.switch button{padding:8px 16px;border-radius:12px;font-weight:800;display:flex;gap:8px;align-items:center}
-.switch button.on[data-t=elec]{background:var(--cu);color:#fff}
-.switch button.on[data-t=code]{background:var(--teal);color:#fff}
+.pickt{font-family:Fredoka,Nunito,sans-serif;font-size:20px;font-weight:600}
+.selwrap{position:relative;display:inline-block}
+.selwrap select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:800;font-size:17px;padding:10px 46px 10px 16px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);min-height:48px;cursor:pointer}
+.selwrap::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .trackbar p{margin:0;color:var(--mute);font-size:15px}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr) 330px;gap:18px;padding:10px max(4vw,16px) 40px;max-width:1400px;margin:0 auto;align-items:start}
 .rail{display:flex;flex-direction:column;gap:6px;position:sticky;top:10px}
@@ -70,10 +70,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.rail{position:static;flex-direction:row;overflow-x:auto}.rail button{flex:none}.rail .lbl{white-space:nowrap}}
 </style>
 <div class="trackbar">
-  <div class="switch" role="tablist" aria-label="Track">
-    <button data-t="elec" role="tab"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M11 1L3 12h6l-1 7 8-11h-6z" fill="currentColor"/></svg>Electronics</button>
-    <button data-t="code" role="tab"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5L2 10l5 5M13 5l5 5-5 5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>AI coding</button>
-  </div>
+  <label class="pickt" for="trackSel">What would you like to learn today?</label>
+  <span class="selwrap"><select id="trackSel" aria-label="Topic"></select></span>
   <p id="trackNote"></p>
 </div>
 
@@ -206,6 +204,7 @@ dialog h2{font-size:28px;margin-bottom:6px}
 <div class="toast" id="toast" role="status"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 15l-5.6 3 1.3-6.2L1 7.5l6.3-.7z" fill="#ffd23f"/></svg><span>Star earned!</span></div>
 
 <script src="config.js"></script>
+<script src="lessons.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -224,9 +223,29 @@ async function api(path,body){const {data}=await sb.auth.getSession();const t=da
  const r=await fetch(CFG.WORKER_URL.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign({code:j.error||'http',status:r.status},j);return j}
 
-const LEVELS=[['Very basic','Batteries, bulbs, switches and your first Hello World with AI.'],['Basic','LEDs, resistors, a breadboard and a Raspberry Pi Pico. Python that blinks a real light.'],['Intermediate','Sensors and motors. Prompting AI to read sensors and log data.'],['Advanced','Soldering, PCBs, Arduino projects. Debugging AI-written code.'],['Very advanced','Home automation, wireless, test fixtures. Bigger programs built with AI.'],['Professional','Design for test, production test scripts, reviewing AI code like a pro.']];
-$('#ladder').innerHTML=LEVELS.map((l,i)=>`<button class="${i?'lock':'on'}" data-l="${i}">${i?'<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="8" rx="2" fill="currentColor"/><path d="M3 6V4a3 3 0 016 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>':''}${l[0]}</button>`).join('');
-$('#ladder').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=LEVELS[b.dataset.l];if(b.dataset.l==='0')return toast('You are here: Very basic');if(me&&me.plan==='premium')return toast(l[0]+' is coming soon. Premium members get it first.',!0);showUpgrade(l[0]+' is a Premium level. Inside: '+l[1])};
+/* ---------- lessons come from lessons.js ---------- */
+const K={$,esc,done:id=>done(id),quiz:(a,b,c)=>quiz(a,b,c),runner:(a,b,c)=>runner(a,b,c),api:(a,b)=>api(a,b),toast:(a,b)=>toast(a,b),
+ canAI:()=>LIVE&&!!session,live:()=>LIVE,isDone:id=>!!store.done[id],lessonInfo:()=>lessonInfo(),setLeft:r=>setLeft(r)};
+let DATA=null;try{DATA=window.SPARK_LESSONS(K)}catch(e){console.error('lessons.js problem:',e)}
+if(!DATA||!DATA.levels||!DATA.tracks){$('#stage').innerHTML='<h2>Lessons could not load</h2><p class="goal">There is a mistake in lessons.js. On GitHub open lessons.js, click History, and restore the last version that worked.</p>';throw new Error('lessons.js failed to load')}
+const LEVELS=DATA.levels,TR=DATA.tracks,TKEYS=Object.keys(TR),LESSONS=DATA.lessons||[];
+if(!TR[track])track=TKEYS[0];
+let level=Math.max(0,Math.min(+store.level||0,LEVELS.length-1));
+const list=()=>((LESSONS[level]||{})[track])||[];
+const ALL=LESSONS.flatMap(lv=>Object.values(lv||{}).flat());
+const prem=()=>!!(me&&me.plan==='premium');
+const canOpen=i=>!!(LEVELS[i].free||prem());
+const hasLessons=i=>Object.values(LESSONS[i]||{}).some(a=>a&&a.length);
+const LOCK='<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="8" rx="2" fill="currentColor"/><path d="M3 6V4a3 3 0 016 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+function ladder(){$('#ladder').innerHTML=LEVELS.map((l,i)=>`<button class="${i===level?'on':''} ${canOpen(i)?'':'lock'}" data-l="${i}">${canOpen(i)?'':LOCK}${esc(l.name)}</button>`).join('')}
+$('#ladder').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.l,l=LEVELS[i];
+ if(i===level)return toast('You are here: '+l.name);
+ if(!canOpen(i))return showUpgrade(l.name+' is a Premium level. Inside: '+l.about);
+ if(!hasLessons(i))return toast(l.name+' is coming soon.'+(l.free?'':' Premium members get it first.'),!0);
+ setLevel(i)};
+function setLevel(i){level=i;store.level=i;save();ladder();if(!list().length){const t=TKEYS.find(k=>((LESSONS[i]||{})[k]||[]).length);if(t)track=t}setTrack(track)}
+$('#trackSel').innerHTML=TKEYS.map(k=>`<option value="${esc(k)}">${esc(TR[k].name)}</option>`).join('');
+$('#trackSel').onchange=e=>setTrack(e.target.value);
 
 /* ---------- tiny Python runner (print, input, variables, + and f-strings) ---------- */
 function splitTop(s,sep){const out=[];let d=0,q=null,cur='';for(let i=0;i<s.length;i++){const c=s[i];if(q){cur+=c;if(c===q)q=null;continue}if(c==='"'||c==="'"){q=c;cur+=c;continue}if(c==='(')d++;if(c===')')d--;if(c===sep&&d===0){out.push(cur);cur='';continue}cur+=c}out.push(cur);return out}
@@ -267,168 +286,35 @@ function runner(el,code,opt={}){el.innerHTML=`<textarea class="code" spellcheck=
 function quiz(el,qs,id){let right=new Set();el.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="row">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('');
   el.onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[b.dataset.q],ok=+b.dataset.o===q[2];$('#fb'+b.dataset.q).innerHTML=ok?'<span class="ok">Yes! </span>'+q[3]:'<span class="no">Not quite. </span>Try another one.';if(ok)right.add(b.dataset.q);if(right.size===qs.length)done(id)}}
 
-const SYM={battery:'<path d="M0 20h26M34 20h26M26 6v28M34 13v14" stroke="currentColor" stroke-width="3"/>',bulb:'<path d="M0 20h20M40 20h20" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 13l14 14M37 13L23 27" stroke="currentColor" stroke-width="2.5"/>',switch:'<path d="M0 20h18M42 20h18M20 20l18-12" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/><circle cx="40" cy="20" r="2.5" fill="currentColor"/>',resistor:'<path d="M0 20h12l4-8 6 16 6-16 6 16 6-16 4 8h16" stroke="currentColor" stroke-width="3" fill="none"/>',led:'<path d="M0 20h22M38 20h22M22 10v20l14-10zM38 9v22" stroke="currentColor" stroke-width="3" fill="none"/><path d="M40 6l6-5M44 10l6-5" stroke="currentColor" stroke-width="2"/>',ground:'<path d="M30 0v18M16 18h28M21 25h18M26 32h8" stroke="currentColor" stroke-width="3"/>'};
-const sym=k=>`<svg viewBox="0 0 60 40" aria-hidden="true">${SYM[k]}</svg>`;
 
-/* ---------- lessons ---------- */
-const L={elec:[
-{id:'e1',title:'Light the bulb',goal:'A bulb lights only when power can travel all the way round.',
- ctx:'Activity: a battery, two wire gaps, a switch and a bulb. The learner taps the gaps to add wires, then closes the switch. Key idea: a closed loop (circuit).',
- chips:[['Why does it need a full loop?','Think of water in a ring of pipe. Any gap and nothing flows. Close the ring and it flows round, through the bulb, back to the battery.'],['What does the switch do?','A switch is a little bridge you lift and drop. Down: loop closed, light on. Up: there is a gap, light off.'],['Is a wall socket the same?','Same idea, but a wall socket is hundreds of times stronger and can kill. In this course we only use small batteries like AA or 9V.']],
- run(el){el.innerHTML=`<div class="fig circ" id="c1"><svg viewBox="0 0 400 260" role="img" aria-label="Circuit with battery, switch and bulb">
-  <circle class="halo" cx="330" cy="120" r="58"/>
-  <path class="wire" d="M60 90V40H120"/><path class="wire" d="M180 40H330V96"/><path class="wire" d="M330 144V220H240"/><path class="wire" d="M180 220H60V170"/>
-  <g class="gap" id="g1" tabindex="0" role="button" aria-label="Connect top wire"><path d="M120 40H180" stroke="transparent" stroke-width="40"/><path class="dash" d="M120 40H180"/></g>
-  <g class="gap" id="sw" tabindex="0" role="button" aria-label="Switch"><rect x="170" y="170" width="80" height="70" fill="transparent"/><circle cx="180" cy="220" r="6" fill="var(--ink)"/><circle cx="240" cy="220" r="6" fill="var(--ink)"/><line id="lever" x1="180" y1="220" x2="232" y2="186" class="wire" style="transition:all .2s"/><text x="210" y="256" text-anchor="middle" font-size="14" font-weight="800" fill="var(--mute)">switch</text></g>
-  <g class="gap" id="g2" tabindex="0" role="button" aria-label="Connect left wire"><path d="M60 170V90" stroke="transparent" stroke-width="40"/></g>
-  <rect x="36" y="90" width="48" height="80" rx="8" fill="var(--ink)"/><rect x="50" y="82" width="20" height="8" rx="2" fill="var(--ink)"/>
-  <text x="60" y="112" text-anchor="middle" font-size="20" font-weight="800" fill="var(--glow)">+</text><text x="60" y="160" text-anchor="middle" font-size="22" font-weight="800" fill="var(--bg)">−</text>
-  <text x="96" y="134" font-size="14" font-weight="800" fill="var(--mute)">1.5 V</text>
-  <circle class="glass" cx="330" cy="120" r="24"/><path d="M320 126q5-14 10 0t10 0" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
-  <path class="flow" d="M60 90V40H330V96M330 144V220H60V170"/>
- </svg></div><p class="say" id="m1"></p>`;
-  let a=0,s=0;const g1=$('#g1'),c=$('#c1'),m=$('#m1');
-  const up=()=>{g1.querySelector('.dash').setAttribute('class',a?'wire':'dash');const lv=$('#lever');lv.setAttribute('x2',s?240:232);lv.setAttribute('y2',s?220:186);const lit=a&&s;c.classList.toggle('lit',!!lit);
-   m.textContent=!a?'Tap the dashed orange gap to add a wire.':!s?'Nearly! Tap the switch to close the loop.':'It glows! Power leaves +, goes through the bulb, and comes back to −.';if(lit)done('e1');if(a&&!s&&store.done.e1)m.textContent='Switch open = gap = dark. Tap it again.'};
-  const on=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
-  on(g1,()=>{a=1;up()});on($('#sw'),()=>{s=!s;up()});on($('#g2'),()=>{});up()}},
-
-{id:'e2',title:'Flow or block?',goal:'Some things let electricity through. Others stop it.',
- ctx:'Activity: guess if everyday items (coin, rubber band, paper clip, wooden pencil, kitchen foil, plastic spoon) conduct electricity. Key words: conductor, insulator.',
- chips:[['Why do metals conduct?','Metals have tiny loose particles (electrons) that can drift along, like marbles passed hand to hand. Rubber and plastic hold theirs tight.'],['Why are wires covered in plastic?','The copper inside carries the power. The plastic coat is an insulator, so it keeps the power in and your fingers safe.'],['Is water a conductor?','Tap water does conduct, which is why water and electricity are a dangerous mix. Keep projects dry.']],
- run(el){const items=[['Coin',1,'Metal lets power flow.'],['Rubber band',0,'Rubber blocks it. That\'s why tools have rubber grips.'],['Paper clip',1,'Steel is a metal, so it flows.'],['Wooden pencil',0,'Dry wood blocks it.'],['Kitchen foil',1,'Foil is thin aluminium: a metal.'],['Plastic spoon',0,'Plastic blocks it. Wires are coated in it.']];let got={};
-  el.innerHTML=`<p class="say" style="margin:0 0 12px">Put it in the gap. Will the bulb light? Guess!</p><div class="grid">${items.map((it,i)=>`<div class="tile"><b>${it[0]}</b><div class="row"><button data-i="${i}" data-g="1">Flows</button><button data-i="${i}" data-g="0">Blocks</button></div><div id="r${i}" class="note"></div></div>`).join('')}</div><p class="say" id="sc"></p>`;
-  el.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i,it=items[i],ok=+b.dataset.g===it[1];got[i]=ok;
-   $('#r'+i).innerHTML=`<span class="mini ${it[1]?'on':''}"></span><span class="${ok?'ok':'no'}">${ok?'Right!':'Surprise!'}</span> ${it[2]}`;
-   const n=Object.keys(got).length,r=Object.values(got).filter(Boolean).length;$('#sc').textContent=n<items.length?`${n} of ${items.length} tested`:`All tested. You guessed ${r} of ${items.length} first time.`;if(n===items.length)done('e2')}}},
-
-{id:'e3',title:'Battery power',goal:'Stack batteries to push harder. Too much push breaks things.',
- ctx:'Activity: add 1.5 V AA batteries in a row (series) to a 3 V bulb. 2 cells = 3 V perfect, 3+ cells burns the bulb. Key words: voltage, series, rating.',
- chips:[['What is a volt?','Voltage is the push. Like water pressure: more pressure, more flow. One AA battery pushes 1.5 volts.'],['Why did the bulb pop?','The bulb was made for 3 V. Too much push sends too much current, the thin wire inside gets too hot and melts.'],['What does + and − mean?','+ is where the push comes out, − is where it returns. In a row, + of one battery touches − of the next.']],
- run(el){let n=1,burnt=0;el.innerHTML=`<div class="two"><div><div class="bats" id="bats"></div><div class="volt" id="vv"></div><div class="row" style="max-width:280px;margin-top:10px"><button id="minus">− battery</button><button id="plus">+ battery</button></div></div>
-  <div class="fig circ" id="c3"><svg viewBox="0 0 200 200" role="img" aria-label="Bulb rated 3 volts"><circle class="halo" cx="100" cy="80" r="70" id="h3"/><circle class="glass" cx="100" cy="80" r="44"/><path id="fil" d="M80 90q10-30 20 0t20 0" stroke="var(--ink)" stroke-width="4" fill="none"/><rect x="78" y="124" width="44" height="30" rx="4" fill="var(--ink)"/><text x="100" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="var(--mute)">bulb made for 3 V</text></svg></div></div><p class="say" id="m3"></p>`;
-  const up=()=>{const v=n*1.5;$('#bats').innerHTML=Array.from({length:n},()=>'<div class="cell"><span>+</span><span>1.5V</span><span>−</span></div>').join('')||'<span class="note">No batteries</span>';$('#vv').textContent=v+' V';
-   const c=$('#c3');if(v>3)burnt=1;c.classList.toggle('lit',!burnt&&v>0);$('#h3').style.opacity=burnt?0:(v/3)*.6;$('#fil').setAttribute('d',burnt?'M80 90q10-30 18-6M104 80q6 16 16 10':'M80 90q10-30 20 0t20 0');
-   $('#m3').innerHTML=burnt?'Pop! Too much push burnt the bulb. <button class="btn alt" id="nb">New bulb</button>':v===0?'No push, no light.':v<3?'A little glow. Add one more?':'Perfect brightness: 2 × 1.5 V = 3 V.';
-   if(!burnt&&v===3)done('e3');const nb=$('#nb');if(nb)nb.onclick=()=>{burnt=0;n=2;up()}};
-  $('#plus').onclick=()=>{if(n<4)n++;up()};$('#minus').onclick=()=>{if(n>0)n--;if(burnt)burnt=n*1.5>3;up()};up()}},
-
-{id:'e4',title:'Symbol memory',goal:'Engineers draw parts as simple symbols. Match each symbol to its name.',
- ctx:'Activity: memory card game matching circuit symbols (battery, bulb, switch, resistor, LED, ground) to their names.',
- chips:[['Why use symbols?','A symbol is a quick sketch every engineer in the world reads the same way, like road signs.'],['What is an LED?','A Light Emitting Diode: a tiny light that uses very little power. It only works one way round. You will use them in Basic level.'],['What is a resistor?','A resistor slows the flow, like squeezing a hose. It protects parts like LEDs from too much current.']],
- run(el){const keys=Object.keys(SYM),names={battery:'Battery',bulb:'Bulb',switch:'Switch',resistor:'Resistor',led:'LED',ground:'Ground'};let deck=keys.flatMap(k=>[{k,s:1},{k,s:0}]).sort(()=>Math.random()-.5),open=[],got=0,moves=0,lock=0;
-  el.innerHTML=`<div class="cards" id="deck">${deck.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Card"><span>?</span></button>`).join('')}</div><p class="say" id="m4">Flip two cards. Find the pairs.</p>`;
-  $('#deck').onclick=e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('up'))return;const c=deck[b.dataset.i];b.classList.add('up');b.innerHTML=`<span>${c.s?sym(c.k):names[c.k]}</span>`;open.push(b);
-   if(open.length===2){moves++;const[x,y]=open.map(o=>deck[o.dataset.i]);if(x.k===y.k&&x.s!==y.s){open.forEach(o=>o.classList.add('got'));open=[];got++;$('#m4').textContent=got===6?`All 6 pairs in ${moves} moves!`:`Pair! ${names[x.k]}.`;if(got===6)done('e4')}
-    else{lock=1;setTimeout(()=>{open.forEach(o=>{o.classList.remove('up');o.innerHTML='<span>?</span>'});open=[];lock=0},900)}}}}},
-
-{id:'e5',title:'Quick check',goal:'Four taps. No stress, you can retry.',ctx:'Quiz on closed circuits, conductors, batteries in series and switches.',
- chips:[['Can I retry?','Yes. Tap another answer any time. The star comes when all four are right.']],
- run(el){quiz(el,[['What does the bulb need to light up?',['A complete loop','Only one wire','A loose end'],0,'Power must travel all the way round.'],['Which one lets electricity flow?',['Plastic spoon','Coin','Rubber band'],1,'Metal conducts.'],['Two 1.5 V batteries in a row give…',['1.5 V','3 V','15 V'],1,'They add up: 1.5 + 1.5.'],['What does a switch do?',['Opens and closes the loop','Makes electricity','Stores power'],0,'It is a bridge you lift and drop.']],'e5')}},
-
-{id:'e6',title:'Project: torch + night light',proj:1,goal:'Build a real torch at home, then see how a Python script could switch it on by itself.',
- ctx:'Project: build a battery torch (2×AA, holder, 3 V bulb, switch, wires, tape). Then a simulated Python night light: if light sensor reading < threshold, lamp on. Real hardware comes in Basic level with a Raspberry Pi Pico.',
- chips:[['Where do I buy the parts?','Any electronics or hobby shop, or online: search "2xAA battery holder with switch" and "3V torch bulb". Kits for kids often have everything.'],['What is a sensor?','A sensor is a part that measures something, like light or heat, and gives the computer a number.'],['How would Python control a real lamp?','A small computer board (like a Raspberry Pi Pico) runs the script and turns a pin on or off, which switches the lamp. That is the Basic level project.']],
- run(el){const parts=['2 AA batteries','Battery holder for 2 AA','3 V torch bulb (or LED with resistor)','Small switch','2 short wires','Tape'];let tested={dark:0,bright:0};
-  el.innerHTML=`<h3 style="font-size:22px">1. Build it for real</h3><p class="note">Tick what you have. Safety: batteries only, never wall power.</p><div class="check">${parts.map((p,i)=>`<label><input type="checkbox" data-p="${i}">${p}</label>`).join('')}</div>
-  <p><b>Steps:</b> batteries in holder → red wire from + to switch → switch to bulb → bulb back to −. Close the switch. Light!</p>
-  <h3 style="font-size:22px;margin-top:20px">2. Let Python decide</h3><p class="note">A light sensor measures the room. The script turns the lamp on when it gets dark. Drag the slider.</p>
-  <div class="two"><div><pre class="code" id="py"></pre><label class="note" style="display:block;margin-top:8px">Room light: <b id="lv">70</b><input type="range" id="sl" min="0" max="100" value="70"></label><label class="note">Switch on below: <input class="field" id="th" type="number" min="1" max="99" value="30" style="width:90px;display:inline-block"></label></div>
-  <div class="fig circ" id="c6"><svg viewBox="0 0 200 200" role="img" aria-label="Lamp"><rect width="200" height="200" rx="18" id="room" fill="#cfe7ff"/><circle class="halo" cx="100" cy="80" r="70"/><circle class="glass" cx="100" cy="80" r="40"/><rect x="80" y="120" width="40" height="26" rx="4" fill="var(--ink)"/><text x="100" y="180" text-anchor="middle" font-size="16" font-weight="800" id="st" fill="var(--ink)"></text></svg></div></div><p class="say" id="m6"></p>`;
-  const up=()=>{const v=+$('#sl').value,t=Math.max(1,Math.min(99,+$('#th').value||30)),on=v<t;$('#lv').textContent=v;
-   const ln=['light = read_light_sensor()   # 0 dark … 100 bright',`if light < ${t}:`,'    lamp_on()','else:','    lamp_off()'];$('#py').innerHTML=ln.map((l,i)=>`<span class="${(on&&i===2)||(!on&&i===4)?'hl':''}">${esc(l)}</span>`).join('\n');
-   $('#c6').classList.toggle('lit',on);$('#room').setAttribute('fill',`hsl(215 60% ${12+v*.72}%)`);$('#st').textContent=on?'lamp ON':'lamp OFF';$('#st').setAttribute('fill',v<45?'#fff':'#18181b');
-   tested[on?'dark':'bright']=1;$('#m6').textContent=tested.dark&&tested.bright?'You tried both. That "if" line is the brain of every automatic light.':'Now try making the room '+(tested.dark?'bright':'dark')+'.';if(tested.dark&&tested.bright)done('e6')};
-  $('#sl').oninput=up;$('#th').oninput=up;up()}}
-],
-code:[
-{id:'c1',title:'Code is a recipe',goal:'A computer does exactly what you say, in order. Nothing more.',
- ctx:'Activity: put robot steps in the right order to switch on a lamp. Key idea: code is a list of exact steps run top to bottom.',
- chips:[['Is code hard?','Code is just instructions written very exactly. If you can write a recipe, you can learn to code. AI can help with the exact wording.'],['What is Python?','Python is a popular coding language that reads almost like English. Great for beginners and for automating test equipment.']],
- run(el){const right=['Walk to the lamp','Find the switch','Press the switch','Check the light is on'];let pick=[],sh=right.map((s,i)=>i).sort(()=>Math.random()-.5);
-  el.innerHTML=`<p class="say" style="margin:0 0 12px">Robot only does what you say. Tap the steps in order.</p><div class="two"><div class="steps" id="pool">${sh.map(i=>`<button data-i="${i}">${right[i]}</button>`).join('')}</div><div><ol id="ord" style="font-weight:800;min-height:120px;padding-left:22px"></ol><button class="btn alt" id="clr">Start again</button></div></div><p class="say" id="m7"></p>`;
-  const draw=()=>{$('#ord').innerHTML=pick.map(i=>`<li>${right[i]}</li>`).join('');document.querySelectorAll('#pool button').forEach(b=>b.classList.toggle('used',pick.includes(+b.dataset.i)))};
-  $('#pool').onclick=e=>{const b=e.target.closest('button');if(!b||pick.includes(+b.dataset.i))return;pick.push(+b.dataset.i);draw();
-   if(pick.length===4){const ok=pick.every((v,i)=>v===i);$('#m7').innerHTML=ok?'<span class="ok">The lamp is on!</span> That\'s a program: exact steps, in order.':'<span class="no">Oops.</span> The robot pressed thin air. Order matters. Try again.';if(ok)done('c1')}};
-  $('#clr').onclick=()=>{pick=[];draw();$('#m7').textContent=''}}},
-
-{id:'c2',title:'Your first prompt',goal:'A prompt is what you ask the AI. Clear asks get clear code.',
- ctx:'Activity: build a prompt from four parts (job + language, what it does, your level, how to explain) and send it to the AI to get a Hello World program.',
- chips:[['What is a prompt?','A prompt is the message you type to an AI. Like ordering at a café: "coffee" works, but "small black coffee, no sugar" gets you exactly what you want.'],['Why say my level?','So the AI uses simple words and short code, instead of expert tricks you can\'t follow.'],['Can AI make mistakes?','Yes. Always run the code and check the result. If something is odd, ask the AI or me to explain.']],
- run(el){const S=[['Job',[['Write a Python program',25],['Make code',5]]],['It should…',[['print Hello, World! on the screen',25],['do stuff',0]]],['About me',[['I am a total beginner.',25],['(say nothing)',0]]],['Answer style',[['Explain each line in one short sentence.',25],['Just code.',10]]]];let sel=[1,1,1,1];
-  el.innerHTML=`<div class="slots">${S.map((s,i)=>`<div class="slot"><b>${s[0]}</b><div class="row pick" data-s="${i}">${s[1].map((o,j)=>`<button data-j="${j}">${o[0]}</button>`).join('')}</div></div>`).join('')}</div>
-  <p class="note" style="margin-top:14px">Your prompt</p><pre class="code" id="pp"></pre><div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span class="meter" style="flex:1"><i id="mt"></i></span><b id="ms"></b></div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="go" style="flex:none">Send to AI</button></div><pre class="code" id="ai" style="display:none;margin-top:12px;background:var(--bg);color:var(--ink);border:2px solid var(--teal)"></pre>`;
-  const text=()=>{const p=S.map((s,i)=>s[1][sel[i]][0]).filter(t=>!t.startsWith('('));return p[0]+(sel[1]===0?' that ':' that ')+p.slice(1).join(' ').replace('. ','. ')};
-  const score=()=>S.reduce((a,s,i)=>a+s[1][sel[i]][1],0);
-  const up=()=>{document.querySelectorAll('.pick').forEach(r=>r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.j===sel[r.dataset.s])));$('#pp').textContent=text();const sc=score();$('#mt').style.width=sc+'%';$('#ms').textContent=sc>=100?'Crystal clear':sc>=50?'Getting there':'Too vague'};
-  el.querySelector('.slots').onclick=e=>{const b=e.target.closest('button[data-j]');if(!b)return;sel[b.closest('.pick').dataset.s]=+b.dataset.j;up()};
-  $('#go').onclick=async()=>{const box=$('#ai');box.style.display='';const sc=score();
-   const demo=sc>=100?'# The AI would answer something like:\nprint("Hello, World!")   # print shows text on the screen\n\nThat one line is a whole program!':'A vague prompt gets a vague answer. Pick the clearer options and try again.';
-   if(!LIVE||!session){box.textContent=demo+(LIVE?'\n\n(Log in free to send your prompt to the real AI.)':'');if(sc>=100)done('c2');return}
-   box.textContent='Thinking…';try{const r=await api('/ask',{kind:'code',lesson:lessonInfo(),question:text()});setLeft(r);box.textContent=r.answer;if(sc>=100)done('c2');else box.textContent+='\n\n— Notice how a vague prompt gives a less useful answer? Try the clearer options.'}catch(e){box.textContent=(e.code==='limit'?'You have used today\'s AI questions. ':'The AI could not answer right now. ')+demo;if(sc>=100)done('c2')}};up()}},
-
-{id:'c3',title:'Run Hello World',goal:'Run code, change it, break it, fix it. That\'s how everyone learns.',
- ctx:'Activity: a simple Python runner with print("Hello, World!"). Challenges: change the message, then fix a bug with a missing quote. Runner supports print, input, variables, + and f-strings.',
- chips:[['What does print do?','print( ) shows whatever is inside the brackets on the screen. Text goes inside quote marks.'],['Why the quote marks?','Quotes tell Python "this is text, not a command". Every text needs one at the start and one at the end.'],['What is a bug?','A bug is a mistake in code. Everyone writes them, every day. The error message is a clue, not a telling-off.']],
- run(el){el.innerHTML=`<p class="say" style="margin:0 0 6px">Challenge 1: press Run. Then change the words to say hello to you.</p><div id="r1"></div>
-  <p class="say" style="margin-top:22px">Challenge 2: this one has a bug. Can you fix it?</p><div id="r2"></div><p class="say" id="m9"></p>`;
-  let a=0,b=0;const chk=()=>{if(a&&b){$('#m9').textContent='Both fixed. You are officially a coder.';done('c3')}};
-  runner($('#r1'),'print("Hello, World!")',{reset:1,ok:r=>{if(r.some(x=>x!=='Hello, World!')){a=1;chk()}}});
-  runner($('#r2'),'name = "Ana"\nprint("Hi " + name + "!)',{reset:1,ok:()=>{b=1;chk()}})}},
-
-{id:'c4',title:'Smart prompting',goal:'Six habits for getting good code from AI. Tap each card.',
- ctx:'Activity: flip cards with prompting habits: name the language, say your level, one small job at a time, ask it to explain, run and test it yourself, never share passwords or private data.',
- chips:[['Which habit matters most?','Testing. AI sounds sure even when it is wrong. Run the code and check the result with your own eyes.'],['Can I paste work files into AI?','Only if your company allows it. Never paste passwords, customer data or secret designs.']],
- run(el){const C=[['Name the language','"Write it in Python."'],['Say your level','"I\'m a beginner, keep it simple."'],['One job at a time','Ask for a small piece, test it, then ask for the next piece.'],['Ask it to explain','"Explain each line in plain words."'],['Run and test it','AI can be wrong while sounding sure. Your test is the judge.'],['Keep secrets out','Never paste passwords or private data into a prompt.']];let seen=new Set();
-  el.innerHTML=`<div class="grid">${C.map((c,i)=>`<button class="flip" data-i="${i}"><strong>${c[0]}</strong><span class="note">Tap to see an example</span></button>`).join('')}</div><p class="say" id="m10"></p>`;
-  el.onclick=e=>{const b=e.target.closest('.flip');if(!b)return;const i=+b.dataset.i;b.classList.toggle('open');b.innerHTML=b.classList.contains('open')?`<strong>${C[i][0]}</strong><span>${C[i][1]}</span>`:`<strong>${C[i][0]}</strong><span class="note">Tap to see an example</span>`;seen.add(i);$('#m10').textContent=seen.size<6?`${seen.size} of 6 opened`:'All six! Now look away and say them out loud.';if(seen.size===6)done('c4')}}},
-
-{id:'c5',title:'Quick check',goal:'Four taps. Retry as much as you like.',ctx:'Quiz on print, quotes, good prompts and testing AI code.',
- chips:[['Can I retry?','Yes. Tap another answer any time.']],
- run(el){quiz(el,[['What does print("Hi") do?',['Prints on paper','Shows Hi on the screen','Deletes Hi'],1,'print shows text on the screen.'],['Which prompt is best?',['Make code','Write a Python program that prints my name. I\'m a beginner, explain each line.','Code pls'],1,'Language + job + level + explain.'],['print("Hello) gives an error. Why?',['Missing closing quote','Too short','Wrong computer'],0,'Text needs quotes at both ends.'],['AI gave you code. What next?',['Trust it 100%','Run it and check the result','Delete it'],1,'You are the tester!']],'c5')}},
-
-{id:'c6',title:'Project: greeting bot',proj:1,goal:'Write the prompt yourself. Let AI write the code. Run it and test it.',
- ctx:'Project: the learner writes their own prompt asking AI for a Python program that asks for a name and greets the person. Then they run it in the simple runner (print, input, variables, f-strings) with a test answer.',
- chips:[['What should my prompt say?','Try: "Write a Python program that asks my name and then says hello to me. I\'m a beginner. Keep it to 3 lines and explain each line."'],['What does input do?','input( ) asks a question and waits for the person to type an answer. The answer can be saved in a variable.'],['What is a variable?','A labelled box that holds a value. name = "Sam" puts Sam in the box called name.']],
- run(el){const fb='# Greeting bot\nname = input("What is your name? ")\nprint("Hello, " + name + "! Nice to meet you.")';
-  el.innerHTML=`<p class="say" style="margin:0 0 6px">1. Write your prompt</p><textarea class="field" id="up" rows="3" placeholder="Use your 4 parts: language, job, your level, explain."></textarea><div class="row" style="margin-top:8px"><button class="btn" id="get" style="flex:none">Get code from AI</button></div><p class="note" id="aim"></p>
-  <p class="say">2. Run it and test it</p><div id="r3"></div><p class="say" id="m12"></p>`;
-  const ta=runner($('#r3'),'# Your AI code will appear here',{input:1,ok:(r,src)=>{if(/input\(/.test(src)&&r.length>1){$('#m12').textContent='Tested and working. Try a different name to test again!';done('c6')}}});
-  $('#get').onclick=async()=>{const p=$('#up').value.trim();if(p.length<15){$('#aim').textContent='Write a bit more. Which language? What should it do? Your level?';return}
-   if(!LIVE||!session){ta.value=fb;$('#aim').textContent=(LIVE?'Log in (free) to let the real AI write it. ':'')+'Here is the code an AI would typically give. Now press Run.';return}
-   $('#aim').textContent='The AI is writing…';try{const r=await api('/ask',{kind:'code',lesson:lessonInfo(),question:p});setLeft(r);const m=r.answer.match(/```(?:python|py)?\s*\n([\s\S]*?)```/);ta.value=m?m[1].trim():fb;$('#aim').textContent=(r.answer.replace(/```[\s\S]*?```/,'').trim()||'Code is in the editor.')+'  Now press Run.'}catch(e){ta.value=fb;$('#aim').textContent=(e.code==='limit'?'You have used today\'s AI questions, ':'The AI was busy, ')+'so here is a typical answer. Press Run.'}}}}
-]};
-
-const ALL=[...L.elec,...L.code];
-const NOTE={elec:'Wires, batteries and bulbs. Tap things, see what happens.',code:'Learn to ask AI for code, then run and check it.'};
-const cur=()=>L[track][idx];
+const cur=()=>list()[idx];
 
 function toast(t,long){const el=$('#toast');el.querySelector('span').textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),long?4200:2200)}
 function prog(){const n=ALL.filter(l=>store.done[l.id]).length;$('#progTxt').textContent=`${n} / ${ALL.length} stars`;$('#progBar').style.width=n/ALL.length*100+'%'}
 function done(id){if(store.done[id])return;store.done[id]=1;save();toast('Star earned! '+ALL.find(l=>l.id===id).title);rail();prog();const nx=$('#next');if(nx)nx.classList.remove('alt')}
 
-function rail(){$('#rail').innerHTML=L[track].map((l,i)=>`<button class="${i===idx?'on':''} ${store.done[l.id]?'done':''} ${l.proj?'proj':''}" data-i="${i}"><span class="num">${store.done[l.id]?'★':l.proj?'P':i+1}</span><span class="lbl">${l.title}</span></button>`).join('')}
+function rail(){$('#rail').innerHTML=list().map((l,i)=>`<button class="${i===idx?'on':''} ${store.done[l.id]?'done':''} ${l.proj?'proj':''}" data-i="${i}"><span class="num">${store.done[l.id]?'★':l.proj?'P':i+1}</span><span class="lbl">${l.title}</span></button>`).join('')}
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
 
 function open(i){idx=i;const l=cur();rail();
+ if(!l){$('#stage').innerHTML=`<h2>Coming soon</h2><p class="goal">There are no ${esc(TR[track].name)} lessons in ${esc(LEVELS[level].name)} yet. Pick another topic above.</p>`;$('#chips').innerHTML='';return}
+ const nt=TKEYS.find((k,n)=>n>TKEYS.indexOf(track)&&((LESSONS[level]||{})[k]||[]).length)||TKEYS.find(k=>k!==track&&((LESSONS[level]||{})[k]||[]).length);
  $('#stage').innerHTML=`${l.proj?'<span class="badge">Practical project</span>':''}<h2>${l.title}</h2><p class="goal">${l.goal}</p><div id="body"></div>
- <div class="foot"><button class="btn alt" id="prev" ${i?'':'disabled'}>Back</button><span class="note">Stuck? Ask Sparky. →</span><button class="btn ${store.done[l.id]?'':'alt'}" id="next">${i<L[track].length-1?'Next':track==='elec'?'Go to AI coding':'Back to electronics'}</button></div>`;
+ <div class="foot"><button class="btn alt" id="prev" ${i?'':'disabled'}>Back</button><span class="note">Stuck? Ask Sparky. →</span><button class="btn ${store.done[l.id]?'':'alt'}" id="next">${i<list().length-1?'Next':nt?'Next topic: '+esc(TR[nt].name):'Back to start'}</button></div>`;
  l.run($('#body'));
  $('#prev').onclick=()=>open(idx-1);
- $('#next').onclick=()=>{if(idx<L[track].length-1)open(idx+1);else setTrack(track==='elec'?'code':'elec')};
+ $('#next').onclick=()=>{if(idx<list().length-1)open(idx+1);else if(nt)setTrack(nt);else open(0)};
  $('#chips').innerHTML=l.chips.map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join('');
  $('#gptLesson').href=gptUrl('Can you explain the main idea of this lesson and give me one small practice question?');
  addMsg('t',`Now on: ${l.title}. ${l.goal} Tap a question below or type your own.`)}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){const c=cur().chips[b.dataset.j];ask(c[0],c[1])}};
 
-function setTrack(t){track=t;store.track=t;save();document.querySelectorAll('.switch button').forEach(b=>{b.classList.toggle('on',b.dataset.t===t);b.setAttribute('aria-selected',b.dataset.t===t)});$('#trackNote').textContent=NOTE[t];open(0)}
-document.querySelector('.switch').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==track)setTrack(b.dataset.t)};
+function setTrack(t){if(!TR[t])t=TKEYS[0];track=t;store.track=t;save();const sel=$('#trackSel');sel.value=t;sel.style.borderColor=TR[t].color||'';$('#trackNote').textContent=TR[t].note||'';open(0)}
 
 /* ---------- teacher chat ---------- */
 const log=$('#log');let hist=[],busy=0;
 function addMsg(w,t){const d=document.createElement('div');d.className='m '+w;d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight;return d}
-function gptUrl(q){const l=cur();return 'https://chatgpt.com/?q='+encodeURIComponent(`I'm a total beginner learning ${track==='elec'?'basic electronics':'coding with AI (Python)'}. My lesson is "${l.title}": ${l.goal} Please answer in plain words, in a few short sentences, with one everyday example: ${q}`)}
+function gptUrl(q){const l=cur();return 'https://chatgpt.com/?q='+encodeURIComponent(`I'm a total beginner learning ${TR[track].name}. My lesson is "${l.title}": ${l.goal} Please answer in plain words, in a few short sentences, with one everyday example: ${q}`)}
 function addGpt(q){const a=document.createElement('a');a.className='gpt';a.href=gptUrl(q);a.target='_blank';a.rel='noopener';a.textContent='Check with ChatGPT ↗';log.append(a);log.scrollTop=log.scrollHeight}
 async function ask(q,canned){if(busy)return;addMsg('me',q);const d=addMsg('t','…');busy=1;
  try{
@@ -463,7 +349,7 @@ $('#ubuy').onclick=async()=>{if(!session){$('#upgrade').close();openLogin();retu
  try{const r=await api('/checkout',{});location.href=r.url}catch(e){b.disabled=false;upLabel();toast('Checkout could not open. Please try again.')}};
 async function portal(){try{const r=await api('/portal',{});location.href=r.url}catch(e){toast('Could not open billing. Please try again.')}}
 async function refreshMe(){if(!LIVE)return;const {data}=await sb.auth.getSession();session=data.session;me=null;if(session){try{me=await api('/me')}catch(e){}}renderAcct()}
-function renderAcct(){const a=$('#acct');if(!LIVE){a.innerHTML='';$('#left').textContent='';return}
+function renderAcct(){ladder();const a=$('#acct');if(!LIVE){a.innerHTML='';$('#left').textContent='';return}
  if(!session){a.innerHTML='<button class="abtn" id="aIn">Log in</button>';$('#aIn').onclick=openLogin;$('#left').textContent='Log in free to ask Sparky your own questions.';return}
  const prem=me&&me.plan==='premium';
  a.innerHTML=`<span class="pill ${prem?'prem':''}">${prem?'Premium':'Free'}</span><button class="abtn" id="aPlan">${prem?'Billing':'Upgrade'}</button><button class="abtn ghost" id="aOut">Log out</button>`;
@@ -479,7 +365,7 @@ if(LIVE){
 renderAcct();
 
 addMsg('t','Hi, I\'m Sparky! I\'m your teacher for every lesson. Ask me anything, any time.');
-setTrack(track);prog();
+if(!LEVELS[level].free)level=0;ladder();setTrack(track);prog();
 }
 </script>
 </body>
