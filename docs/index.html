@@ -130,7 +130,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <aside class="chat" id="chat" aria-label="Teacher chat">
     <div class="chead">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#ffd23f"/><circle cx="12" cy="15" r="2.4" fill="#18181b"/><circle cx="22" cy="15" r="2.4" fill="#18181b"/><path d="M11 21q6 5 12 0" stroke="#18181b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-      <div><h3>Ask Sparky</h3><small>Your teacher. No question is too small.</small></div>
+      <div><h3>Ask AK</h3><small>Your teacher. No question is too small.</small></div>
     </div>
     <div class="log" id="log"></div>
     <div class="chips" id="chips"></div>
@@ -199,8 +199,8 @@ dialog h2{font-size:28px;margin-bottom:6px}
   <p class="say" id="lmsg" style="font-size:16px"></p></dialog>
 <dialog id="upgrade" aria-labelledby="ut"><button class="dx" data-close aria-label="Close">×</button>
   <h2 id="ut">Go Premium</h2><p class="note" id="uwhy"></p>
-  <div class="plans"><div class="plan"><h3>Free</h3><ul><li id="ufreelv">Very basic level</li><li>Sparky: <span id="ufree">10</span> questions a day</li><li>Check with ChatGPT</li></ul></div>
-  <div class="plan p"><h3>Premium</h3><ul><li>All 6 levels, all topics</li><li>Sparky: lots more questions</li><li>Every practical project</li><li>Cancel any time</li></ul></div></div>
+  <div class="plans"><div class="plan"><h3>Free</h3><ul><li id="ufreelv">Very basic level</li><li>Ask AK: <span id="ufree">10</span> questions a day</li><li>Check with ChatGPT</li></ul></div>
+  <div class="plan p"><h3>Premium</h3><ul><li>All 6 levels, all topics</li><li>Ask AK: lots more questions</li><li>Every practical project</li><li>Cancel any time</li></ul></div></div>
   <div id="wlw" hidden><label class="note" for="wlemail">Your email</label><input class="field" id="wlemail" type="email" autocomplete="email" placeholder="you@email.com" style="margin:4px 0 10px"></div>
   <button class="btn" id="ubuy" style="width:100%">Upgrade</button><p class="note" id="unote" style="text-align:center">Secure payment by Stripe. We never see your card.</p></dialog>
 <style>
@@ -472,7 +472,7 @@ function py(el,code,o={}){const parts=o.board||[],sc=o.scenarios||[];let tok=0;
  el.innerHTML=`<div class="pyw${parts.length?' hasb':''}"><div class="pyl"><textarea class="code" spellcheck="false" aria-label="Python code">${esc(code)}</textarea>
   ${sc.length>1?`<label class="note scl">Try it when: <select class="field scs">${sc.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('')}</select></label>`:''}
   ${o.inputs?`<label class="note" style="display:block;margin-top:8px">When the program asks questions, type these answers (one per line):<textarea class="field ans" rows="2">${esc(o.inputs.join('\n'))}</textarea></label>`:''}
-  <div class="row" style="margin-top:10px"><button class="btn run" style="flex:none">▶ Run</button><button class="btn alt rs" style="flex:none">Reset code</button><button class="btn alt why" style="flex:none;display:none">Ask Sparky about this error</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn run" style="flex:none">▶ Run</button><button class="btn alt rs" style="flex:none">Reset code</button><button class="btn alt why" style="flex:none;display:none">Ask AK about this error</button></div>
   <div class="out" aria-live="polite">Press Run.</div><p class="say msg"></p></div>
   ${parts.length?`<div class="board"><div class="clock">time: 0.0 s</div>${PICO}<div class="parts">${parts.map(partHTML).join('')}</div></div>`:''}</div>`;
  const ta=el.querySelector('textarea.code'),out=el.querySelector('.out'),why=el.querySelector('.why'),msg=el.querySelector('.pyl > .msg');let lastErr='';
@@ -623,7 +623,7 @@ function runPy(src,inputs){const vars={},out=[];let ii=0;const lines=src.split('
 
 function runner(el,code,opt={}){el.innerHTML=`<textarea class="code" spellcheck="false" aria-label="Python code">${esc(code)}</textarea>
   ${opt.input?'<label class="note" style="display:block;margin-top:10px">When the program asks a question, it will type this answer:<input class="field ans" value="Sam" style="margin-top:4px"></label>':''}
-  <div class="row" style="margin-top:10px"><button class="btn run" style="flex:none">Run</button>${opt.reset?'<button class="btn alt rs" style="flex:none">Reset</button>':''}<button class="btn alt why" style="flex:none;display:none">Ask Sparky about this error</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn run" style="flex:none">Run</button>${opt.reset?'<button class="btn alt rs" style="flex:none">Reset</button>':''}<button class="btn alt why" style="flex:none;display:none">Ask AK about this error</button></div>
   <div class="out" aria-live="polite">Press Run to see the result.</div>`;
   const ta=$('textarea',el),out=$('.out',el),why=$('.why',el);let lastErr='';
   $('.run',el).onclick=()=>{try{const ans=opt.input?[$('.ans',el).value]:[];const r=runPy(ta.value,ans);out.textContent=r.join('\n')||'(nothing printed)';why.style.display='none';opt.ok&&opt.ok(r,ta.value)}catch(e){lastErr=e.text||String(e);out.innerHTML='<span class="err">'+esc(lastErr)+'</span>';why.style.display=''}};
@@ -656,7 +656,7 @@ function open(i){idx=i;const l=cur();rail();
  ${l.run?`<section class="sec">${l.learn?sh(l.proj?'Build it':'Try it'):''}<div id="body"></div></section>`:''}
  ${l.life?`<section class="sec">${sh('In real life')}<div class="life">${l.life.map(x=>`<div class="lf">${ICON(x[0])}<span>${x[1]}</span></div>`).join('')}</div></section>`:''}
  ${l.check?`<section class="sec">${sh('Check yourself')}<div id="chk"></div></section>`:''}
- <div class="foot"><button class="btn alt" id="prev" ${i?'':'disabled'}>Back</button><span class="note">Stuck? Ask Sparky. →</span><button class="btn ${store.done[l.id]?'':'alt'}" id="next">${i<list().length-1?'Next':nt?'Next topic: '+esc(TR[nt].name):'Back to start'}</button></div>`;
+ <div class="foot"><button class="btn alt" id="prev" ${i?'':'disabled'}>Back</button><span class="note">Stuck? Ask AK. →</span><button class="btn ${store.done[l.id]?'':'alt'}" id="next">${i<list().length-1?'Next':nt?'Next topic: '+esc(TR[nt].name):'Back to start'}</button></div>`;
  if(l.run)l.run($('#body'));if(l.check)quiz($('#chk'),l.check,l.id,'c');$('#stage').scrollIntoView&&window.scrollY>200&&$('#stage').scrollIntoView({block:'start'});
  $('#prev').onclick=()=>open(idx-1);
  $('#next').onclick=()=>{if(idx<list().length-1)open(idx+1);else if(nt)setTrack(nt);else open(0)};
@@ -676,18 +676,18 @@ async function ask(q,canned){if(busy)return;addMsg('me',q);const d=addMsg('t','�
  try{
   if(canned){d.textContent=canned;return}
   if(!LIVE){d.textContent='The live teacher is not switched on yet. Try a quick question below, or check with ChatGPT.';return}
-  if(!session){d.textContent='Log in (free) to ask Sparky your own questions. Free accounts get '+(CFG.FREE_PER_DAY||10)+' a day.';addBtn('Log in free',openLogin);return}
+  if(!session){d.textContent='Log in (free) to ask AK your own questions. Free accounts get '+(CFG.FREE_PER_DAY||10)+' a day.';addBtn('Log in free',openLogin);return}
   const r=await api('/ask',{kind:'teacher',lesson:lessonInfo(),question:q,history:hist.slice(-6)});
   d.textContent=r.answer;hist.push({me:1,t:q},{t:r.answer});setLeft(r)
  }catch(e){
   const prem=me&&me.plan==='premium';
   if(e.code==='limit'){d.textContent=prem?'That is all your questions for today. They come back tomorrow.':'You have used your free questions for today. Premium gives you many more.';if(!prem)addBtn('See Premium',()=>showUpgrade());setLeft({left:0})}
   else if(e.code==='login'){d.textContent='Please log in again.';addBtn('Log in',openLogin)}
-  else d.textContent='Sparky is busy right now. Try again in a minute.'
+  else d.textContent='Ask AK is busy right now. Try again in a minute.'
  }finally{addGpt(q);busy=0;log.scrollTop=log.scrollHeight}}
 function addBtn(label,fn){const b=document.createElement('button');b.className='gpt';b.textContent=label;b.onclick=fn;log.append(b)}
 function lessonInfo(){const l=cur();const strip=x=>String(x).replace(/<[^>]*>/g,'');return{track,trackName:TR[track].name,title:l.title,ctx:((l.ctx||'')+(l.learn?' Key ideas taught: '+l.learn.map(c=>strip(c.h)+': '+strip(c.p)).join(' '):'')).slice(0,1500)}}
-function setLeft(r){if(r==null||r.left==null)return;if(me)me.used=me.limit-r.left;$('#left').textContent=r.left+' Sparky question'+(r.left===1?'':'s')+' left today'+(me&&me.plan==='premium'?'':' (free plan)')}
+function setLeft(r){if(r==null||r.left==null)return;if(me)me.used=me.limit-r.left;$('#left').textContent=r.left+' question'+(r.left===1?'':'s')+' left today for Ask AK'+(me&&me.plan==='premium'?'':' (free plan)')}
 window.ask=ask;
 $('#cform').onsubmit=e=>{e.preventDefault();const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';ask(q)};
 
@@ -716,7 +716,7 @@ $('#ubuy').onclick=async()=>{if(!OPEN)return joinWaitlist();if(!session){$('#upg
 async function portal(){try{const r=await api('/portal',{});location.href=r.url}catch(e){toast('Could not open billing. Please try again.')}}
 async function refreshMe(){if(!LIVE)return;const {data}=await sb.auth.getSession();session=data.session;me=null;if(session){try{me=await api('/me')}catch(e){}}renderAcct()}
 function renderAcct(){ladder();const a=$('#acct');if(!LIVE){a.innerHTML='';$('#left').textContent='';return}
- if(!session){a.innerHTML='<button class="abtn" id="aIn">Log in</button>';$('#aIn').onclick=openLogin;$('#left').textContent='Log in free to ask Sparky your own questions.';return}
+ if(!session){a.innerHTML='<button class="abtn" id="aIn">Log in</button>';$('#aIn').onclick=openLogin;$('#left').textContent='Log in free to ask AK your own questions.';return}
  const prem=me&&me.plan==='premium';
  a.innerHTML=`<span class="pill ${prem?'prem':''}">${prem?'Premium':'Free'}</span><button class="abtn" id="aPlan">${prem?'Billing':OPEN?'Upgrade':'Premium soon'}</button><button class="abtn ghost" id="aOut">Log out</button>`;
  $('#aPlan').onclick=prem?portal:()=>showUpgrade();$('#aOut').onclick=async()=>{await sb.auth.signOut();refreshMe()};
@@ -730,7 +730,7 @@ if(LIVE){
 }
 renderAcct();
 
-addMsg('t','Hi, I\'m Sparky, your teacher at Learn with AK. Less talk, more doing: pick a lesson and let\'s go! Ask me anything, any time.');
+addMsg('t','Hi, I\'m Ask AK, the AI teacher at Learn with AK. Less talk, more doing: pick a lesson and let\'s go! Ask me anything, any time.');
 if(!LEVELS[level].free)level=0;ladder();setTrack(track);prog();
 }
 </script>
