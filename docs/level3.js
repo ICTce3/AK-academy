@@ -61,7 +61,7 @@ elec: [
  life:[['car','Mechanics follow the same steps: look, check power, test parts.'],['factory','Factory repair benches use checklists like this.'],['house','"Is it plugged in?" really is the first question.']],
  check:[['Your circuit does nothing. What do you check first?',['The power','The colour of the wires','The paint'],0,'No power, nothing works.'],
         ['Why change only one thing at a time?',['So you know which change fixed it','It is faster to change everything','Rules say so'],0,'Then you learn the real cause.']],
- chips:[['What if I have tried everything?','Explain to Sparky exactly what you built, what you expected and what happens instead. Describing it often reveals the problem.']]},
+ chips:[['What if I have tried everything?','Explain to Ask AK exactly what you built, what you expected and what happens instead. Describing it often reveals the problem.']]},
 
 {id:'a-e5', title:'Fuses: the safety guard', goal:'A fuse sacrifices itself to save your gadget, and maybe your home.',
  safety:'Never replace a fuse with a bigger one, a wire or foil. The fuse is there to stop fires.',
@@ -203,7 +203,7 @@ for score, expected in tests:
 {id:'a-c6', title:'Project: fix the broken doorbell', proj:true, goal:'This doorbell code has a bug. Find it and fix it, with AI help if you like.',
  learn:[
   {pic:'bug', h:'The complaint', p:'"When someone presses the button once, it says several visitors came!" Run the code with "One visitor" and see it for yourself.'},
-  {pic:'chat', h:'Ask for help the right way', p:'Tell Sparky or your AI: the code, what happens ("one press counts 6 times") and what you expected ("1"). Ask for the smallest fix.'},
+  {pic:'chat', h:'Ask for help the right way', p:'Tell Ask AK or your AI: the code, what happens ("one press counts 6 times") and what you expected ("1"). Ask for the smallest fix.'},
   {pic:'check', h:'Prove it is fixed', p:'Test with all three scenarios. The count must match the number of presses every time.'}],
  run(el){py(el,`from machine import Pin
 import time
