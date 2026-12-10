@@ -9,7 +9,7 @@
      life    "In real life": [['icon', 'Example']]
      check   "Check yourself" questions: [['Question?', ['A','B','C'], 0, 'Why A']]
              (0 = first option is right, 1 = second, and so on)
-     chips   quick questions for Sparky: [['Question?', 'Answer']]
+     chips   quick questions for Ask AK: [['Question?', 'Answer']]
    Tips: change words only inside quotes, and write don't as don\'t.
    ===================================================================== */
 AK.add(0, function (K) {
