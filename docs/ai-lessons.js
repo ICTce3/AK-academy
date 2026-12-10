@@ -417,7 +417,7 @@ return [
   {pic:'tv', h:'The front: what people see', p:'HTML pages (like this academy) hosted for free on <b>GitHub Pages</b>.'},
   {pic:'lock', h:'The back: data and logins', p:'<b>Supabase</b> stores students, plans and progress, and handles logins. A database is a set of organised tables.'},
   {pic:'shield', h:'The helper: secrets stay secret', p:'A <b>Cloudflare Worker</b> keeps secret keys safe, talks to the AI and to <b>Stripe</b> for payments. AI wrote all of it, and you put it together step by step.'}],
- run(el){match(el,[['GitHub Pages','Hosts the website pages (free)'],['Supabase','Database and logins'],['Cloudflare Worker','Private helper that keeps secret keys safe'],['Stripe','Takes payments'],['Groq (AI API)','Gives Sparky\'s answers'],['config.js','Public settings the page reads']],'ai4-1',{ask:'You built all of these! Tap each piece, then its job.'})},
+ run(el){match(el,[['GitHub Pages','Hosts the website pages (free)'],['Supabase','Database and logins'],['Cloudflare Worker','Private helper that keeps secret keys safe'],['Stripe','Takes payments'],['Groq (AI API)','Gives Ask AK\'s answers'],['config.js','Public settings the page reads']],'ai4-1',{ask:'You built all of these! Tap each piece, then its job.'})},
  life:[['phone','Almost every app has a front, a back and helpers.'],['cart','Online shops: pages + database + payments.'],['star','You already run one: Learn with AK.']],
  check:[['Why not put secret keys in the website?',['Anyone can read the website\'s code','It is slower','Websites cannot hold text'],0,'Secrets go in the private helper.'],
         ['What does the database store?',['Students, plans and progress','The page colours','Nothing'],0,'Organised tables of data.']]},
