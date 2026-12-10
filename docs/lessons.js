@@ -36,9 +36,9 @@ AK.levels = [
   {name: 'Very basic',    free: true, about: 'Batteries, bulbs, switches and your first Hello World with AI.'},
   {name: 'Basic',         free: true, about: 'Breadboards, LEDs and resistors. Real Python: variables, decisions and loops. Blink a light with a Pico.'},
   {name: 'Intermediate',  free: true, about: 'Sensors, motors and batteries. Lists and functions. Code that reads sensors, with AI help.'},
-  {name: 'Advanced',      free: true, about: 'Soldering, circuit boards, capacitors and fixing faults. Reading errors and testing AI code.'},
-  {name: 'Very advanced', free: true, about: 'Wireless, smart homes, relays and data logging. Files, dictionaries and automating boring jobs.'},
-  {name: 'Professional',  free: true, about: 'How factories test boards: limits, yield and test scripts. Reviewing AI code like a pro.'}
+  {name: 'Advanced',      free: false, about: 'Soldering, circuit boards, capacitors and fixing faults. Reading errors and testing AI code.'},
+  {name: 'Very advanced', free: false, about: 'Wireless, smart homes, relays and data logging. Files, dictionaries and automating boring jobs.'},
+  {name: 'Professional',  free: false, about: 'How factories test boards: limits, yield and test scripts. Reviewing AI code like a pro.'}
 ];
 
 /* ---------- PICTURES (used by name in lessons, e.g. pic:'battery') ---------- */
