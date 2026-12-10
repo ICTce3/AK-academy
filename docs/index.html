@@ -202,10 +202,55 @@ dialog h2{font-size:28px;margin-bottom:6px}
   <div class="plans"><div class="plan"><h3>Free</h3><ul><li>Very basic level</li><li>Sparky: <span id="ufree">10</span> questions a day</li><li>Check with ChatGPT</li></ul></div>
   <div class="plan p"><h3>Premium</h3><ul><li>All 6 levels as they launch</li><li>Sparky: lots more questions</li><li>Every practical project</li><li>Cancel any time</li></ul></div></div>
   <button class="btn" id="ubuy" style="width:100%">Upgrade</button><p class="note" style="text-align:center">Secure payment by Stripe. We never see your card.</p></dialog>
+<style>
+.ic{width:40px;height:40px;flex:none;color:var(--ink)}.ic.big{width:64px;height:64px}
+.sec{margin-top:26px}.sh{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:12px}
+.sh span{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:16px;flex:none}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.lc{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.lc b{font-family:Fredoka,Nunito,sans-serif;font-size:19px;font-weight:600;display:block;margin-bottom:4px}.lc p{margin:0;font-size:16px}
+.lp{flex:none;color:var(--cu)}.lp .ic{color:var(--cu)}.lc .lp svg:not(.ic){width:120px;height:auto}
+.life{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.lf{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px;border:2px dashed var(--line);font-weight:700;font-size:15px}
+.lf .ic{width:34px;height:34px;color:var(--teal)}
+.safety{display:flex;gap:12px;align-items:center;background:#fff3cd;color:#5a4300;border:2px solid #f0c94a;border-radius:16px;padding:10px 14px;margin:6px 0 4px}
+.safety p{margin:0}.safety .ic{color:#b07d00}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.col{display:flex;flex-direction:column;gap:8px}
+.col button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.col button.sel{border-color:var(--teal);background:var(--teal);color:#fff}.col button.got{background:var(--glow);border-color:var(--glow);color:#18181b}
+.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.row button.on{border-color:var(--ink)}
+.sl{display:block;margin-bottom:12px;font-weight:700}.sl span{display:block}
+.big{font-family:Fredoka,Nunito,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.1;margin-top:6px}
+.labpic svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.spot{display:flex;flex-direction:column;background:#18181b;border-radius:14px;padding:8px;overflow-x:auto}
+.spot button{display:flex;gap:12px;text-align:left;color:#f2f0ea;border-radius:8px;padding:4px 8px;min-height:36px;align-items:center}
+.spot button:hover{background:#2a2a30}.spot .ln{color:#888;width:22px;flex:none;text-align:right;font:13px ui-monospace,monospace}
+.spot code{font:15px ui-monospace,Menlo,Consolas,monospace;white-space:pre}.spot .good{background:#1f5f3a}.spot .bad{background:#6b2424}
+.pyw{display:grid;gap:16px}.pyw.hasb{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}@media(max-width:760px){.pyw.hasb{grid-template-columns:minmax(0,1fr)}}
+.pyw textarea.code{min-height:260px;white-space:pre;overflow-wrap:normal;overflow-x:auto;tab-size:4}.pyw .out{max-height:260px;overflow-y:auto}.scl{display:block;margin-top:8px}.scs{width:auto;display:inline-block;padding:6px 10px}
+.board{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px;align-self:start}
+.clock{font:700 14px ui-monospace,monospace;color:var(--mute);margin-bottom:6px}.pico{width:100%;max-width:240px;display:block;margin:0 auto 10px}
+.parts{display:flex;flex-direction:column;gap:8px}.part{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;background:var(--card)}
+.pl{display:flex;flex-direction:column;line-height:1.2;flex:1}.pl small{color:var(--mute);font-weight:700}
+.pv{width:36px;height:36px;flex:none;display:grid;place-items:center}
+.pv.led{border-radius:50%;border:3px solid var(--ink);background:color-mix(in srgb,var(--c) calc(var(--on,0)*100%),#444);box-shadow:0 0 calc(var(--on,0)*22px) var(--c);transition:background .08s,box-shadow .08s}
+.pv .ic{width:30px;height:30px}.part.on .buz .ic{color:var(--cu);animation:pulse .3s infinite}.part.on .mot .ic{color:var(--teal);animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pv.sen{width:60px;height:14px;border-radius:8px;background:var(--line);overflow:hidden;display:block}.pv.sen i{display:block;height:100%;background:var(--glow);width:0}
+.sv{font:700 13px ui-monospace,monospace;color:var(--mute);min-width:44px;text-align:right}
+.pv.btnp{width:28px;height:28px;border-radius:50%;background:#888;border:3px solid var(--ink)}.part.on .btnp{background:var(--cu);transform:scale(.9)}
+</style>
 <div class="toast" id="toast" role="status"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 15l-5.6 3 1.3-6.2L1 7.5l6.3-.7z" fill="#ffd23f"/></svg><span>Star earned!</span></div>
 
 <script src="config.js"></script>
 <script src="lessons.js"></script>
+<script src="level0.js"></script>
+<script src="level1.js"></script>
+<script src="level2.js"></script>
+<script src="level3.js"></script>
+<script src="level4.js"></script>
+<script src="level5.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -224,8 +269,251 @@ async function api(path,body){const {data}=await sb.auth.getSession();const t=da
  const r=await fetch(CFG.WORKER_URL.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign({code:j.error||'http',status:r.status},j);return j}
 
+/* ---------- lesson activity builders (used by the level files) ---------- */
+const ICON=(k,cls='ic')=>{const I=window.AK&&AK.icons;return I&&I[k]?`<svg viewBox="0 0 48 48" aria-hidden="true" class="${cls}">${I[k]}</svg>`:''};
+const pic=p=>!p?'':String(p).trim().startsWith('<')?p:ICON(p,'ic big');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===i))[a[0],a[1]]=[a[1],a[0]];return a}
+const msgOf=el=>el.querySelector(':scope > .msg');
+
+function order(el,steps,id,o={}){const sh=shuffle(steps.map((s,i)=>i));let pick=[];
+ el.innerHTML=`<p class="say" style="margin:0 0 12px">${o.ask||'Tap the steps in the right order.'}</p><div class="two"><div class="steps">${sh.map(i=>`<button data-i="${i}">${steps[i]}</button>`).join('')}</div><div><ol class="ord"></ol><button class="btn alt clr">Start again</button></div></div><p class="say msg"></p>`;
+ const draw=()=>{el.querySelector('.ord').innerHTML=pick.map(i=>`<li>${steps[i]}</li>`).join('');el.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('used',pick.includes(+b.dataset.i)))};
+ el.querySelector('.steps').onclick=e=>{const b=e.target.closest('button');if(!b||pick.includes(+b.dataset.i))return;pick.push(+b.dataset.i);draw();
+  if(pick.length===steps.length){const ok=pick.every((v,i)=>v===i);msgOf(el).innerHTML=ok?'<span class="ok">Perfect order!</span> '+(o.ok||''):'<span class="no">Not quite.</span> '+(o.bad||'Think: what has to happen first?')+' Tap "Start again".';if(ok)done(id)}};
+ el.querySelector('.clr').onclick=()=>{pick=[];draw();msgOf(el).textContent=''}}
+
+function sort(el,spec,id){const ord=shuffle(spec.items.map((x,i)=>i)),got={};
+ el.innerHTML=`<p class="say" style="margin:0 0 12px">${spec.ask||'Which group does each one belong to?'}</p><div class="grid">${ord.map(i=>`<div class="tile">${spec.items[i][3]?ICON(spec.items[i][3]):''}<b>${spec.items[i][0]}</b><div class="row">${spec.bins.map((b,j)=>`<button data-i="${i}" data-g="${j}">${b}</button>`).join('')}</div><div class="note r" data-r="${i}"></div></div>`).join('')}</div><p class="say msg"></p>`;
+ el.onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const i=+b.dataset.i,it=spec.items[i],ok=+b.dataset.g===it[1];if(!(i in got))got[i]=ok;
+  el.querySelector(`[data-r="${i}"]`).innerHTML=`<span class="${ok?'ok':'no'}">${ok?'Right!':'Not quite.'}</span> ${it[2]||''}`;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  const n=Object.keys(got).length,r=Object.values(got).filter(Boolean).length;msgOf(el).textContent=n<ord.length?`${n} of ${ord.length} done`:`All done! You got ${r} of ${ord.length} right first time.`;if(n===ord.length)done(id)}}
+
+function match(el,pairs,id,o={}){const Lo=shuffle(pairs.map((p,i)=>i)),Ro=shuffle(pairs.map((p,i)=>i));let sel=null,got=0;
+ el.innerHTML=`<p class="say" style="margin:0 0 12px">${o.ask||'Tap one on the left, then its partner on the right.'}</p><div class="mt"><div class="col">${Lo.map(i=>`<button data-s="l" data-i="${i}">${pairs[i][0]}</button>`).join('')}</div><div class="col">${Ro.map(i=>`<button data-s="r" data-i="${i}">${pairs[i][1]}</button>`).join('')}</div></div><p class="say msg"></p>`;
+ el.onclick=e=>{const b=e.target.closest('button[data-s]');if(!b||b.classList.contains('got'))return;
+  if(b.dataset.s==='l'){el.querySelectorAll('[data-s=l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;return}
+  if(!sel){msgOf(el).textContent='First tap one on the left.';return}
+  if(sel.dataset.i===b.dataset.i){sel.classList.add('got');b.classList.add('got');sel.classList.remove('sel');got++;msgOf(el).innerHTML=got===pairs.length?'<span class="ok">All matched!</span> '+(o.ok||''):'<span class="ok">Match!</span> '+(pairs[+b.dataset.i][2]||'');sel=null;if(got===pairs.length)done(id)}
+  else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);msgOf(el).innerHTML='<span class="no">Not that one.</span> Try again.'}}}
+
+function lab(el,spec,id){
+ el.innerHTML=`${spec.ask?`<p class="say" style="margin:0 0 12px">${spec.ask}</p>`:''}<div class="two"><div>${spec.inputs.map(x=>`<label class="sl"><span>${x.label}: <b data-v="${x.k}"></b></span><input type="range" data-k="${x.k}" min="${x.min}" max="${x.max}" step="${x.step||1}" value="${x.val}"></label>`).join('')}<div class="big"></div><p class="note sub"></p></div><div class="labpic"></div></div><p class="say msg"></p>`;
+ const up=()=>{const v={};el.querySelectorAll('input[data-k]').forEach(i=>v[i.dataset.k]=+i.value);
+  spec.inputs.forEach(x=>{el.querySelector(`[data-v="${x.k}"]`).textContent=(x.fmt?x.fmt(v[x.k]):v[x.k])+(x.unit?' '+x.unit:'')});
+  const r=spec.calc(v)||{};el.querySelector('.big').innerHTML=r.big||'';el.querySelector('.sub').innerHTML=r.sub||'';msgOf(el).innerHTML=r.msg||'';if(spec.pic)el.querySelector('.labpic').innerHTML=spec.pic(v,r);if(r.ok)done(id)};
+ el.addEventListener('input',up);up()}
+
+function flip(el,cards,id){const seen=new Set();
+ const face=(c,open)=>open?`<strong>${c[0]}</strong><span>${c[1]}</span>`:`${c[2]?ICON(c[2]):''}<strong>${c[0]}</strong><span class="note">Tap to flip</span>`;
+ el.innerHTML=`<div class="grid">${cards.map((c,i)=>`<button class="flip" data-i="${i}">${face(c,0)}</button>`).join('')}</div><p class="say msg"></p>`;
+ el.onclick=e=>{const b=e.target.closest('.flip');if(!b)return;const i=+b.dataset.i;b.classList.toggle('open');b.innerHTML=face(cards[i],b.classList.contains('open'));seen.add(i);msgOf(el).textContent=seen.size<cards.length?`${seen.size} of ${cards.length} opened`:'All opened! Can you say them without looking?';if(seen.size===cards.length)done(id)}}
+
+function spot(el,spec,id){const lines=spec.code.split('\n');
+ el.innerHTML=`<p class="say" style="margin:0 0 10px">${spec.ask||'Tap the line with the mistake.'}</p><div class="spot">${lines.map((l,i)=>`<button data-l="${i+1}"><span class="ln">${i+1}</span><code>${esc(l)||'&nbsp;'}</code></button>`).join('')}</div><p class="say msg"></p>`;
+ el.querySelector('.spot').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.l===spec.line;b.classList.add(ok?'good':'bad');msgOf(el).innerHTML=ok?'<span class="ok">Found it!</span> '+spec.why:'<span class="no">That line is fine.</span> '+(spec.hint||'Read each line slowly.');if(ok)done(id)}}
+
+function promptLab(el,spec,id){const S=spec.slots;let sel=S.map(s=>s[1].length-1);
+ el.innerHTML=`${spec.ask?`<p class="say" style="margin:0 0 12px">${spec.ask}</p>`:''}<div class="slots">${S.map((s,i)=>`<div class="slot"><b>${s[0]}</b><div class="row pick" data-s="${i}">${s[1].map((o,j)=>`<button data-j="${j}">${o[0]}</button>`).join('')}</div></div>`).join('')}</div>
+ <p class="note" style="margin-top:14px">Your prompt</p><pre class="code pp"></pre><div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span class="meter" style="flex:1"><i></i></span><b class="ms"></b></div>
+ <div class="row" style="margin-top:12px"><button class="btn go" style="flex:none">Send to AI</button></div><pre class="code ai" style="display:none;margin-top:12px;background:var(--bg);color:var(--ink);border:2px solid var(--teal)"></pre>`;
+ const max=S.reduce((a,s)=>a+Math.max(...s[1].map(o=>o[1])),0);
+ const text=()=>S.map((s,i)=>s[1][sel[i]][0]).filter(t=>!t.startsWith('(')).join(' ');
+ const score=()=>Math.round(S.reduce((a,s,i)=>a+s[1][sel[i]][1],0)/max*100);
+ const up=()=>{el.querySelectorAll('.pick').forEach(r=>r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.j===sel[r.dataset.s])));el.querySelector('.pp').textContent=text();const sc=score();el.querySelector('.meter i').style.width=sc+'%';el.querySelector('.ms').textContent=sc>=100?'Crystal clear':sc>=60?'Getting there':'Too vague'};
+ el.querySelector('.slots').onclick=e=>{const b=e.target.closest('button[data-j]');if(!b)return;sel[b.closest('.pick').dataset.s]=+b.dataset.j;up()};
+ el.querySelector('.go').onclick=async()=>{const box=el.querySelector('.ai');box.style.display='';const sc=score();
+  if(sc<100){box.textContent='The AI would have to guess a lot here. Pick the clearer options until the bar is full, then send.';return}
+  if(!(LIVE&&session)){box.textContent=(spec.demo||'')+(LIVE?'\n\n(Log in free to send your own prompt to the real AI.)':'');done(id);return}
+  box.textContent='Thinking…';try{const r=await api('/ask',{kind:spec.kind||'teacher',lesson:lessonInfo(),question:text()});setLeft(r);box.textContent=r.answer;done(id)}catch(e){box.textContent=(e.code==='limit'?'You have used today\'s AI questions. Here is a typical answer:\n\n':'The AI is busy. Here is a typical answer:\n\n')+(spec.demo||'');done(id)}};
+ up()}
+
+/* ---------- real Python in the browser (Pyodide) + pretend Pico board ---------- */
+const PYO=[CFG.PYODIDE_URL||'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/','https://cdn.jsdelivr.net/npm/pyodide@0.29.5/'].map(u=>new URL(u,location.href).href);
+const PY_SETUP=String.raw`
+import sys, json, time, builtins, types, traceback, random
+class _Stop(Exception): pass
+_S = {}
+def _now(): return round(_S['t'], 3)
+def _step(spec, t):
+    if isinstance(spec, (int, float)): return spec
+    v = 0
+    for pair in spec:
+        if t >= pair[0]: v = pair[1]
+    return v
+def _sim_reset(cfg):
+    cfg = dict(cfg) if cfg else {}
+    _S.clear()
+    _S.update(t=0.0, ev=[], out=[], inputs=[str(x) for x in cfg.get('inputs', [])],
+              sensors={str(k): v for k, v in dict(cfg.get('sensors', {})).items()},
+              buttons={str(k): v for k, v in dict(cfg.get('buttons', {})).items()},
+              limit=float(cfg.get('limit', 30)), stopped=False)
+    random.seed(7)
+    for name, text in dict(cfg.get('files', {})).items():
+        with open(name, 'w') as f: f.write(text)
+def _sleep(s=0):
+    try: s = float(s)
+    except Exception: raise TypeError("time.sleep() needs a number of seconds, like time.sleep(1)")
+    if s < 0: raise ValueError("time.sleep() can't use a negative number")
+    _S['t'] += s
+    if _S['t'] > _S['limit']:
+        _S['t'] = _S['limit']
+        raise _Stop()
+time.sleep = _sleep
+time.sleep_ms = lambda ms: _sleep(ms / 1000)
+time.ticks_ms = lambda: int(_S['t'] * 1000)
+time.ticks_diff = lambda a, b: a - b
+sys.modules['utime'] = time
+def _print(*a, sep=' ', end='\n', file=None, flush=False):
+    text = sep.join(str(x) for x in a)
+    if file is not None and file not in (sys.stdout, sys.stderr):
+        file.write(text + end)
+        return
+    _S['out'].append([_now(), text])
+    if len(_S['out']) > 3000: raise _Stop()
+builtins.print = _print
+def _input(prompt=''):
+    v = _S['inputs'].pop(0) if _S['inputs'] else ''
+    _S['out'].append([_now(), str(prompt) + v])
+    return v
+builtins.input = _input
+class Pin:
+    OUT = 1; IN = 0; PULL_UP = 2; PULL_DOWN = 3
+    def __init__(self, id, mode=1, pull=None, value=None):
+        self.id = str(id); self.mode = mode; self._v = 0
+        if value is not None: self.value(value)
+    def value(self, v=None):
+        if v is None:
+            if self.mode == Pin.IN:
+                spans = _S['buttons'].get(self.id, [])
+                return 1 if any(s <= _S['t'] < e for s, e in spans) else 0
+            return self._v
+        self._v = 1 if v else 0
+        _S['ev'].append([_now(), 'pin', self.id, self._v])
+    def __call__(self, v=None): return self.value(v)
+    def on(self): self.value(1)
+    def off(self): self.value(0)
+    def high(self): self.value(1)
+    def low(self): self.value(0)
+    def toggle(self): self.value(0 if self._v else 1)
+class ADC:
+    def __init__(self, id): self.id = id.id if isinstance(id, Pin) else str(id)
+    def read_u16(self):
+        v = int(_step(_S['sensors'].get(self.id, 0), _S['t']))
+        return max(0, min(65535, v))
+class PWM:
+    def __init__(self, pin, freq=1000, duty_u16=None):
+        self.id = pin.id if isinstance(pin, Pin) else str(pin); self._d = 0; self._f = freq
+        if duty_u16 is not None: self.duty_u16(duty_u16)
+    def freq(self, f=None):
+        if f is None: return self._f
+        self._f = int(f)
+    def duty_u16(self, d=None):
+        if d is None: return self._d
+        self._d = max(0, min(65535, int(d)))
+        _S['ev'].append([_now(), 'pwm', self.id, round(self._d / 65535, 3)])
+    def deinit(self): self.duty_u16(0)
+machine = types.ModuleType('machine')
+machine.Pin = Pin; machine.ADC = ADC; machine.PWM = PWM
+sys.modules['machine'] = machine
+_OK = (int, float, str, bool, list, dict, tuple)
+def _sim_run(code):
+    g = {'__name__': '__main__'}
+    err = None
+    try:
+        exec(compile(code, 'your_code.py', 'exec'), g)
+    except _Stop:
+        _S['stopped'] = True
+    except SyntaxError as e:
+        err = {'type': type(e).__name__, 'line': e.lineno, 'msg': e.msg}
+    except Exception as e:
+        line = None
+        for fr in traceback.extract_tb(e.__traceback__):
+            if fr.filename == 'your_code.py': line = fr.lineno
+        err = {'type': type(e).__name__, 'line': line, 'msg': str(e)}
+    gv = {}
+    for k, v in g.items():
+        if not k.startswith('_') and isinstance(v, _OK):
+            try:
+                json.dumps(v); gv[k] = v
+            except Exception:
+                gv[k] = str(v)
+    return json.dumps({'out': _S['out'], 'ev': _S['ev'], 'err': err, 't': _now(), 'stopped': _S['stopped'], 'g': gv})
+`;
+let pyw=null,pyReady=null,pyJob=null;
+function pyWorker(){if(pyReady)return pyReady;
+ const src=`let py;self.onmessage=async e=>{const m=e.data;
+  if(m.type==='boot'){for(const base of m.bases){try{importScripts(base+'pyodide.js');py=await loadPyodide({indexURL:base});py.runPython(m.setup);postMessage({type:'ready'});return}catch(err){}}postMessage({type:'bootfail'});return}
+  if(m.type==='run'){try{py.globals.set('_CODE',m.code);py.globals.set('_CFG',py.toPy(m.cfg));postMessage({type:'done',res:JSON.parse(py.runPython('_sim_reset(_CFG)\\n_sim_run(_CODE)'))})}catch(err){postMessage({type:'done',res:{out:[],ev:[],err:{type:'Error',msg:String(err)}}})}}};`;
+ pyw=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+ pyReady=new Promise((res,rej)=>{pyw.onmessage=e=>{const d=e.data;if(d.type==='ready')res();else if(d.type==='bootfail')rej(new Error('boot'));else if(d.type==='done'&&pyJob){const j=pyJob;pyJob=null;clearTimeout(j.timer);j.res(d.res)}}});
+ pyReady.catch(()=>{pyReady=null;try{pyw.terminate()}catch(e){}pyw=null});
+ pyw.postMessage({type:'boot',bases:PYO,setup:PY_SETUP});return pyReady}
+function pyRun(code,cfg){return pyWorker().then(()=>new Promise(res=>{pyJob={res,timer:setTimeout(()=>{try{pyw.terminate()}catch(e){}pyw=null;pyReady=null;const j=pyJob;pyJob=null;j&&j.res({out:[],ev:[],err:{type:'TooLong',msg:'Your program kept running without a pause, so it was stopped. Inside a while loop, add time.sleep(...) so it can take a breath.'}})},8000)};pyw.postMessage({type:'run',code,cfg})}))}
+const PYTIP={SyntaxError:'Python could not read this line. Look for a missing bracket ( ), a missing quote " or a missing colon : at the end of if / for / while / def lines.',IndentationError:'The spaces at the start of a line are wrong. Lines inside if / for / while / def need 4 spaces more than the line above them.',NameError:'Python does not know this name. Check the spelling and capital letters, and make sure you created it before you used it.',TypeError:'Two things that do not fit together, like adding text and a number. str() turns a number into text; int() turns text into a number.',ValueError:'The value is the wrong kind, for example int("hello").',ZeroDivisionError:'Something was divided by zero.',IndexError:'You asked for a list position that does not exist. Remember: lists start counting at 0.',KeyError:'That name is not in the dictionary. Check the spelling.',AttributeError:'That thing does not have this ability. Check the spelling after the dot.',FileNotFoundError:'That file does not exist yet. Check its name, or write it first.',TooLong:''};
+const stepAt=(spec,t)=>{if(typeof spec==='number')return spec;let v=0;for(const p of spec||[])if(t>=p[0])v=p[1];return v};
+const PICO=`<svg viewBox="0 0 120 54" class="pico" aria-hidden="true"><rect x="2" y="6" width="116" height="42" rx="5" fill="#1f7a3a"/><rect x="0" y="21" width="10" height="12" rx="2" fill="#bbb"/>${Array.from({length:20},(_,i)=>`<circle cx="${14+i*5.2}" cy="10" r="1.4" fill="#e7c76b"/><circle cx="${14+i*5.2}" cy="44" r="1.4" fill="#e7c76b"/>`).join('')}<rect x="48" y="19" width="22" height="16" rx="2" fill="#222"/><text x="86" y="30" font-size="7" fill="#fff" font-family="sans-serif">Pico</text></svg>`;
+function partHTML(p){const lbl=`<span class="pl"><b>${p.label}</b><small>${p.pin==='LED'?'built-in LED':'GP'+p.pin}</small></span>`;
+ const v={led:`<span class="pv led" style="--c:${p.color||'#ff3b30'}"></span>`,buzzer:`<span class="pv buz">${ICON('bell')}</span>`,motor:`<span class="pv mot">${ICON('fan')}</span>`,sensor:`<span class="pv sen"><i></i></span>`,button:`<span class="pv btnp"></span>`}[p.type]||'';
+ return `<div class="part" data-pin="${p.pin}" data-type="${p.type}">${v}${lbl}${p.type==='sensor'?'<span class="sv"></span>':''}</div>`}
+
+function py(el,code,o={}){const parts=o.board||[],sc=o.scenarios||[];let tok=0;
+ el.innerHTML=`<div class="pyw${parts.length?' hasb':''}"><div class="pyl"><textarea class="code" spellcheck="false" aria-label="Python code">${esc(code)}</textarea>
+  ${sc.length>1?`<label class="note scl">Try it when: <select class="field scs">${sc.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('')}</select></label>`:''}
+  ${o.inputs?`<label class="note" style="display:block;margin-top:8px">When the program asks questions, type these answers (one per line):<textarea class="field ans" rows="2">${esc(o.inputs.join('\n'))}</textarea></label>`:''}
+  <div class="row" style="margin-top:10px"><button class="btn run" style="flex:none">▶ Run</button><button class="btn alt rs" style="flex:none">Reset code</button><button class="btn alt why" style="flex:none;display:none">Ask Sparky about this error</button></div>
+  <div class="out" aria-live="polite">Press Run.</div><p class="say msg"></p></div>
+  ${parts.length?`<div class="board"><div class="clock">time: 0.0 s</div>${PICO}<div class="parts">${parts.map(partHTML).join('')}</div></div>`:''}</div>`;
+ const ta=el.querySelector('textarea.code'),out=el.querySelector('.out'),why=el.querySelector('.why'),msg=el.querySelector('.pyl > .msg');let lastErr='';
+ const scen=()=>sc.length?sc[+(el.querySelector('.scs')||{value:0}).value]||sc[0]:{};
+ const drawParts=(state,t)=>{const s=scen();el.querySelectorAll('.part').forEach(d=>{const pin=d.dataset.pin,ty=d.dataset.type,v=state[pin]||0;
+  if(ty==='led')d.querySelector('.pv').style.setProperty('--on',v);
+  if(ty==='buzzer'||ty==='motor')d.classList.toggle('on',v>0);
+  if(ty==='sensor'){const val=stepAt((s.sensors||{})[pin]||0,t);d.querySelector('.sen i').style.width=Math.round(val/65535*100)+'%';d.querySelector('.sv').textContent=val}
+  if(ty==='button'){const on=((s.buttons||{})[pin]||[]).some(([a,b])=>t>=a&&t<b);d.classList.toggle('on',on)}})};
+ const show=(r,t0)=>{const my=++tok;const ev=r.ev||[],lines=r.out||[];const T=Math.max(r.t||0,...ev.map(e=>e[0]),...lines.map(x=>x[0]),0);const state={};
+  const finish=()=>{if(my!==tok)return;
+   if(r.err){lastErr=`${r.err.type}${r.err.line?' on line '+r.err.line:''}: ${r.err.msg}`;out.innerHTML=esc(lines.map(x=>x[1]).join('\n'))+(lines.length?'\n':'')+`<span class="err">${esc(lastErr)}${PYTIP[r.err.type]?'\nTip: '+esc(PYTIP[r.err.type]):''}</span>`;why.style.display='';msg.textContent='';return}
+   why.style.display='none';if(!lines.length)out.textContent='(the program ran, but printed nothing)';
+   if(r.stopped)out.textContent+=`\n[simulation stopped after ${r.t} seconds]`;
+   if(o.check){let c;try{c=o.check(r,ta.value,scen())}catch(e){c=false}if(c===true){msg.innerHTML='<span class="ok">It works!</span> '+(o.ok||'');if(o.id)done(o.id)}else msg.innerHTML=c?(ta.value.trim()===code.trim()?'<b>Your turn:</b> '+String(c).replace(/^Challenge:\s*/,''):'<span class="no">Almost.</span> '+c):''}};
+  if(!parts.length||T===0){ev.forEach(e=>{state[e[2]]=e[3]});drawParts(state,T);out.textContent=lines.map(x=>x[1]).join('\n');finish();return}
+  out.textContent='';const speed=Math.max(1,T/10),start=performance.now();let ei=0,oi=0;
+  const frame=now=>{if(my!==tok)return;const t=Math.min(T,(now-start)/1000*speed);
+   while(ei<ev.length&&ev[ei][0]<=t){const e=ev[ei++];state[e[2]]=e[3]}
+   let add='';while(oi<lines.length&&lines[oi][0]<=t)add+=(out.textContent||add?'\n':'')+lines[oi++][1];if(add){out.textContent+=add;out.scrollTop=out.scrollHeight}
+   el.querySelector('.clock').textContent=`time: ${t.toFixed(1)} s`;drawParts(state,t);
+   if(t<T)requestAnimationFrame(frame);else{while(oi<lines.length)out.textContent+=(out.textContent?'\n':'')+lines[oi++][1];finish()}};
+  requestAnimationFrame(frame)};
+ const run=()=>{tok++;msg.textContent='';why.style.display='none';if(o.placeholder&&ta.value.trim()===code.trim()){out.textContent='First write your prompt and get code from the AI (step 1). Then press Run.';return}out.textContent=pyReady?'Running…':'Starting Python… the first time takes a few seconds.';
+  const s=scen(),cfg={sensors:s.sensors||{},buttons:s.buttons||{},files:Object.assign({},o.files||{},s.files||{}),limit:o.limit||20,inputs:o.inputs?el.querySelector('.ans').value.split('\n'):[]};
+  pyRun(ta.value,cfg).then(r=>show(r)).catch(()=>{out.innerHTML='<span class="err">Python could not start. Check your internet connection and press Run again.</span>'})};
+ el.querySelector('.run').onclick=run;
+ el.querySelector('.rs').onclick=()=>{ta.value=code;out.textContent='Press Run.';msg.textContent=''};
+ why.onclick=()=>ask(`My code:\n${ta.value}\nThe error: ${lastErr}\nWhat is wrong, in simple words?`);
+ const scs=el.querySelector('.scs');if(scs)scs.onchange=()=>drawParts({},0);
+ drawParts({},0);return ta}
+
+function aiProject(el,spec){
+ el.innerHTML=`<p class="say" style="margin:0 0 6px">1. Write your prompt</p>${spec.ask?`<p class="note">${spec.ask}</p>`:''}<textarea class="field up" rows="4" placeholder="${esc(spec.placeholder||'Describe what you want, which parts are connected to which pins, and your level.')}"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn get" style="flex:none">Get code from AI</button><button class="btn alt ex" style="flex:none">Show an example answer</button></div><p class="note aim"></p>
+ <p class="say">2. Run it and test it</p><div class="pyx"></div>`;
+ const ta=py(el.querySelector('.pyx'),spec.start||'# The code will appear here. Then press Run.',Object.assign({placeholder:!spec.start},spec)),aim=el.querySelector('.aim');
+ el.querySelector('.ex').onclick=()=>{ta.value=spec.fallback;aim.textContent='This is the kind of code an AI usually gives. Read it, then press Run.'};
+ el.querySelector('.get').onclick=async()=>{const p=el.querySelector('.up').value.trim();if(p.length<25){aim.textContent='Write a bit more: what should it do, which pins are used, and how should it explain things?';return}
+  if(!(LIVE&&session)){ta.value=spec.fallback;aim.textContent=(LIVE?'Log in (free) to let the real AI write it. ':'')+'Here is the code an AI would typically give. Now press Run.';return}
+  aim.textContent='The AI is writing…';try{const r=await api('/ask',{kind:spec.kind||'pico',lesson:lessonInfo(),question:p});setLeft(r);const m=r.answer.match(/```(?:python|py)?\s*\n([\s\S]*?)```/);ta.value=m?m[1].trim():spec.fallback;aim.textContent=(r.answer.replace(/```[\s\S]*?```/g,'').trim()||'The code is in the editor.')+'  Now press Run.'}
+  catch(e){ta.value=spec.fallback;aim.textContent=(e.code==='limit'?'You have used today\'s AI questions, ':'The AI was busy, ')+'so here is a typical answer. Press Run.'}}}
+
+/* ---------- star logic: activity done + check questions right ---------- */
+store.part=store.part||{};
+function mark(id,k){const L=ALL.find(l=>l.id===id);if(!L)return;const p=store.part[id]=store.part[id]||{};const had=p[k];p[k]=1;if(!L.run)p.a=1;save();
+ const need=L.check&&L.check.length;if(p.a&&(!need||p.c))star(id);else if(k==='a'&&!had&&need&&!store.done[id])toast('Nice! Now answer "Check yourself" below for your star.',!0)}
+
 /* ---------- lessons come from lessons.js ---------- */
 const K={$,esc,done:id=>done(id),quiz:(a,b,c)=>quiz(a,b,c),runner:(a,b,c)=>runner(a,b,c),api:(a,b)=>api(a,b),toast:(a,b)=>toast(a,b),
+ order,sort,match,lab,flip,spot,promptLab,py,aiProject,icon:ICON,
+ text:r=>(r.out||[]).map(x=>x[1]).join('\n'),ons:(r,pin)=>{let n=0,last=0;for(const e of r.ev||[])if(e[2]===String(pin)){const v=e[3]>0?1:0;if(v&&!last)n++;last=v}return n},
  canAI:()=>LIVE&&!!session,live:()=>LIVE,isDone:id=>!!store.done[id],lessonInfo:()=>lessonInfo(),setLeft:r=>setLeft(r)};
 let DATA=null;try{DATA=window.SPARK_LESSONS(K)}catch(e){console.error('lessons.js problem:',e)}
 if(!DATA||!DATA.levels||!DATA.tracks){$('#stage').innerHTML='<h2>Lessons could not load</h2><p class="goal">There is a mistake in lessons.js. On GitHub open lessons.js, click History, and restore the last version that worked.</p>';throw new Error('lessons.js failed to load')}
@@ -284,15 +572,16 @@ function runner(el,code,opt={}){el.innerHTML=`<textarea class="code" spellcheck=
   return ta}
 
 /* ---------- shared quiz ---------- */
-function quiz(el,qs,id){let right=new Set();el.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="row">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('');
-  el.onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[b.dataset.q],ok=+b.dataset.o===q[2];$('#fb'+b.dataset.q).innerHTML=ok?'<span class="ok">Yes! </span>'+q[3]:'<span class="no">Not quite. </span>Try another one.';if(ok)right.add(b.dataset.q);if(right.size===qs.length)done(id)}}
+function quiz(el,qs,id,k='a'){let right=new Set();el.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="row">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" data-f="${i}"></div></div>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[b.dataset.q],ok=+b.dataset.o===q[2];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));el.querySelector(`[data-f="${b.dataset.q}"]`).innerHTML=ok?'<span class="ok">Yes! </span>'+q[3]:'<span class="no">Not quite. </span>Try another one.';if(ok)right.add(b.dataset.q);if(right.size===qs.length)k==='c'?mark(id,'c'):done(id)}}
 
 
 const cur=()=>list()[idx];
 
 function toast(t,long){const el=$('#toast');el.querySelector('span').textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),long?4200:2200)}
 function prog(){const n=ALL.filter(l=>store.done[l.id]).length;$('#progTxt').textContent=`${n} / ${ALL.length} stars`;$('#progBar').style.width=n/ALL.length*100+'%'}
-function done(id){if(store.done[id])return;store.done[id]=1;save();toast('Star earned! '+ALL.find(l=>l.id===id).title);rail();prog();const nx=$('#next');if(nx)nx.classList.remove('alt')}
+function done(id){mark(id,'a')}
+function star(id){if(store.done[id])return;store.done[id]=1;save();toast('Star earned! '+ALL.find(l=>l.id===id).title);rail();prog();const nx=$('#next');if(nx)nx.classList.remove('alt')}
 
 function rail(){$('#rail').innerHTML=list().map((l,i)=>`<button class="${i===idx?'on':''} ${store.done[l.id]?'done':''} ${l.proj?'proj':''}" data-i="${i}"><span class="num">${store.done[l.id]?'★':l.proj?'P':i+1}</span><span class="lbl">${l.title}</span></button>`).join('')}
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
@@ -300,14 +589,20 @@ $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i
 function open(i){idx=i;const l=cur();rail();
  if(!l){$('#stage').innerHTML=`<h2>Coming soon</h2><p class="goal">There are no ${esc(TR[track].name)} lessons in ${esc(LEVELS[level].name)} yet. Pick another topic above.</p>`;$('#chips').innerHTML='';return}
  const nt=TKEYS.find((k,n)=>n>TKEYS.indexOf(track)&&((LESSONS[level]||{})[k]||[]).length)||TKEYS.find(k=>k!==track&&((LESSONS[level]||{})[k]||[]).length);
- $('#stage').innerHTML=`${l.proj?'<span class="badge">Practical project</span>':''}<h2>${l.title}</h2><p class="goal">${l.goal}</p><div id="body"></div>
+ let n=0;const sh=t=>`<h3 class="sh"><span>${++n}</span>${t}</h3>`;
+ $('#stage').innerHTML=`${l.proj?'<span class="badge">Practical project</span>':''}<h2>${l.title}</h2><p class="goal">${l.goal}</p>
+ ${l.safety?`<div class="safety">${ICON('warning')}<p><b>Safety first.</b> ${l.safety}</p></div>`:''}
+ ${l.learn?`<section class="sec">${sh('The idea')}<div class="learn">${l.learn.map(c=>`<div class="lc">${c.pic?`<div class="lp">${pic(c.pic)}</div>`:''}<div><b>${c.h}</b><p>${c.p}</p></div></div>`).join('')}</div></section>`:''}
+ ${l.run?`<section class="sec">${l.learn?sh(l.proj?'Build it':'Try it'):''}<div id="body"></div></section>`:''}
+ ${l.life?`<section class="sec">${sh('In real life')}<div class="life">${l.life.map(x=>`<div class="lf">${ICON(x[0])}<span>${x[1]}</span></div>`).join('')}</div></section>`:''}
+ ${l.check?`<section class="sec">${sh('Check yourself')}<div id="chk"></div></section>`:''}
  <div class="foot"><button class="btn alt" id="prev" ${i?'':'disabled'}>Back</button><span class="note">Stuck? Ask Sparky. →</span><button class="btn ${store.done[l.id]?'':'alt'}" id="next">${i<list().length-1?'Next':nt?'Next topic: '+esc(TR[nt].name):'Back to start'}</button></div>`;
- l.run($('#body'));
+ if(l.run)l.run($('#body'));if(l.check)quiz($('#chk'),l.check,l.id,'c');$('#stage').scrollIntoView&&window.scrollY>200&&$('#stage').scrollIntoView({block:'start'});
  $('#prev').onclick=()=>open(idx-1);
  $('#next').onclick=()=>{if(idx<list().length-1)open(idx+1);else if(nt)setTrack(nt);else open(0)};
- $('#chips').innerHTML=l.chips.map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join('');
+$('#chips').innerHTML=(l.chips||[]).map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join('');
  $('#gptLesson').href=gptUrl('Can you explain the main idea of this lesson and give me one small practice question?');
- addMsg('t',`Now on: ${l.title}. ${l.goal} Tap a question below or type your own.`)}
+ if(open.last!==l.id){open.last=l.id;addMsg('t',`Now on: ${l.title}. ${l.goal} Tap a question below or type your own.`)}}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){const c=cur().chips[b.dataset.j];ask(c[0],c[1])}};
 
 function setTrack(t){if(!TR[t])t=TKEYS[0];track=t;store.track=t;save();const sel=$('#trackSel');sel.value=t;sel.style.borderColor=TR[t].color||'';$('#trackNote').textContent=TR[t].note||'';open(0)}
@@ -331,7 +626,7 @@ async function ask(q,canned){if(busy)return;addMsg('me',q);const d=addMsg('t','�
   else d.textContent='Sparky is busy right now. Try again in a minute.'
  }finally{addGpt(q);busy=0;log.scrollTop=log.scrollHeight}}
 function addBtn(label,fn){const b=document.createElement('button');b.className='gpt';b.textContent=label;b.onclick=fn;log.append(b)}
-function lessonInfo(){const l=cur();return{track,title:l.title,ctx:l.ctx}}
+function lessonInfo(){const l=cur();const strip=x=>String(x).replace(/<[^>]*>/g,'');return{track,title:l.title,ctx:((l.ctx||'')+(l.learn?' Key ideas taught: '+l.learn.map(c=>strip(c.h)+': '+strip(c.p)).join(' '):'')).slice(0,1500)}}
 function setLeft(r){if(r==null||r.left==null)return;if(me)me.used=me.limit-r.left;$('#left').textContent=r.left+' Sparky question'+(r.left===1?'':'s')+' left today'+(me&&me.plan==='premium'?'':' (free plan)')}
 window.ask=ask;
 $('#cform').onsubmit=e=>{e.preventDefault();const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';ask(q)};

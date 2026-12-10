@@ -1,195 +1,113 @@
 /* =====================================================================
-   AK ACADEMY: LESSONS FILE
-   This is the ONLY file you need to edit to change levels, topics and lessons.
-   After editing on GitHub: Commit changes, wait 1 minute, press Ctrl+F5 on your site.
+   LEARN WITH AK: SETTINGS FILE
+   - Topics in the "What would you like to learn today?" dropdown
+   - Levels (free: true = everyone, free: false = Premium only)
+   - Little pictures (icons) used in lessons
 
-   QUICK RULES
-   - Change words only INSIDE the quotes '...'.
-   - An apostrophe inside text must be written \'  (example: 'don\'t')
-   - Every lesson needs its own unique id (e1, e2, c1 ...). Never change an
-     existing id: students' stars are saved by id.
-   - If the site shows "Lessons could not load", undo your last change:
-     GitHub > lessons.js > History > open the last good version > copy it back.
+   The lessons themselves are in one file per level:
+     level0.js  Very basic      level3.js  Advanced
+     level1.js  Basic           level4.js  Very advanced
+     level2.js  Intermediate    level5.js  Professional
+   Each level file has instructions at the top.
 
-   SIMPLE LESSON TEMPLATES (copy one into a list below, before the project)
-
-   Quiz:
-   {id:'e7', title:'Safety check', goal:'Three quick questions.',
-    ctx:'What Sparky should know about this lesson.',
-    chips:[['A quick question?','Its built-in answer.']],
-    run(el){quiz(el,[
-      ['Question one?',['Option A','Option B','Option C'],0,'Why A is right.'],
-      ['Question two?',['Yes','No'],1,'Why No is right.']
-    ],'e7')}},
-      (the number after the options is the right answer, counting from 0)
-
-   Code to run (students edit and press Run):
-   {id:'c7', title:'Say it twice', goal:'Print two lines.',
-    ctx:'Learner practises print with two lines.',
-    chips:[['What does print do?','It shows text on the screen.']],
-    run(el){runner(el,'print("Hi")\nprint("Bye")',{reset:1,ok:()=>done('c7')})}},
-
-   For new interactive activities (circuits, games, drag and drop), ask Claude.
+   After editing on GitHub: Commit changes, wait 1 minute, press Ctrl+F5.
+   If a level shows "coming soon" after an edit, that level file has a
+   mistake: GitHub > the file > History > restore the last good version.
    ===================================================================== */
 
-window.SPARK_LESSONS = function (K) {
-const {$, esc, done, quiz, runner, api, toast} = K;
+window.AK = {parts: []};
+AK.add = function (level, maker) { AK.parts[level] = maker; };
 
-/* ---------- TOPICS shown in "What would you like to learn today?" ---------- */
-const tracks = {
-  elec: {name: 'Electronics', note: 'Wires, batteries and bulbs. Tap things, see what happens.', color: '#e4572e'},
-  code: {name: 'AI coding',   note: 'Learn to ask AI for code, then run and check it.',          color: '#0f8b8d'}
+/* ---------- TOPICS ---------- */
+AK.tracks = {
+  elec: {name: 'Electronics', note: 'Wires, batteries, lights and sensors. Tap things, see what happens.', color: '#e4572e'},
+  code: {name: 'AI coding',   note: 'Learn to ask AI for code, then run it and check it.',                  color: '#0f8b8d'}
+  // Add a new topic later like this (then add lessons for it in the level files):
+  // cook: {name: 'Cooking', note: 'Everyday recipes, step by step.', color: '#c0392b'}
 };
 
-/* ---------- LEVELS (free: true = everyone; free: false = Premium only) ---------- */
-const levels = [
-  {name: 'Very basic',    free: true,  about: 'Batteries, bulbs, switches and your first Hello World with AI.'},
-  {name: 'Basic',         free: false, about: 'LEDs, resistors, a breadboard and a Raspberry Pi Pico. Python that blinks a real light.'},
-  {name: 'Intermediate',  free: false, about: 'Sensors and motors. Prompting AI to read sensors and log data.'},
-  {name: 'Advanced',      free: false, about: 'Soldering, PCBs, Arduino projects. Debugging AI-written code.'},
-  {name: 'Very advanced', free: false, about: 'Home automation, wireless, test fixtures. Bigger programs built with AI.'},
-  {name: 'Professional',  free: false, about: 'Design for test, production test scripts, reviewing AI code like a pro.'}
+/* ---------- LEVELS (all free for now) ---------- */
+AK.levels = [
+  {name: 'Very basic',    free: true, about: 'Batteries, bulbs, switches and your first Hello World with AI.'},
+  {name: 'Basic',         free: true, about: 'Breadboards, LEDs and resistors. Real Python: variables, decisions and loops. Blink a light with a Pico.'},
+  {name: 'Intermediate',  free: true, about: 'Sensors, motors and batteries. Lists and functions. Code that reads sensors, with AI help.'},
+  {name: 'Advanced',      free: true, about: 'Soldering, circuit boards, capacitors and fixing faults. Reading errors and testing AI code.'},
+  {name: 'Very advanced', free: true, about: 'Wireless, smart homes, relays and data logging. Files, dictionaries and automating boring jobs.'},
+  {name: 'Professional',  free: true, about: 'How factories test boards: limits, yield and test scripts. Reviewing AI code like a pro.'}
 ];
 
-/* ---------- circuit symbols used by the memory game ---------- */
-const SYM={battery:'<path d="M0 20h26M34 20h26M26 6v28M34 13v14" stroke="currentColor" stroke-width="3"/>',bulb:'<path d="M0 20h20M40 20h20" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 13l14 14M37 13L23 27" stroke="currentColor" stroke-width="2.5"/>',switch:'<path d="M0 20h18M42 20h18M20 20l18-12" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/><circle cx="40" cy="20" r="2.5" fill="currentColor"/>',resistor:'<path d="M0 20h12l4-8 6 16 6-16 6 16 6-16 4 8h16" stroke="currentColor" stroke-width="3" fill="none"/>',led:'<path d="M0 20h22M38 20h22M22 10v20l14-10zM38 9v22" stroke="currentColor" stroke-width="3" fill="none"/><path d="M40 6l6-5M44 10l6-5" stroke="currentColor" stroke-width="2"/>',ground:'<path d="M30 0v18M16 18h28M21 25h18M26 32h8" stroke="currentColor" stroke-width="3"/>'};
-const sym=k=>`<svg viewBox="0 0 60 40" aria-hidden="true">${SYM[k]}</svg>`;
+/* ---------- PICTURES (used by name in lessons, e.g. pic:'battery') ---------- */
+AK.icons = {
+  battery: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="15" width="28" height="18" rx="3"/><path d="M36 21h4v6h-4M14 24h7M17.5 20.5v7M27 24h4"/></g>',
+  bulb: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a12 12 0 0 0-7 21.7c1.8 1.4 3 3.2 3 5.3h8c0-2.1 1.2-3.9 3-5.3A12 12 0 0 0 24 6z"/><path d="M19 38h10M20.5 43h7"/></g>',
+  led: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30V17a8 8 0 0 1 16 0v13z"/><path d="M12 30h24M20 30v13M28 30v9M37 9l4-4M39 15h5"/></g>',
+  resistor: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24h8l3-7 5 14 5-14 5 14 5-14 3 7h8"/></g>',
+  breadboard: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 24h38"/></g><circle cx="11" cy="15" r="1.4" fill="currentColor" stroke="none"/><circle cx="11" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="11" cy="29" r="1.4" fill="currentColor" stroke="none"/><circle cx="11" cy="33" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="15" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="29" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="33" r="1.4" fill="currentColor" stroke="none"/><circle cx="23" cy="15" r="1.4" fill="currentColor" stroke="none"/><circle cx="23" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="23" cy="29" r="1.4" fill="currentColor" stroke="none"/><circle cx="23" cy="33" r="1.4" fill="currentColor" stroke="none"/><circle cx="29" cy="15" r="1.4" fill="currentColor" stroke="none"/><circle cx="29" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="29" cy="29" r="1.4" fill="currentColor" stroke="none"/><circle cx="29" cy="33" r="1.4" fill="currentColor" stroke="none"/><circle cx="35" cy="15" r="1.4" fill="currentColor" stroke="none"/><circle cx="35" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="35" cy="29" r="1.4" fill="currentColor" stroke="none"/><circle cx="35" cy="33" r="1.4" fill="currentColor" stroke="none"/>',
+  chip: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2"/><path d="M8 15h6M8 21h6M8 27h6M8 33h6M34 15h6M34 21h6M34 27h6M34 33h6"/></g>',
+  wire: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34c8 0 8-20 18-20s10 20 18 20"/></g><circle cx="6" cy="34" r="3" fill="currentColor" stroke="none"/><circle cx="42" cy="34" r="3" fill="currentColor" stroke="none"/>',
+  meter: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="5" width="26" height="38" rx="4"/><rect x="16" y="10" width="16" height="9" rx="1"/><circle cx="24" cy="30" r="6"/><path d="M24 30l3-3"/></g>',
+  switch: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 30h10M33 30h10M16 30l15-11"/></g><circle cx="15" cy="30" r="3" fill="currentColor" stroke="none"/><circle cx="33" cy="30" r="3" fill="currentColor" stroke="none"/>',
+  fan: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="3"/><path d="M24 21c-2-8 6-12 9-8s-3 7-9 8zM27 25c8-1 11 7 6 9s-7-4-6-9zM21 25c-5 6-13 3-11-2s8-3 11 2z"/></g>',
+  sensor: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="6"/><path d="M14 16a14 14 0 0 1 20 0M9 11a21 21 0 0 1 30 0"/></g>',
+  sun: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g>',
+  moon: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6a18 18 0 1 0 12 26A14 14 0 0 1 30 6z"/></g>',
+  thermo: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 28V9a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path d="M24 16v16"/></g>',
+  plant: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42V22M24 26c-8 0-12-6-12-12 6 0 12 4 12 12zM24 22c0-8 5-13 13-13 0 8-5 13-13 13zM14 42h20"/></g>',
+  drop: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5s-12 14-12 23a12 12 0 0 0 24 0C36 19 24 5 24 5z"/></g>',
+  bell: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 34h24l-3-5V20a9 9 0 0 0-18 0v9zM20 38a4 4 0 0 0 8 0M24 7v4"/></g>',
+  house: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 8l18 14M11 19v22h26V19M20 41V29h8v12"/></g>',
+  wifi: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a26 26 0 0 1 36 0M12 25a17 17 0 0 1 24 0M18 32a8 8 0 0 1 12 0"/></g><circle cx="24" cy="38" r="3" fill="currentColor" stroke="none"/>',
+  bluetooth: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l17 17-8 8V8l8 8-17 17"/></g>',
+  remote: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="16" height="36" rx="4"/><circle cx="24" cy="14" r="2.5"/><path d="M20 24h8M20 30h8M20 36h8"/></g>',
+  relay: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="20" height="24" rx="2"/><path d="M10 18h12M10 24h12M10 30h12M30 34h12M30 34l10-9"/></g><circle cx="30" cy="34" r="2.5" fill="currentColor" stroke="none"/><circle cx="42" cy="34" r="2.5" fill="currentColor" stroke="none"/>',
+  solder: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42l14-14M20 28l6-6 6 6-6 6zM29 19l11-11M38 6l4 4"/></g>',
+  fire: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43c-8 0-13-5-13-12 0-9 9-12 8-22 7 4 11 9 10 15 2-1 3-3 3-5 4 4 5 8 5 12 0 7-5 12-13 12z"/></g>',
+  shield: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l16 6v11c0 11-7 18-16 21C15 40 8 33 8 22V11z"/><path d="M17 24l5 5 9-10"/></g>',
+  fuse: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="17" width="28" height="14" rx="7"/><path d="M4 24h6M38 24h6M14 24c3-5 6 5 10 0s7 5 10 0"/></g>',
+  cap: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h16M28 24h16M20 12v24M28 12v24"/></g>',
+  plug: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6v10M32 6v10M10 16h28v8a14 14 0 0 1-28 0zM24 38v6"/></g>',
+  phone: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6"/></g>',
+  car: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30l4-11c1-3 3-4 6-4h16c3 0 5 1 6 4l4 11v8H6zM6 30h36"/><circle cx="14" cy="38" r="3"/><circle cx="34" cy="38" r="3"/></g>',
+  gear: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="13"/></g>',
+  list: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13h22M18 24h22M18 35h22"/></g><circle cx="9" cy="13" r="2.6" fill="currentColor" stroke="none"/><circle cx="9" cy="24" r="2.6" fill="currentColor" stroke="none"/><circle cx="9" cy="35" r="2.6" fill="currentColor" stroke="none"/>',
+  box: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l18-9 18 9v18l-18 9-18-9zM6 16l18 9 18-9M24 25v18"/></g>',
+  branch: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42V24M24 24L10 10M24 24l14-14M10 10h7M10 10v7M38 10h-7M38 10v7"/></g>',
+  loop: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20a15 15 0 0 0-27-4M10 28a15 15 0 0 0 27 4"/><path d="M11 8v8h8M37 40v-8h-8"/></g>',
+  func: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10c-5 0-6 4-6 7v4l-4 3 4 3v4c0 3 1 7 6 7M34 10c5 0 6 4 6 7v4l4 3-4 3v4c0 3-1 7-6 7M20 24h8"/></g>',
+  file: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h16l9 9v29H12zM28 5v9h9M18 24h13M18 31h13M18 38h8"/></g>',
+  robot: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="22" rx="5"/><path d="M24 14V7M17 42h14M6 24v6M42 24v6"/></g><circle cx="18" cy="24" r="2.8" fill="currentColor" stroke="none"/><circle cx="30" cy="24" r="2.8" fill="currentColor" stroke="none"/><circle cx="24" cy="7" r="2.8" fill="currentColor" stroke="none"/>',
+  bug: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="27" rx="9" ry="12"/><path d="M24 15v24M15 22H7M15 30H7M33 22h8M33 30h8M19 12l-3-5M29 12l3-5"/></g>',
+  magnifier: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="12"/><path d="M29 29l13 13"/></g>',
+  check: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19"/><path d="M15 24l6 6 12-13"/></g>',
+  warning: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6L3 42h42z"/><path d="M24 18v12"/></g><circle cx="24" cy="36" r="2.6" fill="currentColor" stroke="none"/>',
+  clock: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19"/><path d="M24 12v12l8 5"/></g>',
+  chart: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v36h36M14 34V24M22 34V16M30 34V22M38 34V10"/></g>',
+  lock: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6M24 29v6"/></g>',
+  cloud: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 38a9 9 0 0 1-1-18 12 12 0 0 1 23-2 10 10 0 0 1-1 20z"/></g>',
+  people: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="6"/><circle cx="33" cy="17" r="5"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13M29 28c7-1 14 3 14 11"/></g>',
+  book: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12c-5-4-12-4-18-3v29c6-1 13-1 18 3 5-4 12-4 18-3V9c-6-1-13-1-18 3zM24 12v29"/></g>',
+  star: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l5.8 12 13.2 1.6-9.7 9.2 2.5 13L24 34.6 12.2 40.8l2.5-13L5 18.6 18.2 17z"/></g>',
+  factory: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 42V22l10 6v-6l10 6v-6l10 6V8h7v34zM12 35h5M22 35h5M32 35h5"/></g>',
+  clipboard: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="35" rx="3"/><path d="M18 8V5h12v3M16 20l3 3 6-6M28 20h5M16 32l3 3 6-6M28 32h5"/></g>',
+  speaker: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h8l10-9v30l-10-9H8zM32 17a10 10 0 0 1 0 14M37 12a17 17 0 0 1 0 24"/></g>',
+  pico: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="3"/><rect x="19" y="18" width="10" height="12" rx="1"/><path d="M2 21h4v6H2"/></g><circle cx="11" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="32" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="37" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="11" cy="32" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="32" r="1.4" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="1.4" fill="currentColor" stroke="none"/><circle cx="37" cy="32" r="1.4" fill="currentColor" stroke="none"/>',
+  key: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="24" r="8"/><path d="M23 24h20M37 24v7M43 24v5"/></g>',
+  motion: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="8" r="4"/><path d="M22 18l-6 9 7 4-3 11M22 18l9 1 3 8M16 27l-8 2M23 31l9 7"/></g>',
+  tv: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="25" rx="3"/><path d="M17 42h14M24 34v8"/></g>',
+  cart: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6l5 24h22l5-17H12"/><circle cx="18" cy="39" r="3"/><circle cx="34" cy="39" r="3"/></g>',
+  heart: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 13-18 24-18 24z"/></g>',
+  game: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 15h20a9 9 0 0 1 9 9v4a7 7 0 0 1-13 4h-12a7 7 0 0 1-13-4v-4a9 9 0 0 1 9-9zM14 21v8M10 25h8"/></g><circle cx="31" cy="23" r="2.4" fill="currentColor" stroke="none"/><circle cx="36" cy="27" r="2.4" fill="currentColor" stroke="none"/>',
+  mail: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="38" height="26" rx="3"/><path d="M6 13l18 14 18-14"/></g>',
+  save: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h26l6 6v30H8zM15 6v11h16V6M15 42V28h18v14"/></g>',
+  chat: '<g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h32v22H20l-9 8v-8H8z"/><path d="M15 18h18M15 24h12"/></g>'
+};
 
-const veryBasic={
-
-/* ===================== ELECTRONICS: Very basic ===================== */
-elec:[
-{id:'e1',title:'Light the bulb',goal:'A bulb lights only when power can travel all the way round.',
- ctx:'Activity: a battery, two wire gaps, a switch and a bulb. The learner taps the gaps to add wires, then closes the switch. Key idea: a closed loop (circuit).',
- chips:[['Why does it need a full loop?','Think of water in a ring of pipe. Any gap and nothing flows. Close the ring and it flows round, through the bulb, back to the battery.'],['What does the switch do?','A switch is a little bridge you lift and drop. Down: loop closed, light on. Up: there is a gap, light off.'],['Is a wall socket the same?','Same idea, but a wall socket is hundreds of times stronger and can kill. In this course we only use small batteries like AA or 9V.']],
- run(el){el.innerHTML=`<div class="fig circ" id="c1"><svg viewBox="0 0 400 260" role="img" aria-label="Circuit with battery, switch and bulb">
-  <circle class="halo" cx="330" cy="120" r="58"/>
-  <path class="wire" d="M60 90V40H120"/><path class="wire" d="M180 40H330V96"/><path class="wire" d="M330 144V220H240"/><path class="wire" d="M180 220H60V170"/>
-  <g class="gap" id="g1" tabindex="0" role="button" aria-label="Connect top wire"><path d="M120 40H180" stroke="transparent" stroke-width="40"/><path id="gp" class="dash" d="M120 40H180"/></g>
-  <g class="gap" id="sw" tabindex="0" role="button" aria-label="Switch"><rect x="170" y="170" width="80" height="70" fill="transparent"/><circle cx="180" cy="220" r="6" fill="var(--ink)"/><circle cx="240" cy="220" r="6" fill="var(--ink)"/><line id="lever" x1="180" y1="220" x2="232" y2="186" class="wire" style="transition:all .2s"/><text x="210" y="256" text-anchor="middle" font-size="14" font-weight="800" fill="var(--mute)">switch</text></g>
-  <g class="gap" id="g2" tabindex="0" role="button" aria-label="Connect left wire"><path d="M60 170V90" stroke="transparent" stroke-width="40"/></g>
-  <rect x="36" y="90" width="48" height="80" rx="8" fill="var(--ink)"/><rect x="50" y="82" width="20" height="8" rx="2" fill="var(--ink)"/>
-  <text x="60" y="112" text-anchor="middle" font-size="20" font-weight="800" fill="var(--glow)">+</text><text x="60" y="160" text-anchor="middle" font-size="22" font-weight="800" fill="var(--bg)">−</text>
-  <text x="96" y="134" font-size="14" font-weight="800" fill="var(--mute)">1.5 V</text>
-  <circle class="glass" cx="330" cy="120" r="24"/><path d="M320 126q5-14 10 0t10 0" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
-  <path class="flow" d="M60 90V40H330V96M330 144V220H60V170"/>
- </svg></div><p class="say" id="m1"></p>`;
-  let a=0,s=0;const g1=$('#g1'),c=$('#c1'),m=$('#m1');
-  const up=()=>{$('#gp').setAttribute('class',a?'wire':'dash');const lv=$('#lever');lv.setAttribute('x2',s?240:232);lv.setAttribute('y2',s?220:186);const lit=a&&s;c.classList.toggle('lit',!!lit);
-   m.textContent=!a?'Tap the dashed orange gap to add a wire.':!s?'Nearly! Tap the switch to close the loop.':'It glows! Power leaves +, goes through the bulb, and comes back to −.';if(lit)done('e1');if(a&&!s&&K.isDone('e1'))m.textContent='Switch open = gap = dark. Tap it again.'};
-  const on=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
-  on(g1,()=>{a=1;up()});on($('#sw'),()=>{s=!s;up()});on($('#g2'),()=>{});up()}},
-
-{id:'e2',title:'Flow or block?',goal:'Some things let electricity through. Others stop it.',
- ctx:'Activity: guess if everyday items (coin, rubber band, paper clip, wooden pencil, kitchen foil, plastic spoon) conduct electricity. Key words: conductor, insulator.',
- chips:[['Why do metals conduct?','Metals have tiny loose particles (electrons) that can drift along, like marbles passed hand to hand. Rubber and plastic hold theirs tight.'],['Why are wires covered in plastic?','The copper inside carries the power. The plastic coat is an insulator, so it keeps the power in and your fingers safe.'],['Is water a conductor?','Tap water does conduct, which is why water and electricity are a dangerous mix. Keep projects dry.']],
- run(el){const items=[['Coin',1,'Metal lets power flow.'],['Rubber band',0,'Rubber blocks it. That\'s why tools have rubber grips.'],['Paper clip',1,'Steel is a metal, so it flows.'],['Wooden pencil',0,'Dry wood blocks it.'],['Kitchen foil',1,'Foil is thin aluminium: a metal.'],['Plastic spoon',0,'Plastic blocks it. Wires are coated in it.']];let got={};
-  el.innerHTML=`<p class="say" style="margin:0 0 12px">Put it in the gap. Will the bulb light? Guess!</p><div class="grid">${items.map((it,i)=>`<div class="tile"><b>${it[0]}</b><div class="row"><button data-i="${i}" data-g="1">Flows</button><button data-i="${i}" data-g="0">Blocks</button></div><div id="r${i}" class="note"></div></div>`).join('')}</div><p class="say" id="sc"></p>`;
-  el.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i,it=items[i],ok=+b.dataset.g===it[1];got[i]=ok;
-   $('#r'+i).innerHTML=`<span class="mini ${it[1]?'on':''}"></span><span class="${ok?'ok':'no'}">${ok?'Right!':'Surprise!'}</span> ${it[2]}`;
-   const n=Object.keys(got).length,r=Object.values(got).filter(Boolean).length;$('#sc').textContent=n<items.length?`${n} of ${items.length} tested`:`All tested. You guessed ${r} of ${items.length} first time.`;if(n===items.length)done('e2')}}},
-
-{id:'e3',title:'Battery power',goal:'Stack batteries to push harder. Too much push breaks things.',
- ctx:'Activity: add 1.5 V AA batteries in a row (series) to a 3 V bulb. 2 cells = 3 V perfect, 3+ cells burns the bulb. Key words: voltage, series, rating.',
- chips:[['What is a volt?','Voltage is the push. Like water pressure: more pressure, more flow. One AA battery pushes 1.5 volts.'],['Why did the bulb pop?','The bulb was made for 3 V. Too much push sends too much current, the thin wire inside gets too hot and melts.'],['What does + and − mean?','+ is where the push comes out, − is where it returns. In a row, + of one battery touches − of the next.']],
- run(el){let n=1,burnt=0;el.innerHTML=`<div class="two"><div><div class="bats" id="bats"></div><div class="volt" id="vv"></div><div class="row" style="max-width:280px;margin-top:10px"><button id="minus">− battery</button><button id="plus">+ battery</button></div></div>
-  <div class="fig circ" id="c3"><svg viewBox="0 0 200 200" role="img" aria-label="Bulb rated 3 volts"><circle class="halo" cx="100" cy="80" r="70" id="h3"/><circle class="glass" cx="100" cy="80" r="44"/><path id="fil" d="M80 90q10-30 20 0t20 0" stroke="var(--ink)" stroke-width="4" fill="none"/><rect x="78" y="124" width="44" height="30" rx="4" fill="var(--ink)"/><text x="100" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="var(--mute)">bulb made for 3 V</text></svg></div></div><p class="say" id="m3"></p>`;
-  const up=()=>{const v=n*1.5;$('#bats').innerHTML=Array.from({length:n},()=>'<div class="cell"><span>+</span><span>1.5V</span><span>−</span></div>').join('')||'<span class="note">No batteries</span>';$('#vv').textContent=v+' V';
-   const c=$('#c3');if(v>3)burnt=1;c.classList.toggle('lit',!burnt&&v>0);$('#h3').style.opacity=burnt?0:(v/3)*.6;$('#fil').setAttribute('d',burnt?'M80 90q10-30 18-6M104 80q6 16 16 10':'M80 90q10-30 20 0t20 0');
-   $('#m3').innerHTML=burnt?'Pop! Too much push burnt the bulb. <button class="btn alt" id="nb">New bulb</button>':v===0?'No push, no light.':v<3?'A little glow. Add one more?':'Perfect brightness: 2 × 1.5 V = 3 V.';
-   if(!burnt&&v===3)done('e3');const nb=$('#nb');if(nb)nb.onclick=()=>{burnt=0;n=2;up()}};
-  $('#plus').onclick=()=>{if(n<4)n++;up()};$('#minus').onclick=()=>{if(n>0)n--;if(burnt)burnt=n*1.5>3;up()};up()}},
-
-{id:'e4',title:'Symbol memory',goal:'Engineers draw parts as simple symbols. Match each symbol to its name.',
- ctx:'Activity: memory card game matching circuit symbols (battery, bulb, switch, resistor, LED, ground) to their names.',
- chips:[['Why use symbols?','A symbol is a quick sketch every engineer in the world reads the same way, like road signs.'],['What is an LED?','A Light Emitting Diode: a tiny light that uses very little power. It only works one way round. You will use them in Basic level.'],['What is a resistor?','A resistor slows the flow, like squeezing a hose. It protects parts like LEDs from too much current.']],
- run(el){const keys=Object.keys(SYM),names={battery:'Battery',bulb:'Bulb',switch:'Switch',resistor:'Resistor',led:'LED',ground:'Ground'};let deck=keys.flatMap(k=>[{k,s:1},{k,s:0}]).sort(()=>Math.random()-.5),open=[],got=0,moves=0,lock=0;
-  el.innerHTML=`<div class="cards" id="deck">${deck.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Card"><span>?</span></button>`).join('')}</div><p class="say" id="m4">Flip two cards. Find the pairs.</p>`;
-  $('#deck').onclick=e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('up'))return;const c=deck[b.dataset.i];b.classList.add('up');b.innerHTML=`<span>${c.s?sym(c.k):names[c.k]}</span>`;open.push(b);
-   if(open.length===2){moves++;const[x,y]=open.map(o=>deck[o.dataset.i]);if(x.k===y.k&&x.s!==y.s){open.forEach(o=>o.classList.add('got'));open=[];got++;$('#m4').textContent=got===6?`All 6 pairs in ${moves} moves!`:`Pair! ${names[x.k]}.`;if(got===6)done('e4')}
-    else{lock=1;setTimeout(()=>{open.forEach(o=>{o.classList.remove('up');o.innerHTML='<span>?</span>'});open=[];lock=0},900)}}}}},
-
-{id:'e5',title:'Quick check',goal:'Four taps. No stress, you can retry.',ctx:'Quiz on closed circuits, conductors, batteries in series and switches.',
- chips:[['Can I retry?','Yes. Tap another answer any time. The star comes when all four are right.']],
- run(el){quiz(el,[['What does the bulb need to light up?',['A complete loop','Only one wire','A loose end'],0,'Power must travel all the way round.'],['Which one lets electricity flow?',['Plastic spoon','Coin','Rubber band'],1,'Metal conducts.'],['Two 1.5 V batteries in a row give…',['1.5 V','3 V','15 V'],1,'They add up: 1.5 + 1.5.'],['What does a switch do?',['Opens and closes the loop','Makes electricity','Stores power'],0,'It is a bridge you lift and drop.']],'e5')}},
-
-{id:'e6',title:'Project: torch + night light',proj:1,goal:'Build a real torch at home, then see how a Python script could switch it on by itself.',
- ctx:'Project: build a battery torch (2×AA, holder, 3 V bulb, switch, wires, tape). Then a simulated Python night light: if light sensor reading < threshold, lamp on. Real hardware comes in Basic level with a Raspberry Pi Pico.',
- chips:[['Where do I buy the parts?','Any electronics or hobby shop, or online: search "2xAA battery holder with switch" and "3V torch bulb". Kits for kids often have everything.'],['What is a sensor?','A sensor is a part that measures something, like light or heat, and gives the computer a number.'],['How would Python control a real lamp?','A small computer board (like a Raspberry Pi Pico) runs the script and turns a pin on or off, which switches the lamp. That is the Basic level project.']],
- run(el){const parts=['2 AA batteries','Battery holder for 2 AA','3 V torch bulb (or LED with resistor)','Small switch','2 short wires','Tape'];let tested={dark:0,bright:0};
-  el.innerHTML=`<h3 style="font-size:22px">1. Build it for real</h3><p class="note">Tick what you have. Safety: batteries only, never wall power.</p><div class="check">${parts.map((p,i)=>`<label><input type="checkbox" data-p="${i}">${p}</label>`).join('')}</div>
-  <p><b>Steps:</b> batteries in holder → red wire from + to switch → switch to bulb → bulb back to −. Close the switch. Light!</p>
-  <h3 style="font-size:22px;margin-top:20px">2. Let Python decide</h3><p class="note">A light sensor measures the room. The script turns the lamp on when it gets dark. Drag the slider.</p>
-  <div class="two"><div><pre class="code" id="py"></pre><label class="note" style="display:block;margin-top:8px">Room light: <b id="lv">70</b><input type="range" id="sl" min="0" max="100" value="70"></label><label class="note">Switch on below: <input class="field" id="th" type="number" min="1" max="99" value="30" style="width:90px;display:inline-block"></label></div>
-  <div class="fig circ" id="c6"><svg viewBox="0 0 200 200" role="img" aria-label="Lamp"><rect width="200" height="200" rx="18" id="room" fill="#cfe7ff"/><circle class="halo" cx="100" cy="80" r="70"/><circle class="glass" cx="100" cy="80" r="40"/><rect x="80" y="120" width="40" height="26" rx="4" fill="var(--ink)"/><text x="100" y="180" text-anchor="middle" font-size="16" font-weight="800" id="st" fill="var(--ink)"></text></svg></div></div><p class="say" id="m6"></p>`;
-  const up=()=>{const v=+$('#sl').value,t=Math.max(1,Math.min(99,+$('#th').value||30)),on=v<t;$('#lv').textContent=v;
-   const ln=['light = read_light_sensor()   # 0 dark … 100 bright',`if light < ${t}:`,'    lamp_on()','else:','    lamp_off()'];$('#py').innerHTML=ln.map((l,i)=>`<span class="${(on&&i===2)||(!on&&i===4)?'hl':''}">${esc(l)}</span>`).join('\n');
-   $('#c6').classList.toggle('lit',on);$('#room').setAttribute('fill',`hsl(215 60% ${12+v*.72}%)`);$('#st').textContent=on?'lamp ON':'lamp OFF';$('#st').setAttribute('fill',v<45?'#fff':'#18181b');
-   tested[on?'dark':'bright']=1;$('#m6').textContent=tested.dark&&tested.bright?'You tried both. That "if" line is the brain of every automatic light.':'Now try making the room '+(tested.dark?'bright':'dark')+'.';if(tested.dark&&tested.bright)done('e6')};
-  $('#sl').oninput=up;$('#th').oninput=up;up()}}
-],
-
-/* ===================== AI CODING: Very basic ===================== */
-code:[
-{id:'c1',title:'Code is a recipe',goal:'A computer does exactly what you say, in order. Nothing more.',
- ctx:'Activity: put robot steps in the right order to switch on a lamp. Key idea: code is a list of exact steps run top to bottom.',
- chips:[['Is code hard?','Code is just instructions written very exactly. If you can write a recipe, you can learn to code. AI can help with the exact wording.'],['What is Python?','Python is a popular coding language that reads almost like English. Great for beginners and for automating test equipment.']],
- run(el){const right=['Walk to the lamp','Find the switch','Press the switch','Check the light is on'];let pick=[],sh=right.map((s,i)=>i).sort(()=>Math.random()-.5);
-  el.innerHTML=`<p class="say" style="margin:0 0 12px">Robot only does what you say. Tap the steps in order.</p><div class="two"><div class="steps" id="pool">${sh.map(i=>`<button data-i="${i}">${right[i]}</button>`).join('')}</div><div><ol id="ord" style="font-weight:800;min-height:120px;padding-left:22px"></ol><button class="btn alt" id="clr">Start again</button></div></div><p class="say" id="m7"></p>`;
-  const draw=()=>{$('#ord').innerHTML=pick.map(i=>`<li>${right[i]}</li>`).join('');document.querySelectorAll('#pool button').forEach(b=>b.classList.toggle('used',pick.includes(+b.dataset.i)))};
-  $('#pool').onclick=e=>{const b=e.target.closest('button');if(!b||pick.includes(+b.dataset.i))return;pick.push(+b.dataset.i);draw();
-   if(pick.length===4){const ok=pick.every((v,i)=>v===i);$('#m7').innerHTML=ok?'<span class="ok">The lamp is on!</span> That\'s a program: exact steps, in order.':'<span class="no">Oops.</span> The robot pressed thin air. Order matters. Try again.';if(ok)done('c1')}};
-  $('#clr').onclick=()=>{pick=[];draw();$('#m7').textContent=''}}},
-
-{id:'c2',title:'Your first prompt',goal:'A prompt is what you ask the AI. Clear asks get clear code.',
- ctx:'Activity: build a prompt from four parts (job + language, what it does, your level, how to explain) and send it to the AI to get a Hello World program.',
- chips:[['What is a prompt?','A prompt is the message you type to an AI. Like ordering at a café: "coffee" works, but "small black coffee, no sugar" gets you exactly what you want.'],['Why say my level?','So the AI uses simple words and short code, instead of expert tricks you can\'t follow.'],['Can AI make mistakes?','Yes. Always run the code and check the result. If something is odd, ask the AI or me to explain.']],
- run(el){const S=[['Job',[['Write a Python program',25],['Make code',5]]],['It should…',[['print Hello, World! on the screen',25],['do stuff',0]]],['About me',[['I am a total beginner.',25],['(say nothing)',0]]],['Answer style',[['Explain each line in one short sentence.',25],['Just code.',10]]]];let sel=[1,1,1,1];
-  el.innerHTML=`<div class="slots">${S.map((s,i)=>`<div class="slot"><b>${s[0]}</b><div class="row pick" data-s="${i}">${s[1].map((o,j)=>`<button data-j="${j}">${o[0]}</button>`).join('')}</div></div>`).join('')}</div>
-  <p class="note" style="margin-top:14px">Your prompt</p><pre class="code" id="pp"></pre><div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span class="meter" style="flex:1"><i id="mt"></i></span><b id="ms"></b></div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="go" style="flex:none">Send to AI</button></div><pre class="code" id="ai" style="display:none;margin-top:12px;background:var(--bg);color:var(--ink);border:2px solid var(--teal)"></pre>`;
-  const text=()=>{const p=S.map((s,i)=>s[1][sel[i]][0]).filter(t=>!t.startsWith('('));return p[0]+(sel[1]===0?' that ':' that ')+p.slice(1).join(' ').replace('. ','. ')};
-  const score=()=>S.reduce((a,s,i)=>a+s[1][sel[i]][1],0);
-  const up=()=>{document.querySelectorAll('.pick').forEach(r=>r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.j===sel[r.dataset.s])));$('#pp').textContent=text();const sc=score();$('#mt').style.width=sc+'%';$('#ms').textContent=sc>=100?'Crystal clear':sc>=50?'Getting there':'Too vague'};
-  el.querySelector('.slots').onclick=e=>{const b=e.target.closest('button[data-j]');if(!b)return;sel[b.closest('.pick').dataset.s]=+b.dataset.j;up()};
-  $('#go').onclick=async()=>{const box=$('#ai');box.style.display='';const sc=score();
-   const demo=sc>=100?'# The AI would answer something like:\nprint("Hello, World!")   # print shows text on the screen\n\nThat one line is a whole program!':'A vague prompt gets a vague answer. Pick the clearer options and try again.';
-   if(!K.canAI()){box.textContent=demo+(K.live()?'\n\n(Log in free to send your prompt to the real AI.)':'');if(sc>=100)done('c2');return}
-   box.textContent='Thinking…';try{const r=await api('/ask',{kind:'code',lesson:K.lessonInfo(),question:text()});K.setLeft(r);box.textContent=r.answer;if(sc>=100)done('c2');else box.textContent+='\n\n— Notice how a vague prompt gives a less useful answer? Try the clearer options.'}catch(e){box.textContent=(e.code==='limit'?'You have used today\'s AI questions. ':'The AI could not answer right now. ')+demo;if(sc>=100)done('c2')}};up()}},
-
-{id:'c3',title:'Run Hello World',goal:'Run code, change it, break it, fix it. That\'s how everyone learns.',
- ctx:'Activity: a simple Python runner with print("Hello, World!"). Challenges: change the message, then fix a bug with a missing quote. Runner supports print, input, variables, + and f-strings.',
- chips:[['What does print do?','print( ) shows whatever is inside the brackets on the screen. Text goes inside quote marks.'],['Why the quote marks?','Quotes tell Python "this is text, not a command". Every text needs one at the start and one at the end.'],['What is a bug?','A bug is a mistake in code. Everyone writes them, every day. The error message is a clue, not a telling-off.']],
- run(el){el.innerHTML=`<p class="say" style="margin:0 0 6px">Challenge 1: press Run. Then change the words to say hello to you.</p><div id="r1"></div>
-  <p class="say" style="margin-top:22px">Challenge 2: this one has a bug. Can you fix it?</p><div id="r2"></div><p class="say" id="m9"></p>`;
-  let a=0,b=0;const chk=()=>{if(a&&b){$('#m9').textContent='Both fixed. You are officially a coder.';done('c3')}};
-  runner($('#r1'),'print("Hello, World!")',{reset:1,ok:r=>{if(r.some(x=>x!=='Hello, World!')){a=1;chk()}}});
-  runner($('#r2'),'name = "Ana"\nprint("Hi " + name + "!)',{reset:1,ok:()=>{b=1;chk()}})}},
-
-{id:'c4',title:'Smart prompting',goal:'Six habits for getting good code from AI. Tap each card.',
- ctx:'Activity: flip cards with prompting habits: name the language, say your level, one small job at a time, ask it to explain, run and test it yourself, never share passwords or private data.',
- chips:[['Which habit matters most?','Testing. AI sounds sure even when it is wrong. Run the code and check the result with your own eyes.'],['Can I paste work files into AI?','Only if your company allows it. Never paste passwords, customer data or secret designs.']],
- run(el){const C=[['Name the language','"Write it in Python."'],['Say your level','"I\'m a beginner, keep it simple."'],['One job at a time','Ask for a small piece, test it, then ask for the next piece.'],['Ask it to explain','"Explain each line in plain words."'],['Run and test it','AI can be wrong while sounding sure. Your test is the judge.'],['Keep secrets out','Never paste passwords or private data into a prompt.']];let seen=new Set();
-  el.innerHTML=`<div class="grid">${C.map((c,i)=>`<button class="flip" data-i="${i}"><strong>${c[0]}</strong><span class="note">Tap to see an example</span></button>`).join('')}</div><p class="say" id="m10"></p>`;
-  el.onclick=e=>{const b=e.target.closest('.flip');if(!b)return;const i=+b.dataset.i;b.classList.toggle('open');b.innerHTML=b.classList.contains('open')?`<strong>${C[i][0]}</strong><span>${C[i][1]}</span>`:`<strong>${C[i][0]}</strong><span class="note">Tap to see an example</span>`;seen.add(i);$('#m10').textContent=seen.size<6?`${seen.size} of 6 opened`:'All six! Now look away and say them out loud.';if(seen.size===6)done('c4')}}},
-
-{id:'c5',title:'Quick check',goal:'Four taps. Retry as much as you like.',ctx:'Quiz on print, quotes, good prompts and testing AI code.',
- chips:[['Can I retry?','Yes. Tap another answer any time.']],
- run(el){quiz(el,[['What does print("Hi") do?',['Prints on paper','Shows Hi on the screen','Deletes Hi'],1,'print shows text on the screen.'],['Which prompt is best?',['Make code','Write a Python program that prints my name. I\'m a beginner, explain each line.','Code pls'],1,'Language + job + level + explain.'],['print("Hello) gives an error. Why?',['Missing closing quote','Too short','Wrong computer'],0,'Text needs quotes at both ends.'],['AI gave you code. What next?',['Trust it 100%','Run it and check the result','Delete it'],1,'You are the tester!']],'c5')}},
-
-{id:'c6',title:'Project: greeting bot',proj:1,goal:'Write the prompt yourself. Let AI write the code. Run it and test it.',
- ctx:'Project: the learner writes their own prompt asking AI for a Python program that asks for a name and greets the person. Then they run it in the simple runner (print, input, variables, f-strings) with a test answer.',
- chips:[['What should my prompt say?','Try: "Write a Python program that asks my name and then says hello to me. I\'m a beginner. Keep it to 3 lines and explain each line."'],['What does input do?','input( ) asks a question and waits for the person to type an answer. The answer can be saved in a variable.'],['What is a variable?','A labelled box that holds a value. name = "Sam" puts Sam in the box called name.']],
- run(el){const fb='# Greeting bot\nname = input("What is your name? ")\nprint("Hello, " + name + "! Nice to meet you.")';
-  el.innerHTML=`<p class="say" style="margin:0 0 6px">1. Write your prompt</p><textarea class="field" id="up" rows="3" placeholder="Use your 4 parts: language, job, your level, explain."></textarea><div class="row" style="margin-top:8px"><button class="btn" id="get" style="flex:none">Get code from AI</button></div><p class="note" id="aim"></p>
-  <p class="say">2. Run it and test it</p><div id="r3"></div><p class="say" id="m12"></p>`;
-  const ta=runner($('#r3'),'# Your AI code will appear here',{input:1,ok:(r,src)=>{if(/input\(/.test(src)&&r.length>1){$('#m12').textContent='Tested and working. Try a different name to test again!';done('c6')}}});
-  $('#get').onclick=async()=>{const p=$('#up').value.trim();if(p.length<15){$('#aim').textContent='Write a bit more. Which language? What should it do? Your level?';return}
-   if(!K.canAI()){ta.value=fb;$('#aim').textContent=(K.live()?'Log in (free) to let the real AI write it. ':'')+'Here is the code an AI would typically give. Now press Run.';return}
-   $('#aim').textContent='The AI is writing…';try{const r=await api('/ask',{kind:'code',lesson:K.lessonInfo(),question:p});K.setLeft(r);const m=r.answer.match(/```(?:python|py)?\s*\n([\s\S]*?)```/);ta.value=m?m[1].trim():fb;$('#aim').textContent=(r.answer.replace(/```[\s\S]*?```/,'').trim()||'Code is in the editor.')+'  Now press Run.'}catch(e){ta.value=fb;$('#aim').textContent=(e.code==='limit'?'You have used today\'s AI questions, ':'The AI was busy, ')+'so here is a typical answer. Press Run.'}}}}
-]};
-
-/* ---------- LESSONS PER LEVEL (same order as the levels list above) ---------- */
-const basic = {elec: [], code: []};   // add Basic lessons here later
-return {tracks, levels, lessons: [veryBasic, basic]};
+/* ---------- joins everything together (no need to edit) ---------- */
+window.SPARK_LESSONS = function (K) {
+  const lessons = AK.levels.map(function (lv, i) {
+    if (!AK.parts[i]) return {};
+    try { return AK.parts[i](K) || {}; }
+    catch (e) { console.error('Mistake in level' + i + '.js:', e); return {}; }
+  });
+  return {tracks: AK.tracks, levels: AK.levels, lessons: lessons};
 };
