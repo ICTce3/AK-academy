@@ -4,7 +4,8 @@
    - Levels (free: true = everyone, free: false = Premium only)
    - Little pictures (icons) used in lessons
 
-   The lessons themselves are in one file per level:
+   The "Using AI for technical projects" topic is in ai-lessons.js (all levels).
+   The other lessons are in one file per level:
      level0.js  Very basic      level3.js  Advanced
      level1.js  Basic           level4.js  Very advanced
      level2.js  Intermediate    level5.js  Professional
@@ -17,11 +18,15 @@
 
 window.AK = {parts: []};
 AK.add = function (level, maker) { AK.parts[level] = maker; };
+AK.topics = [];
+// A whole topic kept in its own file (like ai-lessons.js) adds its lessons level by level:
+AK.addTopic = function (track, level, maker) { AK.topics.push({track: track, level: level, maker: maker}); };
 
 /* ---------- TOPICS ---------- */
 AK.tracks = {
   elec: {name: 'Electronics', note: 'Wires, batteries, lights and sensors. Tap things, see what happens.', color: '#e4572e'},
-  code: {name: 'AI coding',   note: 'Learn to ask AI for code, then run it and check it.',                  color: '#0f8b8d'}
+  code: {name: 'AI coding',   note: 'Learn to ask AI for code, then run it and check it.',                  color: '#0f8b8d'},
+  ai:   {name: 'Using AI for technical projects', note: 'Prompts, AI tools, websites without code, email automation and more.', color: '#3a5bd9'}
   // Add a new topic later like this (then add lessons for it in the level files):
   // cook: {name: 'Cooking', note: 'Everyday recipes, step by step.', color: '#c0392b'}
 };
@@ -108,6 +113,10 @@ window.SPARK_LESSONS = function (K) {
     if (!AK.parts[i]) return {};
     try { return AK.parts[i](K) || {}; }
     catch (e) { console.error('Mistake in level' + i + '.js:', e); return {}; }
+  });
+  AK.topics.forEach(function (t) {
+    try { lessons[t.level] = lessons[t.level] || {}; lessons[t.level][t.track] = t.maker(K) || []; }
+    catch (e) { console.error('Mistake in the ' + t.track + ' lessons, level ' + t.level + ':', e); }
   });
   return {tracks: AK.tracks, levels: AK.levels, lessons: lessons};
 };
