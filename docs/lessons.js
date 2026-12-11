@@ -20,6 +20,7 @@ window.AK = {parts: []};
 AK.add = function (level, maker) { AK.parts[level] = maker; };
 AK.topics = [];
 // A whole topic kept in its own file (like ai-lessons.js) adds its lessons level by level:
+// Calling addTopic again for the same topic and level ADDS more lessons after the ones already there.
 AK.addTopic = function (track, level, maker) { AK.topics.push({track: track, level: level, maker: maker}); };
 
 /* ---------- TOPICS ---------- */
@@ -115,7 +116,7 @@ window.SPARK_LESSONS = function (K) {
     catch (e) { console.error('Mistake in level' + i + '.js:', e); return {}; }
   });
   AK.topics.forEach(function (t) {
-    try { lessons[t.level] = lessons[t.level] || {}; lessons[t.level][t.track] = t.maker(K) || []; }
+    try { lessons[t.level] = lessons[t.level] || {}; lessons[t.level][t.track] = (lessons[t.level][t.track] || []).concat(t.maker(K) || []); }
     catch (e) { console.error('Mistake in the ' + t.track + ' lessons, level ' + t.level + ':', e); }
   });
   return {tracks: AK.tracks, levels: AK.levels, lessons: lessons};

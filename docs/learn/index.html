@@ -221,8 +221,14 @@ dialog h2{font-size:28px;margin-bottom:6px}
 .sec{margin-top:26px}.sh{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:12px}
 .sh span{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:16px;flex:none}
 .learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rb{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.rbbox{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px}.rbbox h4{margin:0 0 8px;font-size:15px}
+.rbin{display:flex;flex-direction:column;gap:6px}.rbm{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--card);font-size:14px;line-height:1.3;transition:transform .35s,opacity .35s}.rbm small{display:block;color:var(--mute);font-size:12px}.rbm.gone{opacity:.25;transform:translateX(16px)}
+.rbr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:8px;font-size:16px;font-weight:800}.rbh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:4px}.rbr input,.rbr select{font:inherit;font-weight:700;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:38px}.rbr input,.rbr select{width:100%;min-width:0}.rbr .x{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;padding:0 6px}
+.rbf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.rbfo{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px;min-height:70px}.rbfo b{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.rbfo b i{font-style:normal;background:var(--kit);color:var(--kitInk);border-radius:99px;padding:0 8px}.rbfo.need{border-color:var(--cu)}.rbfo div{font-size:13px;padding:4px 6px;border-radius:8px;background:var(--card);margin-bottom:4px;animation:pop .35s}@keyframes pop{from{transform:scale(.8);opacity:0}}
+.rbai{margin-top:12px}.rbai .card2{background:var(--bg);border:2px solid var(--teal);border-radius:14px;padding:12px;margin-top:8px;font-size:15px;white-space:pre-wrap}
 .lc{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:flex-start}
-.lc b{font-family:Fredoka,Nunito,sans-serif;font-size:19px;font-weight:600;display:block;margin-bottom:4px}.lc p{margin:0;font-size:16px}
+.lc>div>b{font-family:Fredoka,Nunito,sans-serif;font-size:19px;font-weight:600;display:block;margin-bottom:4px}.lc p{margin:0;font-size:16px}
 .lp{flex:none;color:var(--cu)}.lp .ic{color:var(--cu)}.lc .lp svg:not(.ic){width:120px;height:auto}
 .life{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .lf{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px;border:2px dashed var(--line);font-weight:700;font-size:15px}
@@ -275,6 +281,9 @@ dialog h2{font-size:28px;margin-bottom:6px}
 <script src="../level4.js"></script>
 <script src="../level5.js"></script>
 <script src="../ai-lessons.js"></script>
+<script src="../more-elec.js"></script>
+<script src="../more-code.js"></script>
+<script src="../more-ai.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -297,6 +306,7 @@ async function api(path,body){const {data}=await sb.auth.getSession();const t=da
 const ICON=(k,cls='ic')=>{const I=window.AK&&AK.icons;return I&&I[k]?`<svg viewBox="0 0 48 48" aria-hidden="true" class="${cls}">${I[k]}</svg>`:''};
 const pic=p=>!p?'':String(p).trim().startsWith('<')?p:ICON(p,'ic big');
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===i))[a[0],a[1]]=[a[1],a[0]];return a}
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const msgOf=el=>el.querySelector(':scope > .msg');
 
 function order(el,steps,id,o={}){const sh=shuffle(steps.map((s,i)=>i));let pick=[];
@@ -578,6 +588,32 @@ function checklist(el,items,id,o={}){const st=store.cl[id]=store.cl[id]||[];
  const up=()=>{const n=items.filter((t,i)=>st[i]).length;msgOf(el).innerHTML=n===items.length?'<span class="ok">All done!</span> '+(o.ok||''):`${n} of ${items.length} steps done. Tick each step as you finish it.`;if(n===items.length)done(id)};
  el.onchange=e=>{const c=e.target.closest('input[data-i]');if(!c)return;st[+c.dataset.i]=c.checked?1:0;save();up()};up()}
 
+
+/* ---------- rule builder: sort things with simple rules, no code (Using AI topic) ---------- */
+function ruleBuilder(el,spec,id){let rules=spec.rules.map(r=>r.slice());const F=spec.folders,left=spec.left||'Needs me',what=spec.what||'subject';let sorted=null;
+ el.innerHTML=`${spec.ask?`<p class="say" style="margin:0 0 12px">${spec.ask}</p>`:''}<div class="rb"><div class="rbbox"><h4>${spec.inboxName||'📥 Inbox'}</h4><div class="rbin"></div></div>
+ <div class="rbbox"><h4>📏 Your rules <span class="note" style="font-weight:600">(checked from the top: first match wins)</span></h4><div class="rbh"><span>If the ${what} has…</span><span></span><span>put it in…</span><span></span></div><div class="rbrs"></div><div class="row" style="margin-top:4px"><button class="btn alt add" style="flex:none">+ Add a rule</button><button class="btn go" style="flex:none">▶ Sort it!</button></div></div></div>
+ <div class="rbf"></div><p class="say msg"></p><div class="rbai"></div>
+ <details style="margin-top:12px"><summary class="note">👀 Peek at the code AI would write for these rules</summary><p class="note">You don't need to understand this. When you ask AI for a sorting script, it writes something like this for you.</p><pre class="code pk"></pre></details>`;
+ const inb=el.querySelector('.rbin'),rs=el.querySelector('.rbrs'),fo=el.querySelector('.rbf'),msg=msgOf(el),ai=el.querySelector('.rbai');
+ const drawIn=()=>{inb.innerHTML=spec.items.map((m,i)=>`<div class="rbm" data-m="${i}">${spec.icon||'✉️'} <span>${esc(m[0])}${m[1]?`<small>${esc(m[1])}</small>`:''}</span></div>`).join('')};
+ const peek=()=>{el.querySelector('.pk').textContent=(spec.code||((r,l)=>`rules = [\n${r.map(x=>`    ("${x[0]}", "${x[1]}"),`).join('\n')}\n]\n\nfor subject in inbox:\n    folder = "${l}"            # if no rule matches\n    for word, target in rules:\n        if word in subject.lower():\n            folder = target\n            break              # first match wins\n    print(folder, "<-", subject)`))(rules.filter(r=>r[0].trim()),left)};
+ const drawRules=()=>{rs.innerHTML=rules.map((r,i)=>`<div class="rbr" data-r="${i}"><input value="${esc(r[0])}" placeholder="a word" aria-label="Word to look for"> → <select aria-label="Folder">${F.map(f=>`<option${f===r[1]?' selected':''}>${f}</option>`).join('')}</select><button class="x" title="Remove rule" aria-label="Remove rule">×</button></div>`).join('');peek()};
+ rs.oninput=rs.onchange=e=>{const row=e.target.closest('[data-r]');if(!row)return;const i=+row.dataset.r;rules[i]=[row.querySelector('input').value,row.querySelector('select').value];peek()};
+ rs.onclick=e=>{if(!e.target.closest('.x'))return;rules.splice(+e.target.closest('[data-r]').dataset.r,1);drawRules()};
+ el.querySelector('.add').onclick=()=>{rules.push(['',F[F.length-1]]);drawRules();rs.querySelector('.rbr:last-child input').focus()};
+ el.querySelector('.go').onclick=()=>{const live=rules.filter(r=>r[0].trim());sorted={};[...F,left].forEach(f=>sorted[f]=[]);
+  const res=spec.items.map(m=>{const t=(m[0]+' '+(spec.matchFrom?m[1]||'':'')).toLowerCase();const hit=live.find(r=>t.includes(r[0].trim().toLowerCase()));return hit?hit[1]:left});
+  fo.innerHTML=[...F,left].map(f=>`<div class="rbfo${f===left?' need':''}" data-f="${esc(f)}"><b>${f===left?'🙋 ':'📁 '}${f}<i>0</i></b></div>`).join('');inb.querySelectorAll('.rbm').forEach(x=>x.classList.remove('gone'));
+  res.forEach((f,i)=>setTimeout(()=>{sorted[f].push(spec.items[i]);const box=fo.querySelector(`[data-f="${CSS.escape(f)}"]`);box.insertAdjacentHTML('beforeend',`<div>${esc(spec.items[i][0])}</div>`);box.querySelector('i').textContent=sorted[f].length;inb.querySelector(`[data-m="${i}"]`).classList.add('gone');
+   if(i===res.length-1){const g=spec.goal(sorted,res);if(g===true){msg.innerHTML='<span class="ok">Sorted!</span> '+(spec.ok||'');showAI()}else msg.innerHTML='<span class="no">Almost.</span> '+g}},180*i))};
+ const showAI=()=>{const L=sorted[left]||[];if(!spec.aiAsk){done(id);return}
+  ai.innerHTML=`<p class="say" style="margin:0 0 6px">🤖 ${L.length?`${L.length} left in “${left}”. Rules only look for words, so they can't tell what these mean. This is AI's job.`:'Nothing left over. In real life a few always are. This is where AI helps.'}</p><button class="btn go aib" style="flex:none">${spec.aiButton||'Ask AI about the leftovers'}</button><div class="aiout"></div>`;
+  ai.querySelector('.aib').onclick=async()=>{const out=ai.querySelector('.aiout'),q=spec.aiAsk(L.length?L:spec.items.slice(-1));
+   if(!(LIVE&&session)){out.innerHTML=`<div class="card2">${esc(spec.aiDemo)}</div><p class="note">${LIVE?'Log in free to let the real AI do this. ':''}This is the kind of answer AI gives.</p>`;done(id);return}
+   out.innerHTML='<div class="card2">Thinking…</div>';try{const r=await api('/ask',{kind:'helper',lesson:lessonInfo(),question:q});setLeft(r);out.innerHTML=`<div class="card2">${esc(r.answer)}</div>`}catch(e){out.innerHTML=`<div class="card2">${esc(spec.aiDemo)}</div><p class="note">${e.code==='limit'?'You have used today\'s AI questions, so here':'The AI is busy, so here'} is a typical answer.</p>`}done(id)}};
+ drawIn();drawRules()}
+
 /* ---------- star logic: activity done + check questions right ---------- */
 store.part=store.part||{};
 function mark(id,k){const L=ALL.find(l=>l.id===id);if(!L)return;const p=store.part[id]=store.part[id]||{};const had=p[k];p[k]=1;if(!L.run)p.a=1;save();
@@ -585,7 +621,7 @@ function mark(id,k){const L=ALL.find(l=>l.id===id);if(!L)return;const p=store.pa
 
 /* ---------- lessons come from lessons.js ---------- */
 const K={$,esc,done:id=>done(id),quiz:(a,b,c)=>quiz(a,b,c),runner:(a,b,c)=>runner(a,b,c),api:(a,b)=>api(a,b),toast:(a,b)=>toast(a,b),
- order,sort,match,lab,flip,spot,promptLab,py,aiProject,tryPrompt,webBuilder,copyBox,checklist,icon:ICON,
+ order,sort,match,lab,flip,spot,promptLab,py,aiProject,tryPrompt,webBuilder,copyBox,checklist,ruleBuilder,icon:ICON,
  text:r=>(r.out||[]).map(x=>x[1]).join('\n'),ons:(r,pin)=>{let n=0,last=0;for(const e of r.ev||[])if(e[2]===String(pin)){const v=e[3]>0?1:0;if(v&&!last)n++;last=v}return n},
  canAI:()=>LIVE&&!!session,live:()=>LIVE,isDone:id=>!!store.done[id],lessonInfo:()=>lessonInfo(),setLeft:r=>setLeft(r)};
 let DATA=null;try{DATA=window.SPARK_LESSONS(K)}catch(e){console.error('lessons.js problem:',e)}
@@ -645,7 +681,7 @@ function runner(el,code,opt={}){el.innerHTML=`<textarea class="code" spellcheck=
   return ta}
 
 /* ---------- shared quiz ---------- */
-function quiz(el,qs,id,k='a'){let right=new Set();el.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="row">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" data-f="${i}"></div></div>`).join('');
+function quiz(el,qs,id,k='a'){let right=new Set();el.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="row">${mix(q[1].map((o,j)=>j)).map(j=>`<button data-q="${i}" data-o="${j}">${q[1][j]}</button>`).join('')}</div><div class="fb" data-f="${i}"></div></div>`).join('');
   el.onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[b.dataset.q],ok=+b.dataset.o===q[2];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));el.querySelector(`[data-f="${b.dataset.q}"]`).innerHTML=ok?'<span class="ok">Yes! </span>'+q[3]:'<span class="no">Not quite. </span>Try another one.';if(ok)right.add(b.dataset.q);if(right.size===qs.length)k==='c'?mark(id,'c'):done(id)}}
 
 
@@ -675,7 +711,7 @@ function open(i){idx=i;const l=cur();rail();
  $('#next').onclick=()=>{if(idx<list().length-1)open(idx+1);else if(nt)setTrack(nt);else open(0)};
 $('#chips').innerHTML=(l.chips||[]).map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join('');
  $('#gptLesson').href=gptUrl('Can you explain the main idea of this lesson and give me one small practice question?');
- if(open.last!==l.id){open.last=l.id;addMsg('t',`Now on: ${l.title}. ${l.goal} Tap a question below or type your own.`)}}
+ if(open.last!==l.id){open.last=l.id;const prev=log.lastElementChild;if(prev&&prev.dataset.now)prev.remove();addMsg('t',`Now on: ${l.title}. ${l.goal} Tap a question below or type your own.`).dataset.now=1}}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){const c=cur().chips[b.dataset.j];ask(c[0],c[1])}};
 
 function setTrack(t){if(!TR[t])t=TKEYS[0];track=t;store.track=t;save();const sel=$('#trackSel');sel.value=t;sel.style.borderColor=TR[t].color||'';$('#trackNote').textContent=TR[t].note||'';open(0)}

@@ -260,36 +260,19 @@ return [
  check:[['What should you tell the AI along with your request?',['What is in each column','Your favourite colour','Nothing'],0,'Then the formula uses the right cells.'],
         ['How do you check an AI formula?',['Try it where you already know the answer','Trust it','Delete the data'],0,'Test before relying on it.']]},
 
-{id:'ai2-5', title:'Project: email triage robot', proj:true, goal:'Build simple sorting rules in Python, just like email rules, and see your inbox tidy itself.',
+{id:'ai2-5', title:'Project: email triage robot', proj:true, goal:'Tell the computer which emails go where, then watch your messy inbox sort itself. Then see how AI handles the tricky ones.',
  learn:[
-  {pic:'mail', h:'Rules = keywords → folder', p:'A rule says: "if the subject contains <i>newsletter</i>, move it to <b>Reading</b>." Outlook rules and Gmail filters work exactly like this.'},
-  {pic:'list', h:'Order matters', p:'The first rule that matches wins. Put the most important rules (like "urgent") at the top.'},
-  {pic:'robot', h:'AI for what is left', p:'Emails no rule catches go to "Needs me". That is where AI drafts help most.'}],
- run(el){py(el,`inbox = [
-    ("Weekly newsletter: 10 gadget deals", "shop@deals.com"),
-    ("URGENT: line 3 test station down", "ops@factory.com"),
-    ("Your receipt for order 4471", "orders@store.com"),
-    ("Invoice 2231 for November", "billing@supplier.com"),
-    ("Lunch on Friday?", "sam@friends.com"),
-    ("Newsletter: AI tips of the week", "news@ai-tips.com"),
-]
-
-# rule: (word to look for in the subject, folder to move it to)
-rules = [
-    ("urgent", "Do now"),
-    ("newsletter", "Reading"),
-    ("receipt", "Receipts"),
-]
-
-for subject, sender in inbox:
-    folder = "Needs me"                  # if no rule matches
-    for word, target in rules:
-        if word in subject.lower():
-            folder = target
-            break                        # first matching rule wins
-    print(f"{folder:10} <- {subject}")`,{id:'ai2-5',
-  check:r=>/Finance\s*<- Invoice/i.test(K.text(r))?true:'Challenge: add a rule so invoices go to a "Finance" folder.',
-  ok:'Your robot files invoices automatically. The same rule in Outlook or Gmail would take 1 minute to set up.'})},
+  {pic:'mail', h:'Rules = word → folder', p:'A rule says: "if the subject has the word <i>newsletter</i>, put it in the <b>Reading</b> folder." Outlook rules and Gmail filters work exactly like this.'},
+  {pic:'list', h:'Order matters', p:'Rules are checked from the top. The first one that matches wins, so put the most important rule (like "urgent") at the top.'},
+  {pic:'robot', h:'AI for the tricky ones', p:'Emails your rules can\'t sort land in <b>Needs me</b>. Those need a human to think, and that\'s where AI helps: it reads them and writes a reply for you to check.'}],
+ run(el){K.ruleBuilder(el,{ask:'Press <b>▶ Sort it!</b> and watch. Then the challenge: one email ends up in "Needs me" but shouldn\'t. Add a rule so <b>invoices</b> go to <b>Finance</b>.',
+  items:[["Weekly newsletter: 10 gadget deals","shop@deals.com"],["URGENT: line 3 test station down","ops@factory.com"],["Your receipt for order 4471","orders@store.com"],["Invoice 2231 for November","billing@supplier.com"],["Lunch on Friday?","sam@friends.com"],["Newsletter: AI tips of the week","news@ai-tips.com"]],
+  rules:[['urgent','Do now'],['newsletter','Reading'],['receipt','Receipts']],
+  folders:['Do now','Reading','Receipts','Finance'],
+  goal:(f)=>f['Finance'].some(m=>/invoice/i.test(m[0]))&&f['Needs me'].length===1?true:f['Finance'].length?'Close! Check that only the invoice went to Finance.':'The invoice is still in "Needs me". Tap <b>+ Add a rule</b>, type <b>invoice</b>, pick <b>Finance</b>, then press ▶ Sort it! again.',
+  ok:'Your robot files invoices automatically. The same rule in Outlook or Gmail takes 1 minute to set up.',
+  aiAsk:L=>'Here are emails my rules could not sort:\n'+L.map(m=>`- "${m[0]}" from ${m[1]}`).join('\n')+'\nFor each one: say in a few words what it is about, pick a folder (Do now, Reply later or Reading), and write a short, friendly one-line reply I could send.',
+  aiDemo:'📧 "Lunch on Friday?" from sam@friends.com\nWhat it is: a friend asking if you\'re free for lunch on Friday.\nFolder: Reply later\nSuggested reply: "Hi Sam! Friday works for me. How about 12:30?"\n\nCheck it before you send: AI doesn\'t know your calendar unless you connect it.'},'ai2-5')},
  life:[['mail','Outlook rules and Gmail filters work exactly like this.'],['factory','Support teams auto-sort tickets by keywords.'],['clock','A tidy inbox means only "Needs me" needs your time.']],
  check:[['Why put the "urgent" rule first?',['The first matching rule wins','It looks nicer','Rules are random'],0,'Important rules go at the top.'],
         ['Where are AI drafts most useful?',['The "Needs me" emails no rule catches','Newsletters','Receipts'],0,'Rules do the easy sorting; AI helps with judgement.']]}
