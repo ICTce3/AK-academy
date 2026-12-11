@@ -5,6 +5,7 @@
    - Little pictures (icons) used in lessons
 
    The "Using AI for technical projects" topic is in ai-lessons.js (all levels).
+   The "Digital marketing" topic is in marketing-lessons.js (all levels).
    The other lessons are in one file per level:
      level0.js  Very basic      level3.js  Advanced
      level1.js  Basic           level4.js  Very advanced
@@ -27,7 +28,8 @@ AK.addTopic = function (track, level, maker) { AK.topics.push({track: track, lev
 AK.tracks = {
   elec: {name: 'Electronics', note: 'Wires, batteries, lights and sensors. Tap things, see what happens.', color: '#e4572e'},
   code: {name: 'AI coding',   note: 'Learn to ask AI for code, then run it and check it.',                  color: '#0f8b8d'},
-  ai:   {name: 'Using AI for technical projects', note: 'Prompts, AI tools, websites without code, email automation and more.', color: '#3a5bd9'}
+  ai:   {name: 'Using AI for technical projects', note: 'Prompts, AI tools, websites without code, email automation and more.', color: '#3a5bd9'},
+  mkt:  {name: 'Digital marketing', note: 'Get your idea seen online: social media, websites, Google, email, ads and AI tools.', color: '#c2185b'}
   // Add a new topic later like this (then add lessons for it in the level files):
   // cook: {name: 'Cooking', note: 'Everyday recipes, step by step.', color: '#c0392b'}
 };
