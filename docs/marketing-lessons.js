@@ -484,3 +484,463 @@ return [
         ['Why include the numbers to track?',['So you know if the plan is working','To make it longer','For fun'],0,'Measure to improve.']],
  chips:[['What’s the most common marketing mistake?','Trying everything at once. Pick 2 channels, do them well for 90 days, then decide with numbers.']]}
 ];});
+
+/* =====================================================================
+   DIGITAL MARKETING — PART 2 (5 more lessons per level, added after part 1)
+   ===================================================================== */
+
+/* ===================== VERY BASIC (part 2) ===================== */
+AK.addTopic('mkt', 0, function (K) {
+const {flip, sort, order, checklist, promptLab} = K;
+return [
+
+{id:'m0-6', title:'Marketing words, decoded', goal:'The jargon you’ll hear, in plain words.',
+ learn:[
+  {pic:'book', h:'Lots of strange words', p:'Marketers love short words and letters. Most of them mean something simple.'},
+  {pic:'chat', h:'Learn the top ones', p:'Know a handful and you can follow almost any marketing video or article.'},
+  {pic:'robot', h:'Stuck? Ask', p:'Ask AK or any AI: “Explain CTR like I’m 12.”'}],
+ run(el){flip(el,[
+  ['Brand','How people feel and what they think about you, not just your logo.','heart'],
+  ['Audience','The group of people you are talking to.','people'],
+  ['Engagement','Likes, comments, shares and saves: people reacting.','chat'],
+  ['Reach','How many different people saw your post.','phone'],
+  ['CTA (call to action)','The one thing you ask people to do next: “Book now”.','check'],
+  ['ROI','Return on investment: what you got back for what you spent.','chart']],'m0-6')},
+ life:[['people','Marketing jobs use these words every day.'],['phone','Social media apps show reach and engagement.'],['chart','Bosses ask about ROI.']],
+ check:[['What is a CTA?',['The one next step you ask people to take','A type of camera','A tax'],0,'Call to action.'],
+        ['Reach means…',['How many different people saw it','How many bought','How far you walked'],0,'People who saw it.']],
+ chips:[['What is “organic” marketing?','Marketing you don’t pay the platform for: your own posts, SEO and word of mouth. “Paid” means ads.']]},
+
+{id:'m0-7', title:'Spot a good ad', goal:'Learn what makes an ad clear and trustworthy by judging real-looking examples.',
+ learn:[
+  {pic:'star', h:'Clear in 3 seconds', p:'A good ad says what it is, who it’s for and what to do, before you scroll past.'},
+  {pic:'heart', h:'Honest and specific', p:'“Fresh pizza, 20 minutes, free delivery in Halifax” beats “The best pizza in the universe!!!”'},
+  {pic:'check', h:'One next step', p:'One button or one instruction. Too many choices and people do nothing.'}],
+ run(el){sort(el,{ask:'Good ad or weak ad?',bins:['Good 👍','Weak 👎'],items:[
+  ['“Learn to code in 10 minutes a day. Free first lesson →”',0,'Clear, specific, one step.','star'],
+  ['“WOW!!! AMAZING!!! CLICK!!!”',1,'Says nothing and looks like spam.','warning'],
+  ['“Kids’ coding club, Saturdays 10–12, $5. Book a spot →”',0,'Who, when, price, action.','people'],
+  ['A long paragraph in tiny writing',1,'Nobody reads it on a phone.','phone'],
+  ['“Guaranteed to make you rich in a week”',1,'Unbelievable claims damage trust.','lock'],
+  ['A real photo of the product in use, plus a short headline',0,'Show, don’t tell.','heart']]},'m0-7')},
+ life:[['phone','You see hundreds of ads a day: now you can judge them.'],['cart','Shops test different ads to see which work.'],['star','The best ads feel like useful information.']],
+ check:[['A good ad is clear within…',['About 3 seconds','5 minutes','An hour'],0,'People scroll fast.'],
+        ['Which claim builds trust?',['Specific and true','Huge and unbelievable','Vague'],0,'Specific + honest.']],
+ chips:[['Why do so many ads look the same?','Because simple formulas work: a picture, a short headline, one button. Your difference is your message and honesty.']]},
+
+{id:'m0-8', title:'Great photos with your phone', goal:'You don’t need a fancy camera. A few habits make phone photos look professional.',
+ learn:[
+  {pic:'sun', h:'Light is everything', p:'Shoot near a window in daylight. Avoid the flash and harsh midday sun.'},
+  {pic:'box', h:'Clean background', p:'A plain wall, a wooden table or a sheet. Remove clutter.'},
+  {pic:'phone', h:'Hold steady, tap to focus', p:'Wipe the lens, tap the screen on your product to focus, and take several shots.'}],
+ run(el){checklist(el,['Wipe your phone’s camera lens','Find a window with soft daylight','Clear the background (plain wall or table)','Tap the screen on your product to focus','Take 10 photos from different angles','Pick the best 3 and lightly brighten them in the phone’s editor'],'m0-8',{ask:'Take a product photo of anything at home. Tick each step as you go.',ok:'Real photos like these beat stock photos every time.'})},
+ life:[['cart','Online shops sell more with clear, bright photos.'],['heart','Food bloggers shoot near windows.'],['house','Estate agents use daylight to make rooms look big.']],
+ check:[['Best light for product photos?',['Soft daylight from a window','The camera flash','A dark room'],0,'Soft natural light.'],
+        ['Why take many photos?',['So you can pick the best one','To fill your phone','It’s required'],0,'Choice improves quality.']],
+ chips:[['Can AI improve my photos?','Yes: phone editors and AI tools can brighten, remove backgrounds and fix small things. Don’t change what the product really looks like.']]},
+
+{id:'m0-9', title:'Reviews and word of mouth', goal:'Happy customers are your best marketers. Make it easy for them to tell others.',
+ learn:[
+  {pic:'people', h:'People trust people', p:'Most people read reviews before buying. A friend’s recommendation beats any ad.'},
+  {pic:'star', h:'Just ask', p:'Most happy customers will leave a review if you ask nicely, at the right moment, with a direct link.'},
+  {pic:'chat', h:'Reply to every review', p:'Thank the good ones. Answer the bad ones politely and fix the problem.'}],
+ run(el){order(el,['Do a great job for the customer','Ask when they’re happiest: “So glad you liked it!”','Send a direct link to your review page','Thank them when the review appears','Share it (with permission) on your page or social media'],'m0-9',{ask:'Put the review steps in order.',ok:'Simple, honest and repeatable.'})},
+ life:[['magnifier','Google reviews help local businesses show up in Maps.'],['cart','Product reviews increase sales online.'],['people','Clubs grow by members bringing friends.']],
+ check:[['Best moment to ask for a review?',['Right when the customer is happy','A year later','Before they buy'],0,'Ask at the happy moment.'],
+        ['Someone leaves a bad review. You…',['Reply politely and try to fix it','Argue publicly','Ignore it'],0,'Others are watching how you respond.']],
+ chips:[['Can I offer a discount for reviews?','Many platforms forbid rewarding reviews, especially only positive ones. Just ask nicely; don’t pay.']]},
+
+{id:'m0-10', title:'Project: your profile bio with AI', proj:true, goal:'Write a short, clear bio for your social media or business profile.',
+ learn:[
+  {pic:'phone', h:'Your bio is your shop window', p:'In 1–3 short lines: who you help, how, and what to do next.'},
+  {pic:'robot', h:'AI gives options', p:'Ask for several versions, then mix the best parts.'},
+  {pic:'check', h:'Add one link', p:'End with your website or one clear next step.'}],
+ run(el){promptLab(el,{ask:'Build a prompt for your profile bio.',kind:'helper',slots:[
+  ['Who you are',[['I’m a hands-on tech person who teaches beginners electronics and AI.',30],['I’m a person.',5]]],
+  ['Who you help',[['I help kids, teens and adults with no tech experience.',25],['(say nothing)',0]]],
+  ['Next step',[['End with: free lessons at learnwith-ak.com',20],['(no link)',0]]],
+  ['Format',[['Give 3 versions, each under 150 characters, friendly, with one emoji.',25],['Write a bio.',5]]]],
+  demo:'1. 💡 Hands-on tech, zero jargon. I help beginners of every age build real electronics + AI skills. Free lessons: learnwith-ak.com\n2. 🔧 Electronics + AI for total beginners: kids, teens, adults. Less talk, more doing → learnwith-ak.com\n3. ⚡ Teaching tech by doing: circuits, code and AI for beginners. Start free at learnwith-ak.com'},'m0-10')},
+ life:[['phone','Instagram, TikTok and LinkedIn all have short bios.'],['star','Freelancers win clients with clear bios.'],['people','Clubs use bios to say who can join.']],
+ check:[['What should a bio include?',['Who you help, how, and one next step','Your life story','Lots of hashtags'],0,'Short and useful.'],
+        ['Why ask AI for 3 versions?',['To mix the best parts','AI must give 3','It’s faster to read'],0,'Choice makes it better.']],
+ chips:[['Should my bio be funny?','If that’s your style and suits your customers, yes. Clear first, clever second.']]}
+];});
+
+/* ===================== BASIC (part 2) ===================== */
+AK.addTopic('mkt', 1, function (K) {
+const {order, sort, checklist, tryPrompt, match} = K;
+return [
+
+{id:'m1-6', title:'Short videos that work', goal:'Reels, TikToks and Shorts: a simple shape for videos people watch to the end.',
+ learn:[
+  {pic:'tv', h:'Hook in 2 seconds', p:'Start with movement, a bold statement or the end result. No “Hi guys, so today…”.'},
+  {pic:'star', h:'Show, then tell', p:'Show the thing happening. Keep it under 30–60 seconds. Add captions: most people watch with sound off.'},
+  {pic:'check', h:'End with one ask', p:'“Follow for part 2”, “Try lesson 1 free, link in bio”.'}],
+ run(el){order(el,['Hook (0–2 s): the LED lights up. “Your first circuit in 30 seconds.”','Show (2–20 s): battery, wire, LED, quick close-ups','Explain (20–25 s): one sentence on why it works','Call to action (25–30 s): “Free lesson, link in bio”','Add captions and post at a time your audience is online'],'m1-6',{ask:'Put the parts of a 30-second video in order.',ok:'Hook, show, explain, ask.'})},
+ life:[['phone','Short videos get the biggest reach on most platforms today.'],['cart','Shops show products in use.'],['book','Teachers share 30-second tips.']],
+ check:[['Why add captions?',['Many people watch with the sound off','Captions are required','To make it longer'],0,'Sound off is common.'],
+        ['Best opening?',['Show the result or a bold line straight away','A long introduction','Your logo for 10 seconds'],0,'Hook first.']],
+ chips:[['Do I need to show my face?','No. Hands, products, screens and voice-overs work well too.']]},
+
+{id:'m1-7', title:'Captions and hashtags', goal:'Write captions that add value, and use hashtags sensibly.',
+ learn:[
+  {pic:'chat', h:'Caption = the story', p:'The picture stops people; the caption makes them care. Start with the hook, add a tip, end with a question or CTA.'},
+  {pic:'list', h:'A few good hashtags', p:'3–5 relevant hashtags: a mix of specific (#raspberrypipico) and wider (#stemforkids).'},
+  {pic:'warning', h:'Don’t spam', p:'30 random hashtags look desperate and bring the wrong people.'}],
+ run(el){sort(el,{ask:'Good caption habit or bad?',bins:['Good 👍','Bad 👎'],items:[
+  ['Starting with a question: “Ever wondered how a torch works?”',0,'A hook.','chat'],
+  ['#love #instagood #follow #like4like #happy (on an electronics post)',1,'Unrelated: brings the wrong audience.','warning'],
+  ['#electronicsforbeginners #stem #makers',0,'Relevant and specific.','check'],
+  ['Ending with “What should I build next? Tell me below 👇”',0,'Invites comments.','people'],
+  ['Copy-pasting the same caption on every post',1,'Boring and less effective.','loop']]},'m1-7')},
+ life:[['phone','Creators write captions like mini stories.'],['magnifier','Hashtags help people search topics.'],['people','Questions in captions start conversations.']],
+ check:[['How many hashtags is sensible?',['About 3–5 relevant ones','30 random ones','None ever'],0,'Relevant beats many.'],
+        ['What ends a good caption?',['A question or a clear call to action','Nothing','A long list of hashtags only'],0,'Give people a next step.']],
+ chips:[['Do hashtags work on LinkedIn?','A few help a little. On LinkedIn, the first two lines of text matter much more.']]},
+
+{id:'m1-8', title:'Google Business Profile', goal:'If you serve local customers, this free listing puts you on Google Maps.',
+ learn:[
+  {pic:'house', h:'Show up on Maps', p:'When someone searches “electronics repair near me”, Google shows local businesses with a profile.'},
+  {pic:'star', h:'Reviews and photos', p:'Profiles with reviews, photos and correct hours get more clicks and calls.'},
+  {pic:'check', h:'It’s free', p:'Sign up at Google Business Profile, verify your business, and fill in everything.'}],
+ run(el){checklist(el,['Search for your business on Google: does it already exist?','Create or claim your Google Business Profile','Choose the right category (e.g. “Educational institution”)','Add hours, phone, website and service area','Upload 5+ real photos','Ask your first happy customers for reviews','Post an update or offer once a month'],'m1-8',{ask:'Set up (or plan) a profile. Tick each step.',ok:'Local customers can find you on Maps now.'})},
+ life:[['house','Plumbers, cafés and tutors get most calls from Maps.'],['magnifier','“Near me” searches are very common.'],['star','More reviews often means more calls.']],
+ check:[['Who benefits most from a Google Business Profile?',['Businesses with local customers','Only huge companies','Nobody'],0,'Local search.'],
+        ['What helps a profile most?',['Complete info, real photos and reviews','A long name','Lots of keywords in the name'],0,'Complete and real.']],
+ chips:[['I work online only. Do I need one?','Usually not, unless you serve a local area too. Focus on your website and social media instead.']]},
+
+{id:'m1-9', title:'Talk with your audience', goal:'Replies and comments build relationships. Learn good and bad ways to respond.',
+ learn:[
+  {pic:'chat', h:'Social = two-way', p:'Posting and disappearing wastes half the value. Reply to comments and messages.'},
+  {pic:'heart', h:'Be human', p:'Use names, thank people, answer the actual question.'},
+  {pic:'shield', h:'Stay calm with critics', p:'Polite, short, and move it to a private message if needed.'}],
+ run(el){sort(el,{ask:'Good reply or bad reply?',bins:['Good 👍','Bad 👎'],items:[
+  ['“Thanks Sara! Glad the LED lesson worked. Try lesson 2 next 😊”',0,'Personal and helpful.','heart'],
+  ['No reply to a question for two weeks',1,'People feel ignored.','clock'],
+  ['“Sorry it didn’t work. Can you DM me a photo? Let’s fix it.”',0,'Calm and helpful.','chat'],
+  ['Arguing with a critic in public',1,'Everyone sees it.','warning'],
+  ['Copy-pasting “Thanks!” on 50 comments',1,'Feels robotic.','loop']]},'m1-9')},
+ life:[['phone','Brands with quick, kind replies get loyal fans.'],['cart','Shops answer product questions in comments.'],['people','Community managers do this full time.']],
+ check:[['A customer complains publicly. Best move?',['Reply politely, offer to fix it in private','Delete it','Argue'],0,'Calm and helpful.'],
+        ['Why reply to comments?',['It builds relationships and shows you care','It’s required','For fun only'],0,'Social is two-way.']],
+ chips:[['Can AI help me reply?','Yes, for drafts. But read every reply first and make it personal.']]},
+
+{id:'m1-10', title:'Project: a 30-second video script', proj:true, goal:'Use AI to write a short video script you could film on your phone today.',
+ learn:[
+  {pic:'tv', h:'Script = shot list + words', p:'What we see in each part, and what you say or show as text.'},
+  {pic:'robot', h:'AI writes the first draft', p:'Give the topic, the audience, the length and the call to action.'},
+  {pic:'phone', h:'Then film it', p:'Phone, daylight, captions. Done is better than perfect.'}],
+ run(el){tryPrompt(el,{ask:'Write a prompt for your video script. Get 3+ ticks.',
+  placeholder:'e.g. Write a 30-second video script about…',
+  example:'Write a 30-second Instagram Reel script for beginners (kids and parents) showing how to light an LED with a coin battery. Format: a table with time, what we see, and on-screen text. Start with a strong hook, keep it simple and fun, and end with “Free lesson, link in bio”.',
+  demo:'0–2 s | LED flashes on in close-up | “Your first circuit. 30 seconds.”\n2–8 s | Hand holds coin battery + LED | “All you need: 1 battery, 1 LED”\n8–15 s | Long leg on +, short leg on − | “Long leg to the + side”\n15–22 s | It lights! Kid smiles | “It works! 💡”\n22–27 s | Flip the LED: it’s dark | “LEDs only work one way”\n27–30 s | Logo + website | “Free lesson → link in bio”'},'m1-10')},
+ life:[['phone','Creators script even short videos.'],['cart','Shops plan product demos this way.'],['book','Teachers script quick tips.']],
+ check:[['What makes a good video script?',['Time, visuals and on-screen text, with a hook and a CTA','Only the music','A long paragraph'],0,'Plan every second.'],
+        ['After AI writes the script, you…',['Film it, then improve it next time','Wait for perfect conditions','Never film'],0,'Done is better than perfect.']],
+ chips:[['What app should I edit with?','CapCut, the Instagram editor or the TikTok editor are all free and easy for beginners.']]}
+];});
+
+/* ===================== INTERMEDIATE (part 2) ===================== */
+AK.addTopic('mkt', 2, function (K) {
+const {match, order, sort, checklist, tryPrompt} = K;
+return [
+
+{id:'m2-6', title:'Page titles and descriptions', goal:'The words Google shows in search results. Write them to get clicks.',
+ learn:[
+  {pic:'magnifier', h:'The title tag', p:'The blue clickable line in Google. About 50–60 characters, with the main keyword near the start.'},
+  {pic:'chat', h:'The meta description', p:'The grey text below. About 150 characters that make people want to click.'},
+  {pic:'house', h:'Headings on the page', p:'One main heading (H1) that matches what people searched, then smaller headings for sections.'}],
+ run(el){match(el,[
+  ['Title tag','“Free Electronics Lessons for Beginners | Learn with AK”','The blue link.'],
+  ['Meta description','“Hands-on lessons for kids, teens and adults. Light your first LED in 2 minutes.”','The text under it.'],
+  ['H1 heading','“Learn real tech skills by doing.”','The big heading on the page.'],
+  ['URL','learnwith-ak.com/learn/','Short and readable.'],
+  ['Image alt text','“Child lighting an LED with a coin battery”','Describes a picture.']],'m2-6',{ask:'Match each SEO part to an example.'})},
+ life:[['magnifier','Every Google result shows a title and description.'],['house','Website builders have boxes for these.'],['robot','AI can write 5 title options in seconds.']],
+ check:[['Where does the title tag appear?',['As the blue link in Google results','In the footer','On your business card'],0,'The clickable line.'],
+        ['What is alt text for?',['Describing images for Google and screen readers','Making images bigger','Colours'],0,'Accessibility and SEO.']],
+ chips:[['Does Google always use my description?','Not always: sometimes it writes its own from your page. A good one still helps.']]},
+
+{id:'m2-7', title:'Helpful content: how-to pages', goal:'Answer real questions on your website, and people will find you on Google.',
+ learn:[
+  {pic:'book', h:'Answer the question people ask', p:'“How do I light an LED?” If your page answers it best, Google sends people to you.'},
+  {pic:'list', h:'Easy to scan', p:'Short paragraphs, steps, pictures and a summary at the top.'},
+  {pic:'heart', h:'Real experience', p:'Your own photos, mistakes and tips. That’s what makes it better than generic pages.'}],
+ run(el){order(el,['Pick a real question your customers ask (check Search Console or “People also ask”)','Write a short answer at the top','Add step-by-step instructions with your own photos','Add common mistakes and tips from experience','Link to a related free lesson as the next step','Share the page on social media and in your newsletter'],'m2-7',{ask:'Put the steps for a how-to page in order.',ok:'Helpful, real and easy to scan.'})},
+ life:[['magnifier','Most Google searches are questions.'],['star','How-to pages bring visitors for years.'],['book','Your lessons are already helpful content.']],
+ check:[['What makes your page better than others?',['Your real experience, photos and tips','More keywords','Longer words'],0,'Experience is unique.'],
+        ['Where do you find questions to answer?',['Search Console, “People also ask” and real customers','A dictionary','Nowhere'],0,'Real questions.']],
+ chips:[['How long should a page be?','As long as it needs to answer the question well, and no longer.']]},
+
+{id:'m2-8', title:'Fast and phone-friendly', goal:'Slow pages lose visitors. Learn the easy speed wins.',
+ learn:[
+  {pic:'clock', h:'Every second counts', p:'If a page takes more than about 3 seconds, many visitors leave.'},
+  {pic:'phone', h:'Phone first', p:'Most visitors use phones. Check your page on a phone, not just a computer.'},
+  {pic:'magnifier', h:'Test it free', p:'Google’s PageSpeed Insights gives a score and tells you what to fix.'}],
+ run(el){sort(el,{ask:'Speeds the page up, or slows it down?',bins:['Faster ⚡','Slower 🐢'],items:[
+  ['Shrinking photos before uploading',0,'Huge photos are the most common cause.','sun'],['A 20 MB background video',1,'Heavy to load on phones.','tv'],
+  ['Free hosting with a global network (CDN)',0,'Closer to the visitor.','cloud'],['Ten different tracking scripts',1,'Each one adds loading time.','chart'],
+  ['Simple design with system fonts',0,'Less to download.','book'],['Pop-ups the moment the page opens',1,'Annoying and slower.','warning']]},'m2-8')},
+ life:[['cart','Faster shops sell more.'],['magnifier','Google prefers fast, phone-friendly pages.'],['phone','Mobile data is slower than Wi-Fi.']],
+ check:[['Most common reason for a slow page?',['Huge images','Short text','Too few colours'],0,'Shrink your images.'],
+        ['Free tool to test page speed?',['Google PageSpeed Insights','A stopwatch only','Your printer'],0,'It tells you what to fix.']],
+ chips:[['How do I shrink images?','Free tools like Squoosh or TinyPNG make images much smaller without visible loss.']]},
+
+{id:'m2-9', title:'A content calendar', goal:'Plan a month of content in one sitting, so you’re never stuck.',
+ learn:[
+  {pic:'clock', h:'Plan ahead', p:'A simple table: date, platform, topic, format, status. A spreadsheet is enough.'},
+  {pic:'list', h:'Content pillars', p:'3–4 themes you always post about, e.g. tips, behind the scenes, customer stories, offers.'},
+  {pic:'loop', h:'Reuse', p:'One how-to page can become a video, 3 posts and a newsletter.'}],
+ run(el){checklist(el,['Choose 3–4 content pillars (themes)','Open a spreadsheet with columns: date, platform, pillar, idea, status','Add key dates (holidays, launches, school terms)','Ask AI for 20 ideas per pillar and pick the best','Fill in 3 posts a week for the next 4 weeks','Batch-create a week of posts in one session'],'m2-9',{ask:'Build your calendar. Tick each step.',ok:'A month planned: no more “what do I post today?”'})},
+ life:[['phone','Social media teams always work from a calendar.'],['cart','Shops plan around holidays and sales.'],['book','Schools plan content around term dates.']],
+ check:[['What is a content pillar?',['A theme you post about regularly','A building','A type of ad'],0,'Your main topics.'],
+        ['One how-to page can become…',['Videos, posts and a newsletter','Nothing else','Only a printout'],0,'Reuse saves time.']],
+ chips:[['Spreadsheet or app?','A spreadsheet is perfect to start. Apps like Trello or Notion are nice later.']]},
+
+{id:'m2-10', title:'Project: an SEO-friendly page with AI', proj:true, goal:'Plan and write a how-to page that can rank on Google, with AI as your writing partner.',
+ learn:[
+  {pic:'magnifier', h:'Start with the search', p:'Pick one question people really type, like “how to light an LED for kids”.'},
+  {pic:'robot', h:'AI drafts the structure', p:'Ask for a title tag, meta description, headings and a draft.'},
+  {pic:'heart', h:'You add the real value', p:'Your photos, your tips and your checking. Then publish and share it.'}],
+ run(el){tryPrompt(el,{ask:'Write a prompt for an SEO page. Get 3+ ticks.',
+  placeholder:'e.g. Help me write a how-to page about…',
+  example:'Help me write a how-to web page for parents and kids answering "how to light an LED with a battery". Give me: a title tag under 60 characters, a meta description under 155 characters, an H1, 4 short sections with H2 headings, a list of materials, 3 common mistakes, and a friendly call to action to try the free lesson at learnwith-ak.com. Simple words for beginners.',
+  demo:'Title tag: How to Light an LED with a Battery (Kids’ Guide)\nMeta: A 2-minute, safe first circuit for kids and parents. What you need, step-by-step pictures and 3 common mistakes.\n\nH1: Light your first LED in 2 minutes\n\nH2: What you need: 1 coin battery (CR2032), 1 LED\nH2: Step by step: long leg to +, short leg to −\nH2: 3 common mistakes: LED backwards, flat battery, legs not touching\nH2: Why it works: electricity needs a complete loop\n\nCTA: Want more? Try the free interactive lesson at learnwith-ak.com'},'m2-10')},
+ life:[['magnifier','Bloggers and businesses grow traffic with pages like this.'],['book','Your lessons could each have a how-to page.'],['star','One good page can bring visitors for years.']],
+ check:[['What do you add that AI can’t?',['Real photos, tips and checking','More keywords','Longer sentences'],0,'Experience.'],
+        ['What comes first?',['Picking a real question people search','Writing the footer','Choosing fonts'],0,'Start with the search.']],
+ chips:[['How do I know it worked?','After a few weeks, check Search Console: look for your page’s impressions and clicks.']]}
+];});
+
+/* ===================== ADVANCED (part 2) ===================== */
+AK.addTopic('mkt', 3, function (K) {
+const {order, match, sort, lab, ruleBuilder} = K;
+return [
+
+{id:'m3-6', title:'Retargeting, in plain words', goal:'Showing ads to people who already visited you, and doing it respectfully.',
+ learn:[
+  {pic:'loop', h:'Second chances', p:'Most visitors leave without buying. Retargeting shows them a reminder ad later.'},
+  {pic:'chart', h:'How it works', p:'A small tracking code (a “pixel”) on your site notes visitors, with their consent where the law requires it.'},
+  {pic:'lock', h:'Don’t be creepy', p:'Limit how often ads show and stop after a few weeks. Respect cookie consent.'}],
+ run(el){order(el,['Visitor agrees to marketing cookies on your site','The pixel notes they looked at the Premium page','They leave without joining','A week later they see a friendly reminder ad on social media','They come back and join the waiting list','The ads stop showing to them (they already joined)'],'m3-6',{ask:'Put the retargeting journey in order.',ok:'Helpful reminder, with consent, and it stops when done.'})},
+ life:[['cart','Shops remind you about items you looked at.'],['phone','Social media ads often use retargeting.'],['lock','Privacy laws control how it’s done.']],
+ check:[['What is a pixel?',['A small tracking code on your website','A tiny picture of you','A type of screen'],0,'It notes visits.'],
+        ['When should retargeting ads stop?',['When the person has already bought or joined','Never','After one minute'],0,'Don’t annoy people.']],
+ chips:[['Is retargeting allowed?','Yes, with the right consent and a clear privacy page. Rules differ by country.']]},
+
+{id:'m3-7', title:'Targeting the right audience', goal:'Ad tools let you choose who sees your ads. Choose well and pay less.',
+ learn:[
+  {pic:'people', h:'Location, age, interests', p:'Show ads only where and to whom it makes sense: “parents, 30–50, within 30 km, interested in STEM”.'},
+  {pic:'magnifier', h:'Keywords on Google', p:'On Google you target the words people search, like “coding classes for kids near me”.'},
+  {pic:'star', h:'Lookalikes', p:'Platforms can find people similar to your existing customers.'}],
+ run(el){match(el,[
+  ['Local bakery','People within 10 km of the shop','Location.'],
+  ['Kids’ coding club','Parents aged 30–50 interested in education','Age + interests.'],
+  ['B2B test equipment','Job titles like “test engineer” on LinkedIn','Professional targeting.'],
+  ['Emergency plumber','Google keywords: “burst pipe plumber now”','Search intent.'],
+  ['Online course with happy students','A lookalike audience of current students','Similar people.']],'m3-7',{ask:'Match the business to its best targeting.'})},
+ life:[['cart','Shops target nearby postcodes.'],['factory','B2B companies target job titles on LinkedIn.'],['magnifier','Urgent services target search keywords.']],
+ check:[['Why target narrowly?',['You pay only to reach likely customers','It looks fancy','Platforms require it'],0,'Less waste.'],
+        ['Best targeting for an emergency plumber?',['Search keywords for urgent problems','Teen gamers','Pinterest boards'],0,'People searching right now.']],
+ chips:[['Can I target too narrowly?','Yes: tiny audiences can be expensive or not show at all. Start medium, then refine.']]},
+
+{id:'m3-8', title:'Partners and influencers', goal:'Borrow trust: work with people your customers already follow.',
+ learn:[
+  {pic:'people', h:'Influencer = trusted voice', p:'Not just celebrities. A local teacher with 2,000 engaged followers can beat a star with millions.'},
+  {pic:'heart', h:'Fit beats size', p:'Pick people whose audience matches yours and who genuinely like what you do.'},
+  {pic:'shield', h:'Be open', p:'Paid or gifted posts must be clearly labelled (#ad, “paid partnership”). It’s the law in many places.'}],
+ run(el){sort(el,{ask:'Smart partnership or poor choice?',bins:['Smart 👍','Poor 👎'],items:[
+  ['A STEM teacher with engaged parent followers',0,'Perfect audience fit.','book'],
+  ['A celebrity with 5 million followers who has never used your product',1,'Expensive and not believable.','star'],
+  ['A local makerspace sharing your free lessons',0,'Same audience, real trust.','house'],
+  ['A paid post with no #ad label',1,'Hidden ads break rules and trust.','warning'],
+  ['Swapping newsletter mentions with a similar small business',0,'Free and fitting.','mail']]},'m3-8')},
+ life:[['phone','Small creators often get better results than big ones.'],['house','Local partnerships work well for local businesses.'],['shield','Advertising rules require disclosure.']],
+ check:[['What matters more?',['How well their audience fits yours','Their follower count','Their car'],0,'Fit beats size.'],
+        ['A paid post must…',['Be clearly labelled as an ad','Be hidden','Be very long'],0,'Disclosure.']],
+ chips:[['How do I approach someone?','A short, personal message: why you like their work, why it fits their audience, and what’s in it for them.']]},
+
+{id:'m3-9', title:'Split your budget', goal:'Spread a small budget sensibly between what works and new experiments.',
+ learn:[
+  {pic:'chart', h:'Most on what works', p:'Put most money and time into channels that already bring results.'},
+  {pic:'star', h:'Some on experiments', p:'Keep a slice for testing new ideas. That’s how you find the next winner.'},
+  {pic:'check', h:'Review monthly', p:'Move money towards the lowest cost per result.'}],
+ run(el){lab(el,{ask:'Monthly budget $500. A common rule: about <b>70%</b> on proven channels, <b>20%</b> on promising ones, <b>10%</b> on experiments. Set the proven and promising slices.',
+  inputs:[{k:'a',label:'Proven channels',min:0,max:100,step:5,val:40,unit:'%'},{k:'b',label:'Promising channels',min:0,max:100,step:5,val:40,unit:'%'}],
+  calc:v=>{const c=100-v.a-v.b;if(c<0)return {big:'Over 100%!',msg:'<span class="no">That adds up to more than your budget.</span>'};const ok=v.a>=65&&v.a<=75&&v.b>=15&&v.b<=25;
+   return {big:`$${5*v.a} · $${5*v.b} · $${5*c}`,sub:`Proven ${v.a}% · Promising ${v.b}% · Experiments ${c}%`,ok,msg:ok?'<span class="ok">Balanced!</span> Safe growth plus room to discover.':'Try about 70 / 20 / 10.'}}},'m3-9')},
+ life:[['cart','Businesses use rules like 70/20/10 for marketing budgets.'],['chart','Investors spread risk the same way.'],['star','Experiments find tomorrow’s best channel.']],
+ check:[['Why keep 10% for experiments?',['To discover new things that might work better','To waste money','It’s the law'],0,'Learning budget.'],
+        ['A channel costs $2 per sign-up, another $10. Next month you…',['Move money to the $2 channel','Split evenly','Stop everything'],0,'Follow the results.']],
+ chips:[['What if I have no money?','Then split your time the same way: most on what works, a little on experiments.']]},
+
+{id:'m3-10', title:'Project: which channel worked?', proj:true, goal:'Sort website visits by their tracking tags to see which channel brought people.',
+ learn:[
+  {pic:'chart', h:'Tags tell the story', p:'Each visit’s link carries its utm_source tag: linkedin, newsletter, qr, google…'},
+  {pic:'list', h:'Group them', p:'Rules sort visits by tag into channels. Count each pile.'},
+  {pic:'robot', h:'AI for the untagged', p:'Visits with no tag are a mystery. AI can suggest where they likely came from.'}],
+ run(el){ruleBuilder(el,{ask:'Sort the visits by channel. Then add a rule so links with <b>source=qr</b> go to <b>Flyer (QR)</b>.',
+  inboxName:'🌐 Visits today',icon:'🔗',left:'Unknown',what:'link',
+  items:[['/?utm_source=linkedin&utm_medium=post'],['/?utm_source=newsletter&utm_medium=email'],['/?utm_source=qr&utm_medium=flyer'],['/?utm_source=linkedin&utm_medium=post'],['/learn/'],['/?utm_source=qr&utm_medium=flyer'],['/?utm_source=google&utm_medium=cpc']],
+  rules:[['source=linkedin','LinkedIn'],['source=newsletter','Email'],['source=google','Google ads']],folders:['LinkedIn','Email','Google ads','Flyer (QR)'],
+  goal:(f)=>f['Flyer (QR)'].length===2?true:'The flyer visits are still Unknown. Add a rule: <b>source=qr</b> → <b>Flyer (QR)</b>.',
+  ok:'LinkedIn 2, Flyer 2, Email 1, Google 1. Now you know your flyer actually works!',
+  aiButton:'Ask AI about the untagged visit',
+  aiAsk:L=>'Some website visits have no tracking tag: '+L.map(m=>m[0]).join(', ')+'. Where might they have come from, and how can I tag my links better next time? Keep it short.',
+  aiDemo:'Visits to “/learn/” with no tag usually come from:\n• Someone typing the address directly or using a bookmark\n• Google search (check Search Console)\n• Apps that strip tags (some messaging apps)\n\nNext time: tag every link you share (bio links, QR codes, email signatures), and check Search Console for organic search visits.'},'m3-10')},
+ life:[['chart','Analytics tools group visits by source automatically.'],['mail','Newsletters report clicks per link.'],['star','Now you can prove offline flyers work.']],
+ check:[['Why tag a QR code link?',['To measure if the flyer brings visitors','To make it scan faster','No reason'],0,'Offline becomes measurable.'],
+        ['What is an untagged visit?',['A visit whose link had no tracking tag','A failed visit','A robot'],0,'Source unknown.']],
+ chips:[['Does Google Analytics do this automatically?','Yes: it reads utm tags and groups visits by source and medium. This project shows what happens behind the scenes.']]}
+];});
+
+/* ===================== VERY ADVANCED (part 2) ===================== */
+AK.addTopic('mkt', 4, function (K) {
+const {match, sort, order, tryPrompt, ruleBuilder} = K;
+return [
+
+{id:'m4-6', title:'Segments: the right message to the right group', goal:'Split your list into groups so each gets emails that fit them.',
+ learn:[
+  {pic:'people', h:'One list, several groups', p:'Parents, teens and professionals want different things. Segments let you send each the right message.'},
+  {pic:'list', h:'Segment by what you know', p:'Sign-up form answers, what they clicked, what they bought, where they live.'},
+  {pic:'chart', h:'Better results', p:'Relevant emails get more opens and fewer unsubscribes.'}],
+ run(el){ruleBuilder(el,{ask:'Sort new subscribers into segments from their sign-up note. Add a rule so anyone mentioning <b>work</b> goes to <b>Professionals</b>.',
+  inboxName:'📬 New subscribers',icon:'👤',left:'General',what:'note',
+  items:[['Signing up for my son, he is 9'],['I am 15 and love building stuff'],['Want to automate reports at work'],['For my daughter’s school project'],['Need AI skills for my work in logistics'],['Just curious!']],
+  rules:[['son','Parents'],['daughter','Parents'],['15','Teens']],folders:['Parents','Teens','Professionals'],
+  goal:(f)=>f['Professionals'].length===2?true:'The two people who mention their job are in General. Add a rule: <b>work</b> → <b>Professionals</b>.',
+  ok:'Parents, teens and professionals can now get emails written just for them.'},'m4-6')},
+ life:[['mail','Email tools have “segments” or “tags” for this.'],['cart','Shops send different offers to new and loyal customers.'],['people','Charities write differently to different donor groups.']],
+ check:[['Why segment?',['Each group gets messages that fit them','To send fewer emails ever','It’s required'],0,'Relevance.'],
+        ['Easiest way to collect segment info?',['Ask one simple question on the sign-up form','Guess','Buy data'],0,'Just ask.']],
+ chips:[['How many segments should I have?','Start with 2–3 clear groups. Too many is hard to write for.']]},
+
+{id:'m4-7', title:'Website chatbots', goal:'An AI chat on your site can answer questions 24/7, if you set it up carefully.',
+ learn:[
+  {pic:'chat', h:'Instant answers', p:'Visitors ask “How much?” or “Is it for kids?” at midnight. A chatbot answers straight away.'},
+  {pic:'book', h:'Trained on your info', p:'Give it your FAQ, prices and policies. Tell it to say “I don’t know” and offer contact details if unsure.'},
+  {pic:'people', h:'Easy route to a human', p:'Always let people reach a real person.'}],
+ run(el){sort(el,{ask:'Good chatbot setup or risky?',bins:['Good 👍','Risky ⛔'],items:[
+  ['Trained only on your own FAQ and prices',0,'Answers stay correct.','book'],['Lets the bot promise refunds and discounts',1,'It could promise things you can’t give.','cart'],
+  ['A clear “talk to a person” button',0,'Always offer a human.','people'],['Pretending the bot is a human called “Jenny”',1,'Be honest that it’s AI.','warning'],
+  ['Reviewing chat logs weekly to improve answers',0,'Find gaps and fix them.','magnifier']]},'m4-7')},
+ life:[['cart','Shops answer delivery questions with chatbots.'],['house','Booking sites answer common questions.'],['star','Ask AK on this site is a kind of chatbot!']],
+ check:[['What should a chatbot do when unsure?',['Say it doesn’t know and offer contact','Guess','Make up an answer'],0,'Honest beats wrong.'],
+        ['Should a bot pretend to be human?',['No, be honest that it’s AI','Yes','Only at night'],0,'Trust.']],
+ chips:[['How much does a chatbot cost?','Some website builders include one; others charge monthly. Start with a good FAQ page first.']]},
+
+{id:'m4-8', title:'Automate the marketing busywork', goal:'Connect your form, email tool and CRM so new leads are handled automatically.',
+ learn:[
+  {pic:'gear', h:'Connect the tools', p:'Zapier, Make or Power Automate pass data between your form, email tool, CRM and chat.'},
+  {pic:'clock', h:'Speed wins', p:'Leads that get a reply within minutes are far more likely to buy.'},
+  {pic:'shield', h:'Test and watch', p:'Test with your own email first, and turn on failure alerts.'}],
+ run(el){order(el,['Trigger: someone fills in the “Book a workshop” form','Add them to the CRM as a new lead','Tag them by the option they picked (school, team, family)','Send an instant thank-you email with next steps','Post “New workshop lead!” in your team chat','Create a follow-up task for tomorrow if they haven’t booked'],'m4-8',{ask:'Put the automation steps in order.',ok:'Every lead gets a fast reply and nobody is forgotten.'})},
+ life:[['cart','Shops automate order and enquiry handling.'],['factory','Quote requests trigger tasks in many companies.'],['people','Clubs automate new member welcomes.']],
+ check:[['Why reply to leads fast?',['Quick replies win far more customers','It’s polite only','Slow is better'],0,'Speed wins.'],
+        ['What do you do before going live?',['Test with your own email','Nothing','Delete the CRM'],0,'Test first.']],
+ chips:[['Which tool for this?','Zapier is the easiest to learn; Make is more visual; Power Automate suits Microsoft 365 workplaces.']]},
+
+{id:'m4-9', title:'Personal, not creepy', goal:'Personalisation helps, until it feels like spying. Find the line.',
+ learn:[
+  {pic:'heart', h:'Helpful personal touches', p:'Using a first name, recommending the next lesson, remembering preferences people told you.'},
+  {pic:'lock', h:'Creepy crosses a line', p:'Mentioning things people didn’t share with you, or tracking them across the web without consent.'},
+  {pic:'check', h:'The test', p:'Would the person be happy to see how you knew this? If not, don’t use it.'}],
+ run(el){sort(el,{ask:'Helpful or creepy?',bins:['Helpful 😊','Creepy 😬'],items:[
+  ['“Hi Sam, you finished lesson 3. Here’s lesson 4!”',0,'They know you know.','check'],
+  ['“We noticed you were at the mall on Saturday…”',1,'Location tracking they didn’t expect.','warning'],
+  ['Recommending a coding course after they finished the electronics one',0,'Relevant and expected.','star'],
+  ['Mentioning their child’s name they never gave you',1,'Where did that come from?!','lock'],
+  ['Birthday discount for a birthday they entered on sign-up',0,'They shared it for this.','heart']]},'m4-9')},
+ life:[['phone','Streaming apps recommend shows from what you watched.'],['cart','Shops remember your size.'],['lock','Privacy laws limit tracking.']],
+ check:[['The personalisation test?',['Would they be happy to see how you knew this?','Is it cheap?','Is it long?'],0,'Comfort test.'],
+        ['Which is helpful?',['Recommending the next lesson','Mentioning their location','Using info they never gave'],0,'Expected and relevant.']],
+ chips:[['Is personalisation worth it?','Yes, done respectfully: relevant messages get much better results than one message for everyone.']]},
+
+{id:'m4-10', title:'Project: the “come back” email', proj:true, goal:'Write a friendly automated email for people who started but didn’t finish.',
+ learn:[
+  {pic:'mail', h:'People get distracted', p:'They start a sign-up, a basket or a course and then life happens. A gentle reminder helps.'},
+  {pic:'heart', h:'Helpful, not pushy', p:'Remind them what they started, make it easy to continue, maybe answer a common worry.'},
+  {pic:'chart', h:'Measure it', p:'Track how many come back after the email. Improve the subject line first.'}],
+ run(el){tryPrompt(el,{ask:'Write a prompt for a “come back” email. Get 3+ ticks.',
+  placeholder:'e.g. Write a reminder email for learners who…',
+  example:'Write a short, friendly reminder email for learners who did 2 free electronics lessons and then stopped for a week. Remind them what they built, make it easy to continue with one button to lesson 3, and answer the worry "is this too hard for me?". Under 100 words, with 2 subject line options, simple words.',
+  demo:'Subject options:\n1. Your LED is waiting 💡\n2. Lesson 3 takes 5 minutes, promise\n\nHi there,\nLast week you lit your first bulb and built a working switch. Nice work!\n\nWorried the next part is too hard? Lesson 3 uses the same 3 parts, just one new idea, and Ask AK is there if you get stuck.\n\n[Continue to lesson 3 →]\n\nLess talk, more doing,\nAK'},'m4-10')},
+ life:[['cart','“You left something in your basket” emails bring back many sales.'],['book','Online courses nudge learners who stop.'],['phone','Apps send “we miss you” notifications.']],
+ check:[['A good “come back” email is…',['Friendly, short, with one easy next step','Angry','Very long'],0,'Helpful, not pushy.'],
+        ['What do you improve first if few people open it?',['The subject line','The footer','The logo'],0,'Subject = opens.']],
+ chips:[['How many reminders should I send?','One or two at most, a few days apart. Then stop.']]}
+];});
+
+/* ===================== PROFESSIONAL (part 2) ===================== */
+AK.addTopic('mkt', 5, function (K) {
+const {lab, match, order, checklist, tryPrompt} = K;
+return [
+
+{id:'m5-6', title:'Pricing and offers', goal:'Discounts can grow sales or quietly destroy profit. Do the maths first.',
+ learn:[
+  {pic:'cart', h:'Margin is what you keep', p:'Price minus cost. A 20% discount on a product with a 40% margin halves your profit per sale.'},
+  {pic:'chart', h:'How many more sales?', p:'Before discounting, work out how many extra sales you need just to earn the same.'},
+  {pic:'star', h:'Better offers than discounts', p:'Bonuses, bundles, free trials and early-bird prices for a waiting list often work better.'}],
+ run(el){lab(el,{ask:'Price $50, cost $30. Find a discount where you need <b>no more than 50% extra sales</b> to earn the same profit.',
+  inputs:[{k:'d',label:'Discount',min:0,max:35,step:5,val:30,unit:'%'}],
+  calc:v=>{const p=50*(1-v.d/100),m=p-30;if(m<=0)return {big:'Loss!',msg:'<span class="no">You lose money on every sale.</span>'};const need=(20/m-1)*100,ok=need<=50;
+   return {big:`Profit per sale: $${m.toFixed(2)}`,sub:`Normally $20. You need ${need.toFixed(0)}% more sales to earn the same.`,ok,msg:ok?'<span class="ok">Reasonable.</span> A small discount can pay off.':'<span class="no">Risky.</span> You’d need many more sales. Try a bonus instead of a big discount.'}}},'m5-6')},
+ life:[['cart','Shops calculate discount break-even before every sale.'],['star','Early-bird offers reward waiting lists.'],['chart','Big discounts can train customers to wait for sales.']],
+ check:[['Price $50, cost $30, 20% off. Profit per sale?',['$10','$20','$40'],0,'$40 − $30.'],
+        ['An alternative to a discount?',['A bonus or bundle','Raising costs','Hiding the price'],0,'Add value instead.']],
+ chips:[['What is an early-bird offer?','A special price for the first people, e.g. your Premium waiting list. It rewards early supporters and creates honest urgency.']]},
+
+{id:'m5-7', title:'Your marketing dashboard', goal:'Pick the few numbers that matter and watch them every week.',
+ learn:[
+  {pic:'chart', h:'Fewer, better numbers', p:'5–7 numbers on one page beat 50 numbers nobody reads.'},
+  {pic:'loop', h:'Leading and lagging', p:'Visits and sign-ups move first (leading). Sales and revenue follow later (lagging).'},
+  {pic:'clock', h:'Same time, every week', p:'Look at trends, not single days.'}],
+ run(el){match(el,[
+  ['Website visitors','How many people found you','Top of the funnel.'],
+  ['Sign-up conversion rate','How well the page turns visitors into sign-ups','Page quality.'],
+  ['Email open rate','How interested subscribers are','Subject lines and trust.'],
+  ['Cost per sign-up','How efficient your paid marketing is','Budget health.'],
+  ['Paying customers','The result that pays the bills','The bottom line.'],
+  ['Churn (cancellations)','How many customers leave','Product and value.']],'m5-7',{ask:'Match each dashboard number to what it tells you.'})},
+ life:[['factory','Like a production dashboard: yield, throughput, defects.'],['chart','Dashboards in Looker Studio or a spreadsheet.'],['people','Teams review them weekly.']],
+ check:[['Why only 5–7 numbers?',['People actually read and act on them','Fewer is cheaper','Dashboards have limits'],0,'Focus.'],
+        ['Visitors rise but sign-ups don’t. Look at…',['The sign-up conversion rate (page)','The logo','Churn'],0,'Where the funnel leaks.']],
+ chips:[['Which tool for a dashboard?','Google Looker Studio is free and connects to Analytics, Search Console and sheets. A spreadsheet is fine to start.']]},
+
+{id:'m5-8', title:'When things go wrong online', goal:'A bad review, an angry post or a mistake. Respond calmly and fix it.',
+ learn:[
+  {pic:'warning', h:'Respond, don’t react', p:'Take a breath. Find the facts before posting anything.'},
+  {pic:'heart', h:'Own it', p:'If you made a mistake, say so simply, explain the fix, and make it right.'},
+  {pic:'clipboard', h:'Learn from it', p:'Note what happened and change the process so it doesn’t happen again.'}],
+ run(el){order(el,['Notice the problem (set alerts for mentions and reviews)','Pause and get the facts: what really happened?','Reply publicly, briefly and kindly; offer to sort it privately','Fix the problem for that customer','Post an update if many people were affected','Change the process so it doesn’t happen again'],'m5-8',{ask:'Put the response steps in order.',ok:'Calm, honest and fixed. Often people trust you more afterwards.'})},
+ life:[['phone','Brands are judged by how they handle problems.'],['factory','Like a quality escape: contain, fix, prevent.'],['people','A good apology can win a loyal customer.']],
+ check:[['First thing to do?',['Get the facts before replying','Reply angrily straight away','Delete everything'],0,'Respond, don’t react.'],
+        ['Why change the process afterwards?',['So it doesn’t happen again','For fun','To blame someone'],0,'Root cause, like in quality.']],
+ chips:[['Should I delete negative comments?','Only spam or abuse. Deleting honest criticism usually makes things worse.']]},
+
+{id:'m5-9', title:'Working with freelancers and agencies', goal:'When to hire help, and how to brief them so you get what you need.',
+ learn:[
+  {pic:'people', h:'Do it, learn it, then delegate', p:'Try a task yourself first so you know what good looks like. Then hire help for scale.'},
+  {pic:'clipboard', h:'A clear brief', p:'Goal, audience, budget, deadline, examples you like, and how success will be measured.'},
+  {pic:'shield', h:'Keep ownership', p:'Make sure accounts, ads, domains and content are in YOUR name.'}],
+ run(el){checklist(el,['Write the goal in one sentence (e.g. 300 sign-ups in 3 months)','Describe your customer and your brand voice (share your style guide)','Set budget, deadline and the numbers you’ll judge it by','Ask for 2–3 examples of similar work and a short proposal','Keep all accounts (ads, analytics, domain) in your own name','Agree on weekly or monthly reporting'],'m5-9',{ask:'Your hiring checklist. Tick each step.',ok:'Clear brief, clear numbers, and you stay in control.'})},
+ life:[['cart','Small businesses hire freelancers for ads and design.'],['factory','Companies brief agencies the same way as suppliers.'],['star','Clear briefs save money and rework.']],
+ check:[['Who should own the ad and analytics accounts?',['You (the business)','The agency','Nobody'],0,'Keep control.'],
+        ['What makes a good brief?',['Goal, audience, budget, deadline, examples and success measures','“Make us famous”','Only the price'],0,'Specific.']],
+ chips:[['Freelancer or agency?','Freelancers suit specific tasks and small budgets. Agencies suit bigger, multi-channel work.']]},
+
+{id:'m5-10', title:'Project: pitch your plan to the boss', proj:true, goal:'Turn your marketing plan into a one-page proposal that gets a yes.',
+ learn:[
+  {pic:'clipboard', h:'One page', p:'The problem, the plan, the cost, the expected result and how you’ll measure it.'},
+  {pic:'chart', h:'Numbers they care about', p:'Cost per customer, expected sign-ups or sales, payback time.'},
+  {pic:'star', h:'Start small', p:'Propose a 90-day pilot with a clear stop-or-continue decision.'}],
+ run(el){tryPrompt(el,{ask:'Write a prompt for your one-page proposal. Get 3+ ticks.',
+  placeholder:'e.g. Write a one-page proposal to my manager…',
+  example:'Write a one-page proposal for my manager to approve a 90-day LinkedIn and email pilot to get more training enquiries for our company. Budget $1,500. Include: the problem, the plan in 3 steps, the cost, expected results (20 qualified leads), how we measure it weekly, risks, and a clear decision point at day 90. Short, professional, bullet points.',
+  demo:'Proposal: 90-day LinkedIn + email pilot\n\nProblem: training enquiries come only from word of mouth (≈3/month).\n\nPlan\n1. 2 LinkedIn posts/week from our engineers (real projects, tips)\n2. Free checklist download → email sign-up → 3-email welcome sequence\n3. $1,000 LinkedIn ads to test engineers and managers in our region\n\nCost: $1,500 (ads $1,000, design $300, tools $200)\n\nTarget: 20 qualified leads, cost per lead under $75\n\nMeasure weekly: visits, sign-ups, leads, cost per lead (UTM-tagged links)\n\nRisks: low engagement → switch ad audience at day 30; content time → 2 hours/week, shared\n\nDecision at day 90: continue and scale if ≥ 15 leads under $100 each; otherwise stop and report learnings.'},'m5-10')},
+ life:[['factory','Improvement projects at work are approved like this.'],['chart','Managers say yes to small, measured pilots.'],['people','A clear page respects busy people’s time.']],
+ check:[['Why propose a pilot?',['Low risk, clear decision point','It sounds fancy','Bosses like the word'],0,'Easy to say yes to.'],
+        ['What makes a proposal convincing?',['Clear numbers, risks and a measurement plan','Lots of jargon','Ten pages'],0,'Evidence and clarity.']],
+ chips:[['Can AI make it into slides?','Yes: ask it to turn the page into 5 slides. Check every number first.']]}
+];});
